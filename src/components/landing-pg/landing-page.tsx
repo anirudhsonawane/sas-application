@@ -39,14 +39,18 @@ export function LandingPage() {
       id="home"
       aria-label="Ayush Pharma and Engineering"
     >
-      {/* Background */}
+      {/* =====================================
+          BACKGROUND
+      ===================================== */}
 
       <div className="landing-background" aria-hidden="true" />
 
-      {/* Navigation */}
+      {/* =====================================
+          NAVIGATION BAR
+      ===================================== */}
 
       <header className="landing-navbar">
-        {/* Interactive AP Logo */}
+        {/* AP Logo */}
 
         <a
           href="#home"
@@ -60,7 +64,7 @@ export function LandingPage() {
             draggable={false}
           />
 
-          {/* Company name hover reveal */}
+          {/* Company Name — Hover Reveal */}
 
           <span className="landing-brand-reveal" aria-hidden="true">
             <span className="landing-brand-divider" />
@@ -104,7 +108,9 @@ export function LandingPage() {
         </button>
       </header>
 
-      {/* Expanded Navigation */}
+      {/* =====================================
+          EXPANDED MENU
+      ===================================== */}
 
       <nav
         id="landing-menu-panel"
@@ -132,10 +138,21 @@ export function LandingPage() {
         ))}
       </nav>
 
-      {/* Hero Content */}
+      {/* =====================================
+          MAIN HERO CONTENT
+      ===================================== */}
 
       <div className="landing-content">
         <div className="landing-hero">
+          {/* Year Label */}
+
+          <div className="landing-copyright">
+            <span>@</span>
+            <span>2026</span>
+          </div>
+
+          {/* Main Headline */}
+
           <h1
             className="landing-headline"
             aria-label="Expertise in Airflow Visualisation"
@@ -156,6 +173,45 @@ export function LandingPage() {
               <span className="landing-visualisation">Visualisation</span>
             </span>
           </h1>
+        </div>
+
+        {/* =====================================
+            VERTICAL COMPANY SIGNATURE
+        ===================================== */}
+
+        <aside
+          className="landing-company-signature"
+          aria-label="Company affiliation"
+        >
+          <span className="landing-signature-text">
+            A sister concern of ANIRUDH DIGITAL STUDIO
+          </span>
+        </aside>
+
+        {/* =====================================
+            BOTTOM RIGHT DESCRIPTION
+        ===================================== */}
+
+        <div className="landing-bottom">
+          <p className="landing-description">
+            <span className="landing-description-mask">
+              <span className="landing-description-line">
+                Built on years of experience,
+              </span>
+            </span>
+
+            <span className="landing-description-mask">
+              <span className="landing-description-line">
+                driven by excellence and
+              </span>
+            </span>
+
+            <span className="landing-description-mask">
+              <span className="landing-description-line">
+                committed to precision.
+              </span>
+            </span>
+          </p>
         </div>
       </div>
     </section>
