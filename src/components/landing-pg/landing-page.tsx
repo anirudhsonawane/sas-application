@@ -1,19 +1,20 @@
 import { useEffect, useState } from "react";
 import "./landing-pg.css";
 
+/* =========================================
+   NAVIGATION
+========================================= */
+
 const navigation = [
-  { label: "About", href: "#about" },
-  { label: "Services", href: "#services" },
-  { label: "Projects", href: "#projects" },
-  { label: "Contact", href: "#contact" },
+  { label: "about", href: "#about" },
+  { label: "services", href: "#services" },
+  { label: "our experts", href: "#experts" },
+  { label: "contact us", href: "#contact" },
 ];
 
-const services = [
-  "Airflow Testing",
-  "Airflow Visualisation",
-  "Aseptic Process Simulation",
-  "Media Fill",
-];
+/* =========================================
+   LANDING PAGE
+========================================= */
 
 export function LandingPage() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -45,31 +46,50 @@ export function LandingPage() {
       {/* Navigation */}
 
       <header className="landing-navbar">
+        {/* Interactive AP Logo */}
+
         <a
           href="#home"
           className="landing-brand"
           aria-label="Ayush Pharma and Engineering home"
         >
-          <img src="/assets/brand/ap-white.png" alt="" className="landing-brand-logo" />
+          <img
+            src="/assets/brand/ap-white.png"
+            alt=""
+            className="landing-brand-logo"
+            draggable={false}
+          />
 
-          <span className="landing-brand-divider" />
+          {/* Company name hover reveal */}
 
-          <span className="landing-brand-text">
-            <span className="landing-brand-name">AYUSH</span>
+          <span className="landing-brand-reveal" aria-hidden="true">
+            <span className="landing-brand-divider" />
 
-            <span className="landing-brand-subtitle">
-              PHARMA &amp; ENGINEERING
+            <span className="landing-brand-text">
+              <span className="landing-brand-name-mask">
+                <span className="landing-brand-name">Ayush</span>
+              </span>
+
+              <span className="landing-brand-subtitle-mask">
+                <span className="landing-brand-subtitle">
+                  Pharma &amp; Engineering
+                </span>
+              </span>
             </span>
           </span>
         </a>
 
+        {/* Desktop Navigation */}
+
         <nav className="landing-navigation" aria-label="Main navigation">
           {navigation.map((item) => (
             <a key={item.label} href={item.href} className="landing-nav-link">
-              {item.label}
+              <span>{item.label}</span>
             </a>
           ))}
         </nav>
+
+        {/* Hamburger Menu */}
 
         <button
           type="button"
@@ -84,7 +104,7 @@ export function LandingPage() {
         </button>
       </header>
 
-      {/* Expandable menu */}
+      {/* Expanded Navigation */}
 
       <nav
         id="landing-menu-panel"
@@ -96,98 +116,46 @@ export function LandingPage() {
           <a
             key={item.label}
             href={item.href}
-            onClick={() => setMenuOpen(false)}
             className="landing-menu-link"
+            onClick={() => setMenuOpen(false)}
           >
-            <span className="landing-menu-index">0{index + 1}</span>
+            <span className="landing-menu-index">
+              {String(index + 1).padStart(2, "0")}
+            </span>
 
-            {item.label}
+            <span className="landing-menu-label">{item.label}</span>
 
-            <span className="landing-menu-arrow">↗</span>
+            <span className="landing-menu-arrow" aria-hidden="true">
+              ↗
+            </span>
           </a>
         ))}
       </nav>
 
-      {/* Hero content */}
+      {/* Hero Content */}
 
       <div className="landing-content">
         <div className="landing-hero">
-          {/* Copyright */}
+          <h1
+            className="landing-headline"
+            aria-label="Expertise in Airflow Visualisation"
+          >
+            {/* First Line */}
 
-          <div className="landing-copyright">
-            <span>©</span>
-            <span>2026</span>
-          </div>
-
-          {/* Main headline */}
-
-          <h1 className="landing-headline">
             <span className="landing-headline-row landing-headline-row-first">
               <span className="landing-expertise">Expertise</span>
 
               <span className="landing-headline-in">in</span>
             </span>
 
+            {/* Second Line */}
+
             <span className="landing-headline-row landing-headline-row-second">
-              <span className="landing-airflow">Airflow</span>
+              <span className="landing-airflow">AirFlow</span>
 
               <span className="landing-visualisation">Visualisation</span>
             </span>
           </h1>
-
-          {/* Services on the right */}
-
-          <aside className="landing-service-list" id="services" aria-label="Our expertise">
-            <span className="landing-service-line" />
-
-            {services.map((service) => (
-              <span className="landing-service-item" key={service}>
-                {service}
-              </span>
-            ))}
-          </aside>
-        </div>
-
-        {/* Bottom content */}
-
-        <div className="landing-bottom">
-          <p className="landing-description">
-            Specialised pharmaceutical validation services supporting
-            contamination control, process reliability and regulatory
-            compliance.
-          </p>
-
-          <div className="landing-actions">
-            <a
-              href="#services"
-              className="landing-button landing-button-primary"
-            >
-              <span>Our Services</span>
-
-              <svg
-                width="21"
-                height="21"
-                viewBox="0 0 24 24"
-                fill="none"
-                aria-hidden="true"
-              >
-                <path
-                  d="M4 12H20M13 5L20 12L13 19"
-                  stroke="currentColor"
-                  strokeWidth="1.7"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </a>
-
-            <a
-              href="#contact"
-              className="landing-button landing-button-secondary"
-            >
-              Get in Touch
-            </a>
-          </div>
         </div>
       </div>
     </section>

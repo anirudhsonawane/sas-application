@@ -1,37 +1,98 @@
 /* =========================================
    AYUSH PHARMA & ENGINEERING
-   Landing Page
+   LANDING PAGE
+========================================= */
+
+/* =========================================
+   CUSTOM FONT
+========================================= */
+
+@font-face {
+  font-family: "Landing Soiren";
+  src: url("/fonts/soiren.otf") format("opentype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* =========================================
+   GLOBAL DESIGN CONTROLS
 ========================================= */
 
 .landing-page {
-  /* Layout controls */
+  /* Typography */
 
-  --landing-padding: 4.5vw;
-  --landing-font: inherit;
+  --landing-font: "Landing Soiren", Arial, sans-serif;
 
-  --expertise-size: clamp(80px, 12.4vw, 250px);
-  --airflow-size: clamp(48px, 7.5vw, 150px);
+  --expertise-size: 10vw;
+  --airflow-size: 8vw;
+  --headline-in-size: 4.6vw;
+
+  --navigation-size: clamp(14px, 1.55vw, 26px);
+
+  /* Logo */
+
+  --logo-width: 6.6vw;
+
+  /* Logo hover reveal controls */
+
+  --brand-name-size: clamp(23px, 2vw, 36px);
+
+  --brand-subtitle-size: clamp(10px, 0.9vw, 17px);
+
+  --brand-gap: 12px;
+
+  --brand-divider-width: 1px;
+  --brand-divider-height: 38px;
+
+  --brand-reveal-duration: 0.65s;
+  --brand-name-delay: 0.08s;
+  --brand-subtitle-delay: 0.16s;
+
+  --brand-expanded-width: max(250px, 24vw);
+
+  /* Page spacing */
+
+  --landing-padding: 1.5vw;
+  --headline-right-padding: 3.5vw;
+  --headline-bottom: 9.2vh;
+
+  --headline-row-gap: 1.4vw;
+  --headline-word-gap: 0.28em;
+
+  /* Navbar */
+
+  --navbar-padding-y: 2.7vh;
+
+  /* Hamburger menu */
+
+  --menu-button-size: 48px;
+
+  --menu-bar-width: 38px;
+  --menu-bar-height: 1.5px;
+  --menu-bar-gap: 10px;
+
+  --menu-offset-x: 0px;
+  --menu-offset-y: 0px;
+
+  /* Colours */
 
   --landing-white: #ffffff;
-  --landing-cyan: #00d9ee;
+  --landing-background-color: #17105d;
 
-  /* =====================================
-     ANIMATED GRADIENT CONTROLS
-  ===================================== */
+  /* Animation */
 
-  --expertise-gradient-speed: 7s;
-  --airflow-gradient-speed: 9s;
+  --landing-reveal-duration: 1.05s;
 
-  --gradient-white: #ffffff;
-  --gradient-ice: #d5f8ff;
-  --gradient-sky: #82dfff;
-  --gradient-cyan: #00d9ee;
-  --gradient-blue: #448bff;
+  --landing-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Page structure */
 
   position: relative;
   isolation: isolate;
 
   width: 100%;
+
   min-height: 100vh;
   min-height: 100svh;
 
@@ -40,10 +101,12 @@
 
   overflow: hidden;
 
-  background-color: #17105d;
+  background-color: var(--landing-background-color);
+
   color: var(--landing-white);
 
   font-family: var(--landing-font);
+  font-weight: 400;
 
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -65,12 +128,12 @@
 }
 
 .landing-page ::selection {
-  background: #ffffff;
-  color: #20118c;
+  background-color: #ffffff;
+  color: #22118c;
 }
 
 /* =========================================
-   BACKGROUND
+   BACKGROUND IMAGE
 ========================================= */
 
 .landing-background {
@@ -79,128 +142,350 @@
 
   z-index: -2;
 
+  width: 100%;
+  height: 100%;
+
   background-image: url("/assets/images/boulevard-background.jpg");
 
   background-position: center;
-  background-repeat: no-repeat;
   background-size: cover;
+  background-repeat: no-repeat;
 
   pointer-events: none;
 }
 
 /* =========================================
-   NAVBAR
+   NAVIGATION BAR
 ========================================= */
 
 .landing-navbar {
   position: relative;
   z-index: 20;
 
+  /* Default navbar proportions */
+
+  --nav-brand-track: 10vw;
+  --nav-links-track: 70vw;
+
+  /* Default logo reveal state */
+
+  --brand-open: 0;
+  --brand-slide: -105%;
+  --brand-pointer-events: none;
+
+  --brand-active-name-delay: 0s;
+  --brand-active-subtitle-delay: 0s;
+
   display: grid;
+
   grid-template-columns:
-    minmax(0, 1fr)
-    auto
+    var(--nav-brand-track)
+    minmax(0, var(--nav-links-track))
     minmax(0, 1fr);
 
   align-items: center;
 
   width: 100%;
-  padding: 28px 3vw;
+
+  padding: var(--navbar-padding-y) var(--landing-padding);
+
+  transition: grid-template-columns var(--brand-reveal-duration)
+    var(--landing-ease);
 }
 
 /* =========================================
-   BRAND LOGO
+   AP BRAND LOGO
 ========================================= */
 
 .landing-brand {
+  position: relative;
+
   display: inline-flex;
+
   align-items: center;
+  justify-content: flex-start;
   justify-self: start;
 
-  gap: 18px;
+  width: fit-content;
+
+  z-index: 5;
+
+  user-select: none;
+
+  cursor: pointer;
 }
 
 .landing-brand-logo {
+  position: relative;
+
   display: block;
 
-  width: 76px;
-  height: 54px;
+  width: var(--logo-width);
+  height: auto;
 
   object-fit: contain;
+
   flex-shrink: 0;
+
+  z-index: 2;
+
+  user-select: none;
+  -webkit-user-drag: none;
 }
 
-.landing-brand-divider {
-  display: block;
+/* =========================================
+   COMPANY NAME REVEAL CONTAINER
 
-  width: 1px;
-  height: 44px;
+   Positioned beside the AP logo.
+   Does not change the logo dimensions.
+========================================= */
 
-  background-color: rgba(255, 255, 255, 0.75);
-}
+.landing-brand-reveal {
+  position: absolute;
 
-.landing-brand-text {
+  top: 50%;
+  left: 100%;
+
   display: flex;
-  flex-direction: column;
 
-  gap: 3px;
-}
+  align-items: center;
 
-.landing-brand-name {
-  font-size: 29px;
-  font-weight: 750;
+  gap: var(--brand-gap);
 
-  letter-spacing: -0.035em;
-  line-height: 1;
-}
+  width: max-content;
 
-.landing-brand-subtitle {
-  font-size: 12px;
-  font-weight: 550;
+  padding-left: var(--brand-gap);
 
-  letter-spacing: 0.035em;
-  line-height: 1.3;
+  transform: translateY(-50%);
+
+  pointer-events: var(--brand-pointer-events);
 
   white-space: nowrap;
 }
 
 /* =========================================
-   NAVIGATION LINKS
+   ANIMATED VERTICAL DIVIDER
+========================================= */
+
+.landing-brand-divider {
+  display: block;
+
+  flex-shrink: 0;
+
+  width: var(--brand-divider-width);
+  height: var(--brand-divider-height);
+
+  background-color: rgba(255, 255, 255, 0.8);
+
+  opacity: var(--brand-open);
+
+  transform: scaleY(var(--brand-open));
+  transform-origin: center;
+
+  transition:
+    transform 0.45s var(--landing-ease),
+    opacity 0.3s ease;
+}
+
+/* =========================================
+   COMPANY NAME TYPOGRAPHY
+========================================= */
+
+.landing-brand-text {
+  display: flex;
+
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+
+  gap: 2px;
+
+  font-family: var(--landing-font);
+  font-weight: 400;
+
+  color: #ffffff;
+
+  white-space: nowrap;
+}
+
+/* =========================================
+   TEXT MASKS
+
+   Hide the text while it slides.
+========================================= */
+
+.landing-brand-name-mask,
+.landing-brand-subtitle-mask {
+  display: block;
+
+  overflow: hidden;
+
+  width: max-content;
+}
+
+/* =========================================
+   AYUSH
+========================================= */
+
+.landing-brand-name {
+  display: block;
+
+  font-family: var(--landing-font);
+
+  font-size: var(--brand-name-size);
+  font-weight: 400;
+
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+
+  opacity: var(--brand-open);
+
+  transform: translateX(var(--brand-slide));
+
+  transition:
+    transform var(--brand-reveal-duration) var(--landing-ease),
+    opacity 0.35s ease;
+
+  transition-delay: var(--brand-active-name-delay);
+}
+
+/* =========================================
+   PHARMA & ENGINEERING
+========================================= */
+
+.landing-brand-subtitle {
+  display: block;
+
+  font-family: var(--landing-font);
+
+  font-size: var(--brand-subtitle-size);
+  font-weight: 400;
+
+  line-height: 1.25;
+  letter-spacing: 0;
+
+  opacity: var(--brand-open);
+
+  transform: translateX(var(--brand-slide));
+
+  transition:
+    transform var(--brand-reveal-duration) var(--landing-ease),
+    opacity 0.35s ease;
+
+  transition-delay: var(--brand-active-subtitle-delay);
+}
+
+/* =========================================
+   LOGO HOVER INTERACTION
+
+   Expands the first navbar column.
+
+   Navigation links reposition smoothly
+   while the hamburger stays fixed.
+========================================= */
+
+@media (hover: hover) and (pointer: fine) {
+  .landing-navbar:has(.landing-brand:hover) {
+    --nav-brand-track: var(--brand-expanded-width);
+
+    --nav-links-track: calc(80vw - var(--brand-expanded-width));
+
+    --brand-open: 1;
+    --brand-slide: 0%;
+    --brand-pointer-events: auto;
+
+    --brand-active-name-delay: var(--brand-name-delay);
+
+    --brand-active-subtitle-delay: var(--brand-subtitle-delay);
+  }
+}
+
+/* =========================================
+   KEYBOARD ACCESSIBILITY
+
+   Also reveal the company name when
+   the logo receives keyboard focus.
+========================================= */
+
+.landing-navbar:has(.landing-brand:focus-visible) {
+  --nav-brand-track: var(--brand-expanded-width);
+
+  --nav-links-track: calc(80vw - var(--brand-expanded-width));
+
+  --brand-open: 1;
+  --brand-slide: 0%;
+  --brand-pointer-events: auto;
+
+  --brand-active-name-delay: var(--brand-name-delay);
+
+  --brand-active-subtitle-delay: var(--brand-subtitle-delay);
+}
+
+/* =========================================
+   DESKTOP NAVIGATION
 ========================================= */
 
 .landing-navigation {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: grid;
 
-  gap: clamp(25px, 5vw, 85px);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  align-items: center;
+  justify-items: center;
+
+  width: 100%;
+  min-width: 0;
 }
 
 .landing-nav-link {
   position: relative;
 
-  font-size: 14px;
-  font-weight: 500;
+  display: inline-flex;
 
-  text-transform: uppercase;
+  align-items: center;
+  justify-content: center;
+
+  font-family: var(--landing-font);
+
+  font-size: var(--navigation-size);
+  font-weight: 400;
+
+  line-height: 1.3;
+  letter-spacing: 0;
+
+  text-transform: none;
   white-space: nowrap;
+
+  color: #ffffff;
 }
+
+.landing-nav-link span {
+  display: inline-block;
+
+  transition:
+    opacity 0.3s ease,
+    transform 0.45s var(--landing-ease);
+}
+
+/* Navigation underline animation */
 
 .landing-nav-link::after {
   content: "";
 
   position: absolute;
+
   right: 0;
-  bottom: -6px;
+  bottom: -5px;
   left: 0;
 
   height: 1px;
+
   background-color: #ffffff;
 
   transform: scaleX(0);
   transform-origin: right;
 
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.45s var(--landing-ease);
 }
 
 .landing-nav-link:hover::after,
@@ -210,86 +495,136 @@
 }
 
 /* =========================================
-   MENU BUTTON
+   HAMBURGER MENU
 ========================================= */
 
 .landing-menu-button {
   position: relative;
 
-  justify-self: end;
-
   display: flex;
+
   flex-direction: column;
+
   align-items: center;
   justify-content: center;
 
-  gap: 12px;
+  justify-self: end;
+  align-self: center;
 
-  width: 55px;
-  height: 55px;
+  gap: var(--menu-bar-gap);
 
-  padding: 5px;
+  width: var(--menu-button-size);
+  height: var(--menu-button-size);
+
+  margin: 0;
+  padding: 0;
 
   border: none;
+  border-radius: 0;
+
   background: transparent;
 
+  appearance: none;
+  -webkit-appearance: none;
+
   cursor: pointer;
+
   z-index: 30;
+
+  transform: translate(var(--menu-offset-x), var(--menu-offset-y));
+
+  -webkit-tap-highlight-color: transparent;
 }
+
+/* =========================================
+   MENU BARS
+========================================= */
 
 .landing-menu-button span {
   display: block;
 
-  width: 40px;
-  height: 1.5px;
+  width: var(--menu-bar-width);
+  height: var(--menu-bar-height);
+
+  flex-shrink: 0;
 
   background-color: #ffffff;
 
+  border-radius: 1px;
+
+  transform-origin: center;
+
   transition:
-    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-    width 0.4s ease;
-}
-
-.landing-menu-button:hover span:last-child {
-  width: 28px;
-}
-
-.landing-menu-button.is-active span:first-child {
-  transform: translateY(6.75px) rotate(45deg);
-}
-
-.landing-menu-button.is-active span:last-child {
-  width: 40px;
-
-  transform: translateY(-6.75px) rotate(-45deg);
+    transform 0.5s var(--landing-ease),
+    width 0.45s var(--landing-ease),
+    opacity 0.35s ease;
 }
 
 /* =========================================
-   EXPANDED MENU
+   MENU HOVER ANIMATION
+========================================= */
+
+@media (hover: hover) {
+  .landing-menu-button:not(.is-active):hover span:first-child {
+    transform: translateX(-3px);
+  }
+
+  .landing-menu-button:not(.is-active):hover span:last-child {
+    width: calc(var(--menu-bar-width) * 0.7);
+
+    transform: translateX(4px);
+  }
+}
+
+/* =========================================
+   MENU OPEN ANIMATION
+========================================= */
+
+.landing-menu-button.is-active span:first-child {
+  transform: translateY(
+      calc((var(--menu-bar-gap) + var(--menu-bar-height)) / 2)
+    )
+    rotate(45deg);
+}
+
+.landing-menu-button.is-active span:last-child {
+  width: var(--menu-bar-width);
+
+  transform: translateY(
+      calc((var(--menu-bar-gap) + var(--menu-bar-height)) / -2)
+    )
+    rotate(-45deg);
+}
+
+/* =========================================
+   EXPANDED MENU PANEL
 ========================================= */
 
 .landing-menu-panel {
   position: absolute;
 
-  top: 105px;
-  right: 3vw;
+  top: calc(
+    var(--navbar-padding-y) * 2 +
+      max(var(--menu-button-size), var(--logo-width) * 0.85) + 12px
+  );
 
-  z-index: 15;
+  right: var(--landing-padding);
 
-  display: flex;
+  z-index: 25;
+
+  display: none;
+
   flex-direction: column;
 
-  width: min(440px, 90vw);
+  width: min(420px, 90%);
 
-  padding: 24px 32px;
+  padding: 18px 30px;
 
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
 
-  background-color: rgba(19, 14, 75, 0.88);
+  border-radius: 12px;
 
-  backdrop-filter: blur(35px);
-  -webkit-backdrop-filter: blur(35px);
+  background-color: #19105d;
 
   transform-origin: top right;
 }
@@ -298,57 +633,87 @@
   display: none;
 }
 
-.landing-menu-panel.is-open {
-  animation: landing-menu-reveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+.landing-menu-panel.is-open:not([hidden]) {
+  display: flex;
+
+  animation: landing-menu-reveal 0.5s var(--landing-ease) both;
 }
 
-@keyframes landing-menu-reveal {
-  from {
-    opacity: 0;
-    transform: translateY(-12px) scale(0.97);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
+/* =========================================
+   EXPANDED MENU LINKS
+========================================= */
 
 .landing-menu-link {
   display: flex;
+
   align-items: center;
 
-  gap: 20px;
+  gap: 18px;
 
   padding: 22px 0;
 
-  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
 
-  font-size: 35px;
-  font-weight: 500;
+  font-family: var(--landing-font);
 
-  letter-spacing: -0.045em;
+  font-size: 30px;
+  font-weight: 400;
 
-  transition: color 0.3s ease;
+  color: #ffffff;
 }
 
 .landing-menu-link:last-child {
   border-bottom: none;
 }
 
-.landing-menu-link:hover {
-  color: var(--landing-cyan);
+.landing-menu-index {
+  font-family: var(--landing-font);
+
+  font-size: 12px;
+
+  opacity: 0.55;
 }
 
-.landing-menu-index {
-  font-size: 12px;
-  letter-spacing: 0;
-  opacity: 0.5;
+.landing-menu-label {
+  flex: 1;
+
+  transition:
+    transform 0.4s var(--landing-ease),
+    opacity 0.3s ease;
 }
 
 .landing-menu-arrow {
-  margin-left: auto;
-  font-size: 23px;
+  font-family: Arial, sans-serif;
+
+  font-size: 22px;
+
+  transition: transform 0.4s var(--landing-ease);
+}
+
+.landing-menu-link:hover .landing-menu-label {
+  transform: translateX(5px);
+}
+
+.landing-menu-link:hover .landing-menu-arrow {
+  transform: translate(3px, -3px);
+}
+
+/* =========================================
+   MENU PANEL REVEAL ANIMATION
+========================================= */
+
+@keyframes landing-menu-reveal {
+  from {
+    opacity: 0;
+
+    transform: translateY(-12px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+
+    transform: translateY(0) scale(1);
+  }
 }
 
 /* =========================================
@@ -359,6 +724,7 @@
   position: relative;
 
   display: flex;
+
   flex-direction: column;
   justify-content: flex-end;
 
@@ -366,40 +732,23 @@
 
   width: 100%;
 
-  padding: clamp(100px, 20vh, 250px) var(--landing-padding)
-    clamp(35px, 6vh, 80px);
+  padding-top: 12vh;
+
+  padding-right: var(--headline-right-padding);
+
+  padding-bottom: var(--headline-bottom);
+
+  padding-left: var(--landing-padding);
 }
 
 .landing-hero {
   position: relative;
+
   width: 100%;
 }
 
 /* =========================================
-   COPYRIGHT
-========================================= */
-
-.landing-copyright {
-  display: flex;
-  align-items: center;
-
-  gap: 8px;
-
-  margin-bottom: 16px;
-
-  font-size: clamp(20px, 2vw, 34px);
-  font-weight: 600;
-
-  letter-spacing: -0.045em;
-  line-height: 1;
-}
-
-.landing-copyright span:first-child {
-  font-size: 1.1em;
-}
-
-/* =========================================
-   MAIN TYPOGRAPHY
+   MAIN HEADLINE
 ========================================= */
 
 .landing-headline {
@@ -413,322 +762,148 @@
   margin: 0;
   padding: 0;
 
-  font-family: var(--landing-font);
-  font-weight: 650;
+  gap: var(--headline-row-gap);
 
-  letter-spacing: -0.065em;
+  font-family: var(--landing-font);
+
+  font-weight: 400;
+  font-synthesis: none;
+
+  letter-spacing: -0.025em;
+
+  color: #ffffff;
 }
 
+/* =========================================
+   SHARED HEADLINE ROW
+========================================= */
+
 .landing-headline-row {
+  position: relative;
+
   display: flex;
+
   align-items: baseline;
 
   width: 100%;
+  min-width: 0;
+
+  white-space: nowrap;
 }
 
-.landing-headline-row-first {
-  gap: 1.5vw;
+/* =========================================
+   FIRST LINE — EXPERTISE IN
+========================================= */
 
-  line-height: 0.98;
-  white-space: nowrap;
+.landing-headline-row-first {
+  justify-content: flex-start;
+
+  gap: 1.7vw;
+
+  line-height: 1.05;
 }
 
 .landing-expertise {
   display: inline-block;
 
+  flex-shrink: 0;
+
+  font-family: var(--landing-font);
+
   font-size: var(--expertise-size);
-  font-weight: inherit;
+  font-weight: 400;
+
+  line-height: 1.05;
+
+  letter-spacing: -0.025em;
 
   color: #ffffff;
 }
+
+/* =========================================
+   WORD "in"
+========================================= */
 
 .landing-headline-in {
-  font-size: clamp(26px, 4.5vw, 90px);
-  font-weight: 550;
+  display: inline-block;
 
-  letter-spacing: -0.045em;
+  flex-shrink: 0;
+
+  font-family: var(--landing-font);
+
+  font-size: var(--headline-in-size);
+  font-weight: 400;
+
+  line-height: 1;
+
+  letter-spacing: -0.035em;
 
   color: #ffffff;
 }
+
+/* =========================================
+   SECOND LINE — AIRFLOW VISUALISATION
+========================================= */
 
 .landing-headline-row-second {
   display: flex;
+
+  align-items: baseline;
   justify-content: flex-end;
 
-  gap: 0.22em;
+  gap: var(--headline-word-gap);
 
-  margin-top: 2px;
+  font-family: var(--landing-font);
 
   font-size: var(--airflow-size);
-  line-height: 1.03;
+  font-weight: 400;
 
-  white-space: nowrap;
+  line-height: 1.08;
+
+  letter-spacing: -0.025em;
 }
 
 .landing-airflow,
 .landing-visualisation {
   display: inline-block;
 
+  flex-shrink: 0;
+
+  font-family: var(--landing-font);
+  font-weight: 400;
+
   color: #ffffff;
 }
 
 /* =========================================
-   CUSTOM LIQUID GRADIENT ANIMATION
-
-   Seamless horizontal colour movement.
-   The pattern repeats every 50%.
-   No visible jump when the loop restarts.
+   SOLID WHITE TYPOGRAPHY
 ========================================= */
 
-@supports ((background-clip: text) or (-webkit-background-clip: text)) {
-  /* Shared gradient properties */
+.landing-expertise,
+.landing-headline-in,
+.landing-airflow,
+.landing-visualisation {
+  background: none;
 
-  .landing-expertise,
-  .landing-airflow,
-  .landing-visualisation {
-    background-image: repeating-linear-gradient(
-      90deg,
-      var(--gradient-white) 0%,
-      var(--gradient-white) 8%,
-
-      var(--gradient-ice) 14%,
-      var(--gradient-sky) 19%,
-
-      var(--gradient-cyan) 24%,
-      var(--gradient-blue) 29%,
-
-      var(--gradient-sky) 34%,
-      var(--gradient-ice) 40%,
-
-      var(--gradient-white) 46%,
-      var(--gradient-white) 50%
-    );
-
-    background-size: 200% 100%;
-    background-position: 100% 50%;
-    background-repeat: repeat-x;
-
-    background-clip: text;
-    -webkit-background-clip: text;
-
-    color: transparent;
-    -webkit-text-fill-color: transparent;
-
-    animation-name: landing-liquid-gradient;
-    animation-timing-function: linear;
-    animation-iteration-count: infinite;
-    animation-fill-mode: both;
-  }
-
-  /* Expertise animation */
-
-  .landing-expertise {
-    animation-duration: var(--expertise-gradient-speed);
-
-    animation-delay: -1s;
-  }
-
-  /* Airflow animation */
-
-  .landing-airflow {
-    animation-duration: var(--airflow-gradient-speed);
-
-    animation-delay: -2s;
-  }
-
-  /* Visualisation animation */
-
-  .landing-visualisation {
-    animation-duration: var(--airflow-gradient-speed);
-
-    animation-delay: -4s;
-  }
-}
-
-/* Seamless colour flow */
-
-@keyframes landing-liquid-gradient {
-  0% {
-    background-position: 100% 50%;
-  }
-
-  100% {
-    background-position: 0% 50%;
-  }
-}
-
-/* =========================================
-   GRADIENT & PRELOADER SYNCHRONISATION
-
-   Pause the gradient while the intro runs.
-   Resume during the live homepage reveal.
-
-   Existing preloader classes are preserved.
-========================================= */
-
-html.is-loading:not(.is-live-preview) .landing-expertise,
-html.is-loading:not(.is-live-preview) .landing-airflow,
-html.is-loading:not(.is-live-preview) .landing-visualisation {
-  animation-play-state: paused;
-}
-
-html.is-live-preview .landing-expertise,
-html.is-live-preview .landing-airflow,
-html.is-live-preview .landing-visualisation,
-html:not(.is-loading) .landing-expertise,
-html:not(.is-loading) .landing-airflow,
-html:not(.is-loading) .landing-visualisation {
-  animation-play-state: running;
-}
-
-/* =========================================
-   SERVICES LIST
-========================================= */
-
-.landing-service-list {
-  position: absolute;
-
-  top: 20px;
-  right: 0;
-
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-
-  gap: 10px;
-
-  width: max-content;
-  max-width: 25%;
-
-  padding-right: 0.5vw;
-}
-
-.landing-service-line {
-  display: block;
-
-  width: 32px;
-  height: 2px;
-
-  margin-bottom: 12px;
-
-  background-color: #ffffff;
-}
-
-.landing-service-item {
-  font-size: clamp(12px, 1.35vw, 22px);
-  font-weight: 400;
-
-  line-height: 1.25;
-  letter-spacing: -0.025em;
-}
-
-/* =========================================
-   BOTTOM SECTION
-========================================= */
-
-.landing-bottom {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-
-  gap: 40px;
-
-  width: 100%;
-
-  margin-top: clamp(30px, 5vh, 70px);
-}
-
-.landing-description {
-  width: 100%;
-  max-width: 465px;
-
-  margin: 0;
-
-  font-size: clamp(14px, 1.25vw, 21px);
-  font-weight: 400;
-
-  line-height: 1.5;
-  letter-spacing: -0.015em;
-
-  color: rgba(255, 255, 255, 0.9);
-}
-
-/* =========================================
-   CALL TO ACTION BUTTONS
-========================================= */
-
-.landing-actions {
-  display: flex;
-  align-items: center;
-
-  gap: 18px;
-
-  flex-shrink: 0;
-}
-
-.landing-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  gap: 20px;
-
-  min-height: 55px;
-
-  padding: 16px 32px;
-
-  border: 1.5px solid #ffffff;
-  border-radius: 100px;
-
-  font-size: 15px;
-  font-weight: 600;
-
-  white-space: nowrap;
-
-  transition:
-    background-color 0.35s ease,
-    color 0.35s ease,
-    border-color 0.35s ease,
-    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.landing-button-primary {
-  background-color: #ffffff;
-  color: #111111 !important;
-}
-
-.landing-button-primary:hover {
-  background-color: transparent;
-  color: #ffffff !important;
-
-  transform: translateY(-3px);
-}
-
-.landing-button-primary svg {
-  flex-shrink: 0;
-
-  transition: transform 0.35s ease;
-}
-
-.landing-button-primary:hover svg {
-  transform: translateX(4px);
-}
-
-.landing-button-secondary {
-  background-color: transparent;
   color: #ffffff;
+
+  -webkit-text-fill-color: #ffffff;
+  -webkit-text-stroke: 0;
+
+  text-shadow: none;
+  filter: none;
+
+  animation: none;
 }
 
-.landing-button-secondary:hover {
-  background-color: #ffffff;
-  color: #111111;
-
-  transform: translateY(-3px);
-}
+/* =========================================
+   ACCESSIBILITY
+========================================= */
 
 .landing-page a:focus-visible,
 .landing-page button:focus-visible {
   outline: 2px solid #ffffff;
+
   outline-offset: 6px;
 }
 
@@ -737,82 +912,45 @@ html:not(.is-loading) .landing-visualisation {
 ========================================= */
 
 @media (min-width: 1800px) {
-  .landing-navbar {
-    padding-top: 40px;
-  }
+  .landing-page {
+    --navigation-size: 1.55vw;
 
-  .landing-brand-logo {
-    width: 100px;
-    height: 70px;
-  }
+    --navbar-padding-y: 3vh;
 
-  .landing-brand-name {
-    font-size: 36px;
-  }
+    --menu-button-size: 60px;
 
-  .landing-brand-subtitle {
-    font-size: 14px;
-  }
+    --menu-bar-width: 46px;
+    --menu-bar-height: 2px;
+    --menu-bar-gap: 12px;
 
-  .landing-nav-link {
-    font-size: 16px;
-  }
-
-  .landing-button {
-    min-height: 65px;
-    padding-inline: 40px;
-    font-size: 17px;
+    --brand-gap: 16px;
+    --brand-divider-height: 48px;
   }
 }
 
 /* =========================================
-   SMALL DESKTOP / LAPTOP
+   LAPTOP
 ========================================= */
 
 @media (max-width: 1200px) {
-  .landing-brand {
-    gap: 12px;
-  }
+  .landing-page {
+    --expertise-size: 10.2vw;
+    --airflow-size: 8vw;
 
-  .landing-brand-logo {
-    width: 62px;
-    height: 46px;
-  }
+    --navigation-size: 1.6vw;
 
-  .landing-brand-name {
-    font-size: 23px;
-  }
+    --headline-bottom: 9vh;
 
-  .landing-brand-subtitle {
-    font-size: 9px;
-  }
+    --menu-button-size: 44px;
 
-  .landing-brand-divider {
-    height: 35px;
-  }
+    --menu-bar-width: 34px;
+    --menu-bar-gap: 9px;
 
-  .landing-navigation {
-    gap: 28px;
-  }
+    --brand-name-size: 24px;
+    --brand-subtitle-size: 10px;
 
-  .landing-nav-link {
-    font-size: 12px;
-  }
-
-  .landing-service-list {
-    gap: 8px;
-  }
-
-  .landing-actions {
-    gap: 12px;
-  }
-
-  .landing-button {
-    min-height: 48px;
-
-    padding: 12px 24px;
-
-    font-size: 13px;
+    --brand-gap: 10px;
+    --brand-divider-height: 34px;
   }
 }
 
@@ -822,66 +960,72 @@ html:not(.is-loading) .landing-visualisation {
 
 @media (max-width: 900px) {
   .landing-page {
-    --landing-padding: 5vw;
-    --expertise-size: 13.5vw;
-    --airflow-size: 8vw;
+    --landing-padding: 3vw;
+    --headline-right-padding: 3vw;
+
+    --logo-width: 9vw;
+
+    --expertise-size: 11.5vw;
+    --airflow-size: 8.1vw;
+
+    --headline-in-size: 5vw;
+
+    --headline-row-gap: 2vw;
+    --headline-bottom: 10vh;
+
+    --navigation-size: 14px;
+
+    --navbar-padding-y: 25px;
+
+    --menu-bar-width: 30px;
+    --menu-bar-gap: 8px;
+
+    --brand-expanded-width: 250px;
+
+    --brand-name-size: 22px;
+    --brand-subtitle-size: 10px;
+
+    --brand-divider-height: 30px;
   }
 
   .landing-navbar {
-    grid-template-columns: 1fr auto;
+    --nav-brand-track: 12vw;
 
-    padding: 24px 5vw;
+    grid-template-columns:
+      var(--nav-brand-track)
+      minmax(0, 1fr)
+      auto;
+
+    column-gap: 12px;
+  }
+
+  .landing-navigation {
+    gap: 12px;
+  }
+}
+
+/* =========================================
+   COMPACT NAVIGATION
+
+   Prevents logo expansion from colliding
+   with navigation on smaller tablets.
+========================================= */
+
+@media (max-width: 760px) {
+  .landing-navbar {
+    grid-template-columns:
+      minmax(0, 1fr)
+      auto;
+
+    column-gap: 12px;
   }
 
   .landing-navigation {
     display: none;
   }
 
-  .landing-content {
-    padding-top: 180px;
-    padding-bottom: 40px;
-  }
-
-  .landing-service-list {
-    position: relative;
-
-    top: auto;
-    right: auto;
-
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-
-    width: 100%;
-    max-width: none;
-
-    margin-top: 40px;
-    padding-right: 0;
-
-    gap: 12px 30px;
-  }
-
-  .landing-service-line {
-    grid-column: 1 / -1;
-
-    margin-bottom: 2px;
-  }
-
-  .landing-service-item {
-    font-size: 15px;
-  }
-
-  .landing-bottom {
-    margin-top: 40px;
-
-    flex-direction: column;
-    align-items: flex-start;
-
-    gap: 25px;
-  }
-
-  .landing-description {
-    max-width: 450px;
-    font-size: 16px;
+  .landing-menu-button {
+    display: flex;
   }
 }
 
@@ -891,11 +1035,32 @@ html:not(.is-loading) .landing-visualisation {
 
 @media (max-width: 600px) {
   .landing-page {
-    --landing-padding: 6vw;
-    --expertise-size: 16.2vw;
+    --landing-padding: 5vw;
+    --headline-right-padding: 5vw;
+
+    --logo-width: 62px;
+
+    --expertise-size: 16vw;
     --airflow-size: 12vw;
 
-    min-height: 100svh;
+    --headline-in-size: 7vw;
+
+    --headline-row-gap: 3vw;
+    --headline-bottom: 11vh;
+
+    --navbar-padding-y: 22px;
+
+    --menu-button-size: 44px;
+
+    --menu-bar-width: 30px;
+    --menu-bar-height: 1.5px;
+    --menu-bar-gap: 9px;
+
+    --brand-name-size: 21px;
+    --brand-subtitle-size: 9px;
+
+    --brand-gap: 8px;
+    --brand-divider-height: 29px;
   }
 
   .landing-background {
@@ -903,204 +1068,157 @@ html:not(.is-loading) .landing-visualisation {
   }
 
   .landing-navbar {
-    padding: 20px 6vw;
-  }
-
-  .landing-brand {
-    gap: 11px;
-  }
-
-  .landing-brand-logo {
-    width: 48px;
-    height: 36px;
-  }
-
-  .landing-brand-divider {
-    height: 32px;
-  }
-
-  .landing-brand-name {
-    font-size: 21px;
-  }
-
-  .landing-brand-subtitle {
-    font-size: 8px;
-  }
-
-  .landing-menu-button {
-    width: 40px;
-    height: 40px;
-
-    gap: 9px;
-  }
-
-  .landing-menu-button span {
-    width: 30px;
-  }
-
-  .landing-menu-button.is-active span:first-child {
-    transform: translateY(5.25px) rotate(45deg);
-  }
-
-  .landing-menu-button.is-active span:last-child {
-    width: 30px;
-
-    transform: translateY(-5.25px) rotate(-45deg);
+    grid-template-columns:
+      minmax(0, 1fr)
+      auto;
   }
 
   .landing-menu-panel {
-    top: 85px;
     right: 5vw;
+    left: 5vw;
 
-    width: 90vw;
+    width: auto;
 
-    padding: 15px 25px;
+    padding: 18px 24px;
   }
 
   .landing-menu-link {
-    font-size: 30px;
+    font-size: 27px;
   }
 
   .landing-content {
-    padding-top: clamp(65px, 13vh, 150px);
-    padding-bottom: 30px;
-  }
+    padding-top: 100px;
 
-  .landing-copyright {
-    margin-bottom: 17px;
-
-    font-size: 19px;
+    padding-bottom: var(--headline-bottom);
   }
 
   .landing-headline {
-    letter-spacing: -0.06em;
+    letter-spacing: -0.035em;
   }
 
   .landing-headline-row-first {
-    gap: 12px;
-  }
+    gap: 3vw;
 
-  .landing-headline-in {
-    font-size: 7vw;
+    line-height: 1.1;
   }
 
   .landing-headline-row-second {
     flex-direction: column;
+
     align-items: flex-start;
     justify-content: flex-start;
 
-    gap: 3px;
+    gap: 2vw;
 
-    margin-top: 8px;
-    padding-left: 6vw;
+    padding-left: 5vw;
 
-    line-height: 1.05;
+    line-height: 1.1;
   }
 
   .landing-airflow {
-    font-size: 14vw;
+    font-size: 15vw;
   }
 
   .landing-visualisation {
-    font-size: 11.5vw;
+    font-size: 11.8vw;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 360px) {
+  .landing-page {
+    --logo-width: 52px;
+
+    --expertise-size: 15.8vw;
+
+    --headline-bottom: 9vh;
+
+    --menu-bar-width: 28px;
+
+    --brand-name-size: 19px;
+    --brand-subtitle-size: 8px;
+    --brand-gap: 7px;
   }
 
-  .landing-service-list {
-    display: flex;
-    flex-direction: column;
+  .landing-menu-link {
+    font-size: 25px;
+  }
+}
 
-    gap: 7px;
+/* =========================================
+   SHORT LANDSCAPE SCREENS
+========================================= */
 
-    margin-top: 30px;
+@media (min-width: 601px) and (max-height: 500px) {
+  .landing-content {
+    padding-top: 40px;
+    padding-bottom: 5vh;
   }
 
-  .landing-service-line {
-    width: 25px;
-    margin-bottom: 5px;
+  .landing-page {
+    --expertise-size: 9vw;
+    --airflow-size: 7vw;
   }
 
-  .landing-service-item {
-    font-size: 14px;
+  .landing-menu-panel {
+    max-height: calc(100svh - 110px);
+
+    overflow-y: auto;
   }
 
-  .landing-bottom {
-    margin-top: 25px;
+  .landing-menu-link {
+    padding-block: 12px;
 
-    gap: 24px;
-  }
-
-  .landing-description {
-    max-width: 340px;
-
-    font-size: 13px;
-    line-height: 1.55;
-  }
-
-  .landing-actions {
-    width: 100%;
-    gap: 10px;
-  }
-
-  .landing-button {
-    flex: 1;
-
-    gap: 10px;
-
-    min-height: 46px;
-
-    padding: 12px 14px;
-
-    font-size: 12px;
-  }
-
-  .landing-button-primary svg {
-    width: 16px;
-    height: 16px;
+    font-size: 24px;
   }
 }
 
 /* =========================================
    EXISTING HOMEPAGE ENTRANCE ANIMATIONS
 
-   Preserved from the corrected project.
+   Preserve landing-motion.ts selectors.
 ========================================= */
 
 @media (prefers-reduced-motion: no-preference) {
   .landing-motion-visible .landing-navbar {
-    animation: landing-rise 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-
-  .landing-motion-visible .landing-copyright {
-    animation: landing-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+    animation: landing-rise 0.75s var(--landing-ease) both;
   }
 
   .landing-motion-visible .landing-headline-row-first {
-    animation: landing-mask-reveal 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.08s
-      both;
+    animation: landing-mask-reveal var(--landing-reveal-duration)
+      var(--landing-ease) 0.08s both;
   }
 
   .landing-motion-visible .landing-headline-row-second {
-    animation: landing-mask-reveal 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.17s
-      both;
-  }
-
-  .landing-motion-visible .landing-service-list,
-  .landing-motion-visible .landing-bottom {
-    animation: landing-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
+    animation: landing-mask-reveal var(--landing-reveal-duration)
+      var(--landing-ease) 0.17s both;
   }
 }
+
+/* =========================================
+   NAVBAR REVEAL
+========================================= */
 
 @keyframes landing-rise {
   from {
     opacity: 0;
+
     transform: translateY(18px);
   }
 
   to {
     opacity: 1;
+
     transform: translateY(0);
   }
 }
+
+/* =========================================
+   HEADLINE MASK REVEAL
+========================================= */
 
 @keyframes landing-mask-reveal {
   from {
@@ -1121,10 +1239,9 @@ html:not(.is-loading) .landing-visualisation {
 }
 
 /* =========================================
-   EXISTING PRELOADER LIVE PREVIEW
+   PRELOADER LIVE PREVIEW
 
-   Important:
-   Do not remove this section.
+   DO NOT REMOVE.
 ========================================= */
 
 html.is-loading.is-live-preview .landing-page {
@@ -1132,52 +1249,15 @@ html.is-loading.is-live-preview .landing-page {
 }
 
 /* =========================================
-   ADDITIONAL RESPONSIVE FIXES
-========================================= */
-
-@media (min-width: 901px) and (max-width: 1200px) {
-  .landing-navbar {
-    grid-template-columns: auto 1fr auto;
-
-    column-gap: 24px;
-  }
-}
-
-@media (max-width: 360px) {
-  .landing-brand-subtitle {
-    font-size: 7px;
-  }
-
-  .landing-brand-logo {
-    width: 42px;
-  }
-
-  .landing-actions {
-    flex-wrap: wrap;
-  }
-
-  .landing-button {
-    min-width: 125px;
-  }
-}
-
-/* =========================================
-   REDUCED MOTION / ACCESSIBILITY
+   REDUCED MOTION
 ========================================= */
 
 @media (prefers-reduced-motion: reduce) {
   .landing-page *,
   .landing-page *::before,
   .landing-page *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-  }
-
-  .landing-expertise,
-  .landing-airflow,
-  .landing-visualisation {
     animation: none !important;
 
-    background-position: 50% 50%;
+    transition: none !important;
   }
 }
