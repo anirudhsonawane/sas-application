@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 504 504">
+  <title>AP logo</title>
+  <rect width="504" height="504" rx="86" fill="#00ACDE"/>
+  <g fill="#FFFFFF" transform="translate(0 5)">
+    <path d="M213 96 370 393H295L212 225 178 285H224L251 343H145L117 393H44Z"/>
+    <path d="M234 98H380C429 98 468 135 468 184S429 271 378 271V366L312 256V209H379C394 209 404 199 404 185S394 161 379 161H265Z"/>
+  </g>
+</svg>
