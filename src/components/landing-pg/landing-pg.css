@@ -4,7 +4,7 @@
 ========================================= */
 
 .landing-page {
-  /* Design controls */
+  /* Layout controls */
 
   --landing-padding: 4.5vw;
   --landing-font: inherit;
@@ -14,6 +14,19 @@
 
   --landing-white: #ffffff;
   --landing-cyan: #00d9ee;
+
+  /* =====================================
+     ANIMATED GRADIENT CONTROLS
+  ===================================== */
+
+  --expertise-gradient-speed: 7s;
+  --airflow-gradient-speed: 9s;
+
+  --gradient-white: #ffffff;
+  --gradient-ice: #d5f8ff;
+  --gradient-sky: #82dfff;
+  --gradient-cyan: #00d9ee;
+  --gradient-blue: #448bff;
 
   position: relative;
   isolation: isolate;
@@ -84,11 +97,14 @@
   z-index: 20;
 
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-columns:
+    minmax(0, 1fr)
+    auto
+    minmax(0, 1fr);
+
   align-items: center;
 
   width: 100%;
-
   padding: 28px 3vw;
 }
 
@@ -99,7 +115,6 @@
 .landing-brand {
   display: inline-flex;
   align-items: center;
-
   justify-self: start;
 
   gap: 18px;
@@ -112,7 +127,6 @@
   height: 54px;
 
   object-fit: contain;
-
   flex-shrink: 0;
 }
 
@@ -169,7 +183,6 @@
   font-weight: 500;
 
   text-transform: uppercase;
-
   white-space: nowrap;
 }
 
@@ -182,7 +195,6 @@
   left: 0;
 
   height: 1px;
-
   background-color: #ffffff;
 
   transform: scaleX(0);
@@ -222,7 +234,6 @@
   background: transparent;
 
   cursor: pointer;
-
   z-index: 30;
 }
 
@@ -249,6 +260,7 @@
 
 .landing-menu-button.is-active span:last-child {
   width: 40px;
+
   transform: translateY(-6.75px) rotate(-45deg);
 }
 
@@ -418,7 +430,6 @@
   gap: 1.5vw;
 
   line-height: 0.98;
-
   white-space: nowrap;
 }
 
@@ -428,22 +439,7 @@
   font-size: var(--expertise-size);
   font-weight: inherit;
 
-  background: linear-gradient(
-    115deg,
-    #ffffff 0%,
-    #ffffff 17%,
-    #bcf3ff 24%,
-    #00c8ef 35%,
-    #8ecdf9 43%,
-    #ffffff 55%,
-    #ffffff 100%
-  );
-
-  background-clip: text;
-  -webkit-background-clip: text;
-
-  color: transparent;
-  -webkit-text-fill-color: transparent;
+  color: #ffffff;
 }
 
 .landing-headline-in {
@@ -469,29 +465,120 @@
   white-space: nowrap;
 }
 
-.landing-airflow {
+.landing-airflow,
+.landing-visualisation {
   display: inline-block;
 
   color: #ffffff;
 }
 
-.landing-visualisation {
-  display: inline-block;
+/* =========================================
+   CUSTOM LIQUID GRADIENT ANIMATION
 
-  background: linear-gradient(
-    100deg,
-    #ffffff 0%,
-    #e7faff 25%,
-    #8df1ff 55%,
-    #00d9ee 90%,
-    #00d9ee 100%
-  );
+   Seamless horizontal colour movement.
+   The pattern repeats every 50%.
+   No visible jump when the loop restarts.
+========================================= */
 
-  background-clip: text;
-  -webkit-background-clip: text;
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+  /* Shared gradient properties */
 
-  color: transparent;
-  -webkit-text-fill-color: transparent;
+  .landing-expertise,
+  .landing-airflow,
+  .landing-visualisation {
+    background-image: repeating-linear-gradient(
+      90deg,
+      var(--gradient-white) 0%,
+      var(--gradient-white) 8%,
+
+      var(--gradient-ice) 14%,
+      var(--gradient-sky) 19%,
+
+      var(--gradient-cyan) 24%,
+      var(--gradient-blue) 29%,
+
+      var(--gradient-sky) 34%,
+      var(--gradient-ice) 40%,
+
+      var(--gradient-white) 46%,
+      var(--gradient-white) 50%
+    );
+
+    background-size: 200% 100%;
+    background-position: 100% 50%;
+    background-repeat: repeat-x;
+
+    background-clip: text;
+    -webkit-background-clip: text;
+
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+
+    animation-name: landing-liquid-gradient;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-fill-mode: both;
+  }
+
+  /* Expertise animation */
+
+  .landing-expertise {
+    animation-duration: var(--expertise-gradient-speed);
+
+    animation-delay: -1s;
+  }
+
+  /* Airflow animation */
+
+  .landing-airflow {
+    animation-duration: var(--airflow-gradient-speed);
+
+    animation-delay: -2s;
+  }
+
+  /* Visualisation animation */
+
+  .landing-visualisation {
+    animation-duration: var(--airflow-gradient-speed);
+
+    animation-delay: -4s;
+  }
+}
+
+/* Seamless colour flow */
+
+@keyframes landing-liquid-gradient {
+  0% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* =========================================
+   GRADIENT & PRELOADER SYNCHRONISATION
+
+   Pause the gradient while the intro runs.
+   Resume during the live homepage reveal.
+
+   Existing preloader classes are preserved.
+========================================= */
+
+html.is-loading:not(.is-live-preview) .landing-expertise,
+html.is-loading:not(.is-live-preview) .landing-airflow,
+html.is-loading:not(.is-live-preview) .landing-visualisation {
+  animation-play-state: paused;
+}
+
+html.is-live-preview .landing-expertise,
+html.is-live-preview .landing-airflow,
+html.is-live-preview .landing-visualisation,
+html:not(.is-loading) .landing-expertise,
+html:not(.is-loading) .landing-airflow,
+html:not(.is-loading) .landing-visualisation {
+  animation-play-state: running;
 }
 
 /* =========================================
@@ -722,7 +809,9 @@
 
   .landing-button {
     min-height: 48px;
+
     padding: 12px 24px;
+
     font-size: 13px;
   }
 }
@@ -841,6 +930,7 @@
   .landing-menu-button {
     width: 40px;
     height: 40px;
+
     gap: 9px;
   }
 
@@ -854,6 +944,7 @@
 
   .landing-menu-button.is-active span:last-child {
     width: 30px;
+
     transform: translateY(-5.25px) rotate(-45deg);
   }
 
@@ -934,6 +1025,7 @@
 
   .landing-bottom {
     margin-top: 25px;
+
     gap: 24px;
   }
 
@@ -968,7 +1060,109 @@
 }
 
 /* =========================================
-   REDUCED MOTION
+   EXISTING HOMEPAGE ENTRANCE ANIMATIONS
+
+   Preserved from the corrected project.
+========================================= */
+
+@media (prefers-reduced-motion: no-preference) {
+  .landing-motion-visible .landing-navbar {
+    animation: landing-rise 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .landing-motion-visible .landing-copyright {
+    animation: landing-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+  }
+
+  .landing-motion-visible .landing-headline-row-first {
+    animation: landing-mask-reveal 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.08s
+      both;
+  }
+
+  .landing-motion-visible .landing-headline-row-second {
+    animation: landing-mask-reveal 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.17s
+      both;
+  }
+
+  .landing-motion-visible .landing-service-list,
+  .landing-motion-visible .landing-bottom {
+    animation: landing-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
+  }
+}
+
+@keyframes landing-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes landing-mask-reveal {
+  from {
+    opacity: 0;
+
+    transform: translateY(0.22em);
+
+    clip-path: inset(100% -5% -25% -5%);
+  }
+
+  to {
+    opacity: 1;
+
+    transform: translateY(0);
+
+    clip-path: inset(-15% -5% -25% -5%);
+  }
+}
+
+/* =========================================
+   EXISTING PRELOADER LIVE PREVIEW
+
+   Important:
+   Do not remove this section.
+========================================= */
+
+html.is-loading.is-live-preview .landing-page {
+  min-height: var(--preview-height, 100svh);
+}
+
+/* =========================================
+   ADDITIONAL RESPONSIVE FIXES
+========================================= */
+
+@media (min-width: 901px) and (max-width: 1200px) {
+  .landing-navbar {
+    grid-template-columns: auto 1fr auto;
+
+    column-gap: 24px;
+  }
+}
+
+@media (max-width: 360px) {
+  .landing-brand-subtitle {
+    font-size: 7px;
+  }
+
+  .landing-brand-logo {
+    width: 42px;
+  }
+
+  .landing-actions {
+    flex-wrap: wrap;
+  }
+
+  .landing-button {
+    min-width: 125px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION / ACCESSIBILITY
 ========================================= */
 
 @media (prefers-reduced-motion: reduce) {
@@ -978,51 +1172,12 @@
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
-}
 
-/* Entrance: starts with the live homepage preview, not at initial mount.
-   The last frame is identical to the normal layout. */
-@media (prefers-reduced-motion: no-preference) {
-  .landing-motion-visible .landing-navbar {
-    animation: landing-rise 0.75s cubic-bezier(.22,1,.36,1) both;
-  }
-  .landing-motion-visible .landing-copyright {
-    animation: landing-rise 0.8s cubic-bezier(.22,1,.36,1) 0.1s both;
-  }
-  .landing-motion-visible .landing-headline-row-first {
-    animation: landing-mask-reveal 1.05s cubic-bezier(.22,1,.36,1) 0.08s both;
-  }
-  .landing-motion-visible .landing-headline-row-second {
-    animation: landing-mask-reveal 1.05s cubic-bezier(.22,1,.36,1) 0.17s both;
-  }
-  .landing-motion-visible .landing-service-list,
-  .landing-motion-visible .landing-bottom {
-    animation: landing-rise 0.9s cubic-bezier(.22,1,.36,1) 0.22s both;
-  }
-}
-@keyframes landing-rise {
-  from { opacity: 0; transform: translateY(18px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-@keyframes landing-mask-reveal {
-  from { opacity: 0; transform: translateY(0.22em); clip-path: inset(100% -5% -25% -5%); }
-  to { opacity: 1; transform: translateY(0); clip-path: inset(-15% -5% -25% -5%); }
-}
+  .landing-expertise,
+  .landing-airflow,
+  .landing-visualisation {
+    animation: none !important;
 
-/* Keep the live preview at the exact size measured by the intro canvas. */
-html.is-loading.is-live-preview .landing-page {
-  min-height: var(--preview-height, 100svh);
-}
-
-@media (min-width: 901px) and (max-width: 1200px) {
-  .landing-navbar {
-    grid-template-columns: auto 1fr auto;
-    column-gap: 24px;
+    background-position: 50% 50%;
   }
-}
-@media (max-width: 360px) {
-  .landing-brand-subtitle { font-size: 7px; }
-  .landing-brand-logo { width: 42px; }
-  .landing-actions { flex-wrap: wrap; }
-  .landing-button { min-width: 125px; }
 }
