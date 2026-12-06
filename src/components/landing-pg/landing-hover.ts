@@ -12,51 +12,59 @@ import gsap from "gsap";
 ========================================= */
 
 const HOVER_CONFIG = {
-  ease: "power3.out",
+  /* Global easing */
+
+  ease: "power2.inOut",
+
+  /* Global playback speed */
+
+  hoverInSpeed: 1,
+  hoverOutSpeed: 1,
 
   /* Brand animation */
 
   brand: {
-    duration: 0.35,
-    dividerDuration: 0.2,
-    nameDuration: 0.3,
-    subtitleDuration: 0.3,
-    nameDelay: 0.025,
-    subtitleDelay: 0.05,
+    duration: 0.55,
+    dividerDuration: 0.35,
+    nameDuration: 0.45,
+    subtitleDuration: 0.45,
+    nameDelay: 0.04,
+    subtitleDelay: 0.08,
   },
 
   /* Navbar animation */
 
   navigation: {
-    duration: 0.25,
-    stagger: 0.015,
-    underlineDuration: 0.25,
+    duration: 0.5,
+    stagger: 0.022,
+    underlineDuration: 0.5,
   },
 
   /* Hamburger animation */
 
   hamburger: {
-    duration: 0.2,
+    duration: 0.35,
     scale: 0.65,
   },
 
   /* Main headline animation */
 
   headline: {
-    duration: 0.4,
+    duration: 0.65,
     distance: 125,
-    ease: "power3.out",
+    ease: "power2.inOut",
   },
 
   /* Expanded menu links */
 
   menu: {
-    duration: 0.25,
+    duration: 0.4,
     textDistance: 8,
     arrowX: 4,
     arrowY: -4,
   },
 };
+
 /* =========================================
    LANDING HOVER HOOK
 ========================================= */
@@ -101,15 +109,23 @@ export function useLandingHover(pageRef: RefObject<HTMLElement | null>) {
 
           let keyboardFocused = element.matches(":focus-visible");
 
+          /* =================================
+             UPDATE ANIMATION STATE
+          ================================= */
+
           const update = () => {
             const active = isEnabled() && (pointerInside || keyboardFocused);
 
             if (active) {
-              timeline.timeScale(1).play();
+              timeline.timeScale(HOVER_CONFIG.hoverInSpeed).play();
             } else {
-              timeline.timeScale(1.5).reverse();
+              timeline.timeScale(HOVER_CONFIG.hoverOutSpeed).reverse();
             }
           };
+
+          /* =================================
+             POINTER ENTER
+          ================================= */
 
           const handleEnter = (event: PointerEvent) => {
             if (event.pointerType === "touch") {
@@ -121,11 +137,19 @@ export function useLandingHover(pageRef: RefObject<HTMLElement | null>) {
             update();
           };
 
+          /* =================================
+             POINTER LEAVE
+          ================================= */
+
           const handleLeave = () => {
             pointerInside = false;
 
             update();
           };
+
+          /* =================================
+             KEYBOARD FOCUS
+          ================================= */
 
           const handleFocus = () => {
             keyboardFocused = element.matches(":focus-visible");
@@ -133,11 +157,19 @@ export function useLandingHover(pageRef: RefObject<HTMLElement | null>) {
             update();
           };
 
+          /* =================================
+             KEYBOARD BLUR
+          ================================= */
+
           const handleBlur = () => {
             keyboardFocused = false;
 
             update();
           };
+
+          /* =================================
+             REGISTER EVENT LISTENERS
+          ================================= */
 
           element.addEventListener("pointerenter", handleEnter);
 
@@ -146,6 +178,10 @@ export function useLandingHover(pageRef: RefObject<HTMLElement | null>) {
           element.addEventListener("focusin", handleFocus);
 
           element.addEventListener("focusout", handleBlur);
+
+          /* =================================
+             REMOVE EVENT LISTENERS
+          ================================= */
 
           cleanups.push(() => {
             element.removeEventListener("pointerenter", handleEnter);
@@ -183,7 +219,9 @@ export function useLandingHover(pageRef: RefObject<HTMLElement | null>) {
         );
 
         if (navbar && brand && brandDivider && brandName && brandSubtitle) {
-          /* Initial positions */
+          /* =================================
+             INITIAL BRAND POSITIONS
+          ================================= */
 
           gsap.set(navbar, {
             "--gsap-brand-progress": 0,
@@ -191,26 +229,35 @@ export function useLandingHover(pageRef: RefObject<HTMLElement | null>) {
 
           gsap.set(brandDivider, {
             scaleY: 0,
+
             opacity: 0,
+
             transformOrigin: "center center",
           });
 
           gsap.set(brandName, {
             x: 0,
+
             xPercent: -105,
+
             opacity: 0,
           });
 
           gsap.set(brandSubtitle, {
             x: 0,
+
             xPercent: -105,
+
             opacity: 0,
           });
 
-          /* Brand hover timeline */
+          /* =================================
+             BRAND HOVER TIMELINE
+          ================================= */
 
           const brandTimeline = gsap.timeline({
             paused: true,
+
             defaults: {
               ease: HOVER_CONFIG.ease,
             },
@@ -224,6 +271,7 @@ export function useLandingHover(pageRef: RefObject<HTMLElement | null>) {
               navbar,
               {
                 "--gsap-brand-progress": 1,
+
                 duration: HOVER_CONFIG.brand.duration,
               },
               0,
@@ -235,7 +283,9 @@ export function useLandingHover(pageRef: RefObject<HTMLElement | null>) {
               brandDivider,
               {
                 scaleY: 1,
+
                 opacity: 1,
+
                 duration: HOVER_CONFIG.brand.dividerDuration,
               },
               0,
@@ -247,7 +297,9 @@ export function useLandingHover(pageRef: RefObject<HTMLElement | null>) {
               brandName,
               {
                 xPercent: 0,
+
                 opacity: 1,
+
                 duration: HOVER_CONFIG.brand.nameDuration,
               },
               HOVER_CONFIG.brand.nameDelay,
@@ -259,11 +311,15 @@ export function useLandingHover(pageRef: RefObject<HTMLElement | null>) {
               brandSubtitle,
               {
                 xPercent: 0,
+
                 opacity: 1,
+
                 duration: HOVER_CONFIG.brand.subtitleDuration,
               },
               HOVER_CONFIG.brand.subtitleDelay,
             );
+
+          /* Register logo hover */
 
           bindHover(brand, brandTimeline);
         }
@@ -281,8 +337,13 @@ export function useLandingHover(pageRef: RefObject<HTMLElement | null>) {
 
           if (!letters.length) return;
 
+          /* =================================
+             INITIAL LETTER POSITIONS
+          ================================= */
+
           gsap.set(letters, {
             y: 0,
+
             yPercent: 0,
           });
 
@@ -290,8 +351,13 @@ export function useLandingHover(pageRef: RefObject<HTMLElement | null>) {
             "--gsap-underline-progress": 0,
           });
 
+          /* =================================
+             NAVIGATION HOVER TIMELINE
+          ================================= */
+
           const navigationTimeline = gsap.timeline({
             paused: true,
+
             defaults: {
               ease: HOVER_CONFIG.ease,
             },
@@ -305,9 +371,12 @@ export function useLandingHover(pageRef: RefObject<HTMLElement | null>) {
               letters,
               {
                 yPercent: -100,
+
                 duration: HOVER_CONFIG.navigation.duration,
+
                 stagger: {
                   each: HOVER_CONFIG.navigation.stagger,
+
                   from: "start",
                 },
               },
@@ -320,10 +389,13 @@ export function useLandingHover(pageRef: RefObject<HTMLElement | null>) {
               link,
               {
                 "--gsap-underline-progress": 1,
+
                 duration: HOVER_CONFIG.navigation.underlineDuration,
               },
               0,
             );
+
+          /* Register navigation hover */
 
           bindHover(link, navigationTimeline);
         });
@@ -347,12 +419,21 @@ export function useLandingHover(pageRef: RefObject<HTMLElement | null>) {
         );
 
         if (menu && menuTrigger && bottomBar) {
+          /* =================================
+             INITIAL BOTTOM LINE SCALE
+          ================================= */
+
           gsap.set(bottomBar, {
             "--gsap-menu-scale": 1,
           });
 
+          /* =================================
+             HAMBURGER HOVER TIMELINE
+          ================================= */
+
           const hamburgerTimeline = gsap.timeline({
             paused: true,
+
             defaults: {
               ease: HOVER_CONFIG.ease,
             },
@@ -364,14 +445,27 @@ export function useLandingHover(pageRef: RefObject<HTMLElement | null>) {
             duration: HOVER_CONFIG.hamburger.duration,
           });
 
+          /* =================================
+             REGISTER HAMBURGER HOVER
+
+             Hover remains disabled while
+             the expanded menu is open.
+          ================================= */
+
           const updateHamburger = bindHover(
             menuTrigger,
+
             hamburgerTimeline,
+
             () => !menu.classList.contains("is-open"),
           );
 
-          /* Reset hover scale whenever
-             the hamburger menu opens. */
+          /* =================================
+             OBSERVE MENU OPEN / CLOSE STATE
+
+             Restore the full bottom line
+             whenever the menu opens.
+          ================================= */
 
           const menuObserver = new MutationObserver(() => {
             updateHamburger();
@@ -379,6 +473,7 @@ export function useLandingHover(pageRef: RefObject<HTMLElement | null>) {
 
           menuObserver.observe(menu, {
             attributes: true,
+
             attributeFilter: ["class"],
           });
 
@@ -404,18 +499,29 @@ export function useLandingHover(pageRef: RefObject<HTMLElement | null>) {
         );
 
         if (serviceSwitch && originalText && alternateText) {
+          /* =================================
+             INITIAL HEADLINE POSITIONS
+          ================================= */
+
           gsap.set(originalText, {
             y: 0,
+
             yPercent: 0,
           });
 
           gsap.set(alternateText, {
             y: 0,
+
             yPercent: HOVER_CONFIG.headline.distance,
           });
 
+          /* =================================
+             HEADLINE HOVER TIMELINE
+          ================================= */
+
           const headlineTimeline = gsap.timeline({
             paused: true,
+
             defaults: {
               ease: HOVER_CONFIG.headline.ease,
 
@@ -445,6 +551,8 @@ export function useLandingHover(pageRef: RefObject<HTMLElement | null>) {
               0,
             );
 
+          /* Register headline hover */
+
           bindHover(serviceSwitch, headlineTimeline);
         }
 
@@ -461,18 +569,29 @@ export function useLandingHover(pageRef: RefObject<HTMLElement | null>) {
 
           if (!label || !arrow) return;
 
+          /* =================================
+             INITIAL MENU LINK POSITIONS
+          ================================= */
+
           gsap.set(label, {
             x: 0,
           });
 
           gsap.set(arrow, {
             x: 0,
+
             y: 0,
+
             opacity: 0.7,
           });
 
+          /* =================================
+             MENU LINK HOVER TIMELINE
+          ================================= */
+
           const menuTimeline = gsap.timeline({
             paused: true,
+
             defaults: {
               duration: HOVER_CONFIG.menu.duration,
 
@@ -498,11 +617,15 @@ export function useLandingHover(pageRef: RefObject<HTMLElement | null>) {
               arrow,
               {
                 x: HOVER_CONFIG.menu.arrowX,
+
                 y: HOVER_CONFIG.menu.arrowY,
+
                 opacity: 1,
               },
               0,
             );
+
+          /* Register menu link hover */
 
           bindHover(link, menuTimeline);
         });
