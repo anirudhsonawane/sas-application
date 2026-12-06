@@ -1,13 +1,11 @@
 /* =========================================
    AYUSH PHARMA & ENGINEERING
 
-   DIRECT CASCADE SCROLL REVEAL
-
-   No solid-colour transition panels.
+   CUSTOM CURVED SURFACE SCROLL REVEAL
 ========================================= */
 
 /* =========================================
-   SHARED SECTION STRUCTURE
+   SHARED PAGE STRUCTURE
 ========================================= */
 
 .ayush-cascade-track {
@@ -15,7 +13,7 @@
 
   width: 100%;
 
-  --ayush-scroll-length: 100svh;
+  --ayush-scroll-length: 115svh;
 
   --ayush-home-mask: inset(0%);
 }
@@ -27,7 +25,10 @@
 }
 
 /* =========================================
-   ABOUT NAVIGATION ANCHOR
+   ABOUT US NAVIGATION ANCHOR
+
+   Existing #about navigation remains
+   compatible with the reveal.
 ========================================= */
 
 .ayush-about-anchor {
@@ -39,16 +40,25 @@
 
   width: 1px;
 
-  height: 1px;
+  height: 0;
 
   pointer-events: none;
 }
 
 /* =========================================
-   STICKY SCROLL COMPATIBILITY
+   GSAP SMOOTH SCROLL COMPATIBILITY
+========================================= */
+
+html,
+body {
+  scroll-behavior: auto !important;
+}
+
+/* =========================================
+   STICKY VIEWPORT COMPATIBILITY
 
    Prevent overflow-x:hidden from creating
-   an unwanted sticky scroll container.
+   an unwanted scroll container.
 ========================================= */
 
 html:not(.is-loading):has(.ayush-cascade-ready),
@@ -61,7 +71,7 @@ html:not(.is-loading) body:has(.ayush-cascade-ready) {
 }
 
 /* =========================================
-   ACTIVE CASCADE SCROLL TRACK
+   ACTIVE SCROLL TRACK
 ========================================= */
 
 .ayush-cascade-track.ayush-cascade-ready {
@@ -69,10 +79,10 @@ html:not(.is-loading) body:has(.ayush-cascade-ready) {
 }
 
 /* =========================================
-   STICKY VIEWPORT
+   SHARED STICKY VIEWPORT
 
-   Both existing sections share the same
-   viewport during the transition.
+   Homepage and About Us occupy
+   the same viewport during the reveal.
 ========================================= */
 
 .ayush-cascade-ready .ayush-cascade-viewport {
@@ -94,10 +104,8 @@ html:not(.is-loading) body:has(.ayush-cascade-ready) {
 /* =========================================
    OUTGOING HOMEPAGE
 
-   Keep the navbar in its existing
-   stacking context.
-
-   Only the homepage visuals are clipped.
+   Keep the existing navbar independent
+   from the curved surface animation.
 ========================================= */
 
 .ayush-cascade-ready .ayush-cascade-viewport > .landing-page {
@@ -119,7 +127,7 @@ html:not(.is-loading) body:has(.ayush-cascade-ready) {
 }
 
 /* =========================================
-   HOMEPAGE BACKGROUND FALLBACK
+   ORIGINAL HOMEPAGE BACKGROUND
 ========================================= */
 
 .ayush-cascade-ready .landing-page > .landing-background {
@@ -127,11 +135,14 @@ html:not(.is-loading) body:has(.ayush-cascade-ready) {
 }
 
 /* =========================================
-   FIVE-COLUMN CASCADE MASK
+   CUSTOM CURVED SURFACE MASK
 
-   These are the actual homepage layers.
+   GSAP dynamically updates the mask.
 
-   The navbar itself is not clipped.
+   Apply only to the original background
+   and homepage content.
+
+   Do not apply to the navbar.
 ========================================= */
 
 .ayush-cascade-ready .landing-page > .landing-background,
@@ -144,7 +155,7 @@ html:not(.is-loading) body:has(.ayush-cascade-ready) {
 }
 
 /* =========================================
-   PRESERVE EXISTING NAVBAR INTERACTION
+   PRESERVE EXISTING INTERACTIONS
 ========================================= */
 
 .ayush-cascade-ready .landing-brand,
@@ -154,10 +165,7 @@ html:not(.is-loading) body:has(.ayush-cascade-ready) {
 }
 
 /* =========================================
-   INCOMING ABOUT US SECTION
-
-   Positioned directly underneath
-   the existing homepage.
+   INCOMING ABOUT US PAGE
 ========================================= */
 
 .ayush-cascade-ready .ayush-cascade-viewport > .about-page {
@@ -169,7 +177,7 @@ html:not(.is-loading) body:has(.ayush-cascade-ready) {
 }
 
 /* =========================================
-   ABOUT US — DESIGN CONTROLS
+   ABOUT US — MASTER DESIGN CONTROLS
 ========================================= */
 
 .about-page {
@@ -185,13 +193,13 @@ html:not(.is-loading) body:has(.ayush-cascade-ready) {
 
   --about-word-gap: 0.22em;
 
-  /* Heading position */
+  /* Heading positioning */
 
   --about-heading-left: 3.6vw;
 
   --about-heading-bottom: 3.5vh;
 
-  /* Company signature */
+  /* Vertical company signature */
 
   --about-signature-size: 0.95vw;
 
@@ -199,7 +207,7 @@ html:not(.is-loading) body:has(.ayush-cascade-ready) {
 
   --about-signature-top: 18.7%;
 
-  /* Background video */
+  /* Background video settings */
 
   --about-video-scale: 1;
 
@@ -219,7 +227,7 @@ html:not(.is-loading) body:has(.ayush-cascade-ready) {
 
   --about-background-color: #1008bd;
 
-  /* Structure */
+  /* Page structure */
 
   position: relative;
 
@@ -272,6 +280,8 @@ html:not(.is-loading) body:has(.ayush-cascade-ready) {
 
 /* =========================================
    BACKGROUND CONTAINER
+
+   Original static gradient fallback.
 ========================================= */
 
 .about-background {
@@ -309,7 +319,7 @@ html:not(.is-loading) body:has(.ayush-cascade-ready) {
 }
 
 /* =========================================
-   ANIMATED BACKGROUND VIDEO
+   FULLSCREEN ANIMATED BACKGROUND
 ========================================= */
 
 .about-background-video {
@@ -342,6 +352,10 @@ html:not(.is-loading) body:has(.ayush-cascade-ready) {
   user-select: none;
 
   -webkit-user-select: none;
+
+  backface-visibility: hidden;
+
+  -webkit-backface-visibility: hidden;
 }
 
 /* =========================================
@@ -353,7 +367,7 @@ html:not(.is-loading) body:has(.ayush-cascade-ready) {
 }
 
 /* =========================================
-   MAIN ABOUT CONTENT
+   MAIN ABOUT US CONTENT
 ========================================= */
 
 .about-content {
@@ -367,7 +381,7 @@ html:not(.is-loading) body:has(.ayush-cascade-ready) {
 }
 
 /* =========================================
-   ABOUT US HEADING
+   ABOUT US — MAIN TYPOGRAPHY
 ========================================= */
 
 .about-heading {
@@ -411,7 +425,7 @@ html:not(.is-loading) body:has(.ayush-cascade-ready) {
 }
 
 /* =========================================
-   WORD REVEAL MASKS
+   INDEPENDENT TYPOGRAPHY MASKS
 ========================================= */
 
 .about-heading-mask {
@@ -429,7 +443,7 @@ html:not(.is-loading) body:has(.ayush-cascade-ready) {
 }
 
 /* =========================================
-   ANIMATED WORDS
+   ANIMATED HEADING WORDS
 ========================================= */
 
 .about-heading-word {
@@ -443,7 +457,7 @@ html:not(.is-loading) body:has(.ayush-cascade-ready) {
 }
 
 /* =========================================
-   COMPANY SIGNATURE
+   VERTICAL COMPANY SIGNATURE
 ========================================= */
 
 .about-company-signature {
@@ -463,7 +477,7 @@ html:not(.is-loading) body:has(.ayush-cascade-ready) {
 }
 
 /* =========================================
-   VERTICAL SIGNATURE TYPOGRAPHY
+   SIGNATURE TYPOGRAPHY
 ========================================= */
 
 .about-signature-text {
@@ -493,8 +507,8 @@ html:not(.is-loading) body:has(.ayush-cascade-ready) {
 /* =========================================
    PRELOADER COMPATIBILITY
 
-   During the existing intro, only the
-   original homepage is displayed.
+   Display only the original homepage
+   during the existing intro animation.
 ========================================= */
 
 html.is-loading .ayush-cascade-track {
@@ -514,7 +528,7 @@ html.is-loading .about-page {
 }
 
 /* =========================================
-   TABLET
+   TABLET RESPONSIVE DESIGN
 ========================================= */
 
 @media (max-width: 900px) {
@@ -532,7 +546,7 @@ html.is-loading .about-page {
 }
 
 /* =========================================
-   MOBILE
+   MOBILE RESPONSIVE DESIGN
 ========================================= */
 
 @media (max-width: 600px) {
@@ -559,6 +573,8 @@ html.is-loading .about-page {
 
 /* =========================================
    REDUCED MOTION ACCESSIBILITY
+
+   Fall back to standard page scrolling.
 ========================================= */
 
 @media (prefers-reduced-motion: reduce) {
