@@ -7,8 +7,8 @@ gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
 /* =========================================
    AYUSH PHARMA & ENGINEERING
 
+   SINGLE SCROLL TRANSITION
    CURVED CURTAIN REVEAL
-   WITH CUSTOM GSAP SCROLL SETTLING
 ========================================= */
 
 /* =========================================
@@ -16,37 +16,44 @@ gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
 ========================================= */
 
 const ABOUT_MOTION = {
-  scroll: {
-    distance: 0.85,
-
-    markers: false,
-  },
-
   /* =====================================
-     CUSTOM AUTOMATIC SCROLL SNAP
+     SINGLE SCROLL SETTINGS
   ===================================== */
 
-  snap: {
-    enabled: true,
+  scroll: {
+    // Scroll track length
+    distance: 0.85,
 
-    // Time after scrolling stops (milliseconds)
-    idleDelay: 180,
+    // Home to About Us animation duration
+    forwardDuration: 1.25,
 
-    // Automatic transition duration (seconds)
-    duration: 0.85,
-
-    // 50% determines the destination section
-    threshold: 0.5,
+    // About Us to Home animation duration
+    reverseDuration: 1.25,
 
     // Smooth acceleration and deceleration
     ease: "power3.inOut",
 
-    // Pixel tolerance for section boundaries
-    tolerance: 1,
+    // Mouse / trackpad sensitivity
+    wheelThreshold: 8,
+
+    // Mobile swipe sensitivity
+    touchThreshold: 25,
+
+    // Trackpad gesture reset delay (ms)
+    gestureIdleDelay: 220,
+
+    // Native scrollbar fallback delay (ms)
+    settleDelay: 180,
+
+    // Scroll boundary tolerance
+    tolerance: 2,
+
+    // Debugging
+    markers: false,
   },
 
   /* =====================================
-     ORIGINAL CURTAIN REVEAL
+     ORIGINAL CURVED CURTAIN REVEAL
   ===================================== */
 
   surface: {
@@ -62,7 +69,7 @@ const ABOUT_MOTION = {
   },
 
   /* =====================================
-     BACKGROUND PARALLAX
+     ORIGINAL BACKGROUND PARALLAX
   ===================================== */
 
   background: {
@@ -76,7 +83,7 @@ const ABOUT_MOTION = {
   },
 
   /* =====================================
-     ABOUT US TYPOGRAPHY
+     ORIGINAL ABOUT US HEADING
   ===================================== */
 
   heading: {
@@ -92,7 +99,7 @@ const ABOUT_MOTION = {
   },
 
   /* =====================================
-     COMPANY SIGNATURE
+     ORIGINAL COMPANY SIGNATURE
   ===================================== */
 
   signature: {
@@ -107,7 +114,7 @@ const ABOUT_MOTION = {
 };
 
 /* =========================================
-   ANIMATION ELEMENTS
+   TYPES
 ========================================= */
 
 type AboutMotionElements = {
@@ -122,8 +129,18 @@ type AboutMotionElements = {
   signature: HTMLElement;
 };
 
+type ScrollDirection = 1 | -1;
+
+type TouchGesture = {
+  startX: number;
+
+  startY: number;
+
+  consumed: boolean;
+};
+
 /* =========================================
-   UTILITY
+   UTILITIES
 ========================================= */
 
 function clamp(value: number) {
@@ -141,7 +158,7 @@ export function initializeAboutMotion({
   signature,
 }: AboutMotionElements) {
   /* =====================================
-     REQUIRED PAGE STRUCTURE
+     EXISTING PAGE STRUCTURE
   ===================================== */
 
   const track = section.closest<HTMLElement>(".ayush-cascade-track");
@@ -155,7 +172,7 @@ export function initializeAboutMotion({
   const homeContent = homepage?.querySelector<HTMLElement>(".landing-content");
 
   if (!track || !homepage || !homeBackground || !homeContent) {
-    console.warn("AYUSH: Required curved reveal elements not found.");
+    console.warn("AYUSH: Required curtain reveal elements not found.");
 
     return () => {};
   }
@@ -167,15 +184,35 @@ export function initializeAboutMotion({
   const media = gsap.matchMedia();
 
   media.add("(prefers-reduced-motion: no-preference)", () => {
+    const config = ABOUT_MOTION.scroll;
+
+    const html = document.documentElement;
+
     /* =================================
-         ANIMATION STATE
+         CONTROLLER STATE
       ================================= */
 
     const state = {
       progress: 0,
     };
 
-    const surfaceEase = gsap.parseEase(ABOUT_MOTION.surface.ease);
+    let disposed = false;
+
+    let scrollTween: gsap.core.Tween | null = null;
+
+    let wheelLocked = false;
+
+    let wheelTravel = 0;
+
+    let wheelDirection: ScrollDirection = 1;
+
+    let wheelTimer: number | undefined;
+
+    let settleTimer: number | undefined;
+
+    let pointerHeld = false;
+
+    let touchGesture: TouchGesture | null = null;
 
     /* =================================
          ENABLE OVERLAPPING PAGE STRUCTURE
@@ -183,42 +220,58 @@ export function initializeAboutMotion({
 
     track.style.setProperty(
       "--ayush-scroll-length",
-      `${ABOUT_MOTION.scroll.distance * 100}svh`,
+
+      `${config.distance * 100}svh`,
     );
 
     track.classList.add("ayush-cascade-ready");
 
     /* =================================
-         ORIGINAL CURVED SURFACE RENDERER
-
-         Curtain animation preserved.
+         ORIGINAL CURTAIN EASING
       ================================= */
 
-    const renderSurface = () => {
+    const surfaceEase = gsap.parseEase(ABOUT_MOTION.surface.ease);
+
+    /* =================================
+         ORIGINAL CURVED SURFACE RENDERER
+
+         Existing shape and movement
+         remain unchanged.
+      ================================= */
+
+    function renderSurface() {
       const progress = clamp(state.progress);
 
-      const config = ABOUT_MOTION.surface;
+      const surface = ABOUT_MOTION.surface;
 
-      /* Initial state */
+      /* Complete homepage */
 
       if (progress <= 0.00001) {
-        track.style.setProperty("--ayush-home-mask", "inset(0%)");
+        track!.style.setProperty(
+          "--ayush-home-mask",
+
+          "inset(0%)",
+        );
 
         return;
       }
 
-      /* Completed state */
+      /* Complete About Us */
 
       if (progress >= 0.99999) {
-        track.style.setProperty("--ayush-home-mask", "inset(0% 0% 100% 0%)");
+        track!.style.setProperty(
+          "--ayush-home-mask",
+
+          "inset(0% 0% 100% 0%)",
+        );
 
         return;
       }
 
-      /* Responsive curvature */
+      /* Responsive curtain curvature */
 
       const amplitude =
-        track.clientWidth <= 600 ? config.mobileAmplitude : config.amplitude;
+        track!.clientWidth <= 600 ? surface.mobileAmplitude : surface.amplitude;
 
       const eased = surfaceEase(progress);
 
@@ -226,12 +279,10 @@ export function initializeAboutMotion({
 
       const baseHeight = 1 - eased;
 
-      /* Generate curved clipping mask */
-
       const points: string[] = ["0% 0%", "100% 0%"];
 
-      for (let index = config.segments; index >= 0; index--) {
-        const x = index / config.segments;
+      for (let index = surface.segments; index >= 0; index--) {
+        const x = index / surface.segments;
 
         const wave = Math.sin(Math.PI * x) * curvature;
 
@@ -240,14 +291,15 @@ export function initializeAboutMotion({
         points.push(`${(x * 100).toFixed(3)}% ${(y * 100).toFixed(3)}%`);
       }
 
-      track.style.setProperty(
+      track!.style.setProperty(
         "--ayush-home-mask",
+
         `polygon(${points.join(", ")})`,
       );
-    };
+    }
 
     /* =================================
-         INITIAL VISUAL STATE
+         INITIAL VISUAL STATES
       ================================= */
 
     renderSurface();
@@ -279,16 +331,13 @@ export function initializeAboutMotion({
     });
 
     /* =================================
-         MASTER ANIMATION TIMELINE
+         MASTER CURTAIN TIMELINE
 
-         IMPORTANT:
+         ScrollTrigger only observes
+         the actual scroll position.
 
-         No built-in ScrollTrigger snap.
-
-         No additional scrub delay.
-
-         The timeline follows the actual
-         scroll position directly.
+         No built-in snap.
+         No additional smoothing.
       ================================= */
 
     const timeline = gsap.timeline({
@@ -303,13 +352,13 @@ export function initializeAboutMotion({
 
         start: "top top",
 
-        end: "bottom bottom",
+        end: "clamp(bottom bottom)",
 
         scrub: true,
 
         invalidateOnRefresh: true,
 
-        markers: ABOUT_MOTION.scroll.markers,
+        markers: config.markers,
       },
     });
 
@@ -328,6 +377,7 @@ export function initializeAboutMotion({
 
         onUpdate: renderSurface,
       },
+
       0,
     );
 
@@ -348,11 +398,12 @@ export function initializeAboutMotion({
 
         ease: ABOUT_MOTION.background.ease,
       },
+
       0,
     );
 
     /* =================================
-         03 — ABOUT US TYPOGRAPHY
+         03 — ABOUT US HEADING REVEAL
       ================================= */
 
     timeline.to(
@@ -368,11 +419,12 @@ export function initializeAboutMotion({
 
         ease: ABOUT_MOTION.heading.ease,
       },
+
       ABOUT_MOTION.heading.start,
     );
 
     /* =================================
-         04 — COMPANY SIGNATURE
+         04 — VERTICAL SIGNATURE REVEAL
       ================================= */
 
     timeline.to(
@@ -386,52 +438,22 @@ export function initializeAboutMotion({
 
         ease: ABOUT_MOTION.signature.ease,
       },
+
       ABOUT_MOTION.signature.start,
     );
 
     /* =================================
-         CUSTOM SCROLL SNAP CONTROLLER
+         SINGLE SCROLL CONTROLLER
       ================================= */
 
-    let snapTween: gsap.core.Tween | null = null;
-
-    let idleTimer: number | undefined;
-
-    let pointerDown = false;
-
-    let disposed = false;
-
-    /* =================================
-         CLEAR SCROLL IDLE TIMER
-      ================================= */
-
-    function clearIdleTimer() {
-      if (idleTimer !== undefined) {
-        window.clearTimeout(idleTimer);
-
-        idleTimer = undefined;
-      }
-    }
-
-    /* =================================
-         CANCEL ACTIVE SNAP ANIMATION
-      ================================= */
-
-    function cancelSnap() {
-      clearIdleTimer();
-
-      const activeTween = snapTween;
-
-      snapTween = null;
-
-      activeTween?.kill();
+    function isControllerAvailable() {
+      return (
+        !disposed && !document.hidden && !html.classList.contains("is-loading")
+      );
     }
 
     /* =================================
          GET ACTUAL SCROLL BOUNDARIES
-
-         Always use ScrollTrigger's
-         measured positions.
       ================================= */
 
     function getScrollBounds() {
@@ -443,9 +465,17 @@ export function initializeAboutMotion({
 
       const maxScroll = ScrollTrigger.maxScroll(window);
 
-      const start = Math.max(0, trigger.start);
+      const start = Math.max(
+        0,
 
-      const end = Math.min(maxScroll, trigger.end);
+        trigger.start,
+      );
+
+      const end = Math.min(
+        maxScroll,
+
+        trigger.end,
+      );
 
       if (end <= start) {
         return null;
@@ -453,62 +483,526 @@ export function initializeAboutMotion({
 
       return {
         start,
+
         end,
+
         distance: end - start,
       };
     }
 
     /* =================================
-         SCHEDULE AUTOMATIC SNAP
+         CHECK WHETHER SCROLL DIRECTION
+         BELONGS TO THIS TRANSITION
 
-         Restart the timer whenever
-         the user continues scrolling.
+         Prevent the controller from
+         blocking future website sections.
       ================================= */
 
-    function scheduleSnap() {
-      clearIdleTimer();
-
-      if (
-        disposed ||
-        !ABOUT_MOTION.snap.enabled ||
-        snapTween ||
-        pointerDown ||
-        document.hidden ||
-        document.documentElement.classList.contains("is-loading")
-      ) {
-        return;
+    function canTransition(direction: ScrollDirection) {
+      if (!isControllerAvailable()) {
+        return false;
       }
 
-      idleTimer = window.setTimeout(
-        () => {
-          idleTimer = undefined;
+      const bounds = getScrollBounds();
 
-          settleScroll();
+      if (!bounds) {
+        return false;
+      }
+
+      const current = window.scrollY;
+
+      const tolerance = config.tolerance;
+
+      if (
+        current < bounds.start - tolerance ||
+        current > bounds.end + tolerance
+      ) {
+        return false;
+      }
+
+      /* Scroll down towards About Us */
+
+      if (direction === 1) {
+        return current < bounds.end - tolerance;
+      }
+
+      /* Scroll up towards Home */
+
+      return current > bounds.start + tolerance;
+    }
+
+    /* =================================
+         CLEAR NATIVE SETTLE TIMER
+      ================================= */
+
+    function clearSettleTimer() {
+      if (settleTimer !== undefined) {
+        window.clearTimeout(settleTimer);
+
+        settleTimer = undefined;
+      }
+    }
+
+    /* =================================
+         RESET WHEEL GESTURE
+      ================================= */
+
+    function resetWheelGesture() {
+      if (wheelTimer !== undefined) {
+        window.clearTimeout(wheelTimer);
+
+        wheelTimer = undefined;
+      }
+
+      wheelTravel = 0;
+
+      wheelLocked = false;
+    }
+
+    /* =================================
+         TRACKPAD MOMENTUM PROTECTION
+
+         Continuous wheel events are
+         treated as a single gesture.
+      ================================= */
+
+    function refreshWheelGesture() {
+      if (wheelTimer !== undefined) {
+        window.clearTimeout(wheelTimer);
+      }
+
+      wheelTimer = window.setTimeout(
+        () => {
+          wheelTimer = undefined;
+
+          wheelLocked = false;
+
+          wheelTravel = 0;
         },
 
-        ABOUT_MOTION.snap.idleDelay,
+        config.gestureIdleDelay,
       );
     }
 
     /* =================================
-         AUTOMATIC SECTION SETTLING
+         STOP ACTIVE TRANSITION
 
-         Below threshold → Home.
-
-         Above threshold → About Us.
-
-         Never intentionally rest
-         between the two sections.
+         Used for cleanup, resize and
+         explicit navigation actions.
       ================================= */
 
-    function settleScroll() {
+    function stopTransition() {
+      clearSettleTimer();
+
+      const activeTween = scrollTween;
+
+      scrollTween = null;
+
+      activeTween?.kill();
+    }
+
+    /* =================================
+         AUTOMATIC FULL-PAGE TRANSITION
+
+         A single gesture starts the
+         entire GSAP scroll animation.
+
+         Additional wheel input does
+         not restart the animation.
+      ================================= */
+
+    function transitionTo(direction: ScrollDirection) {
+      if (scrollTween || !canTransition(direction)) {
+        return;
+      }
+
+      const bounds = getScrollBounds();
+
+      if (!bounds) {
+        return;
+      }
+
+      clearSettleTimer();
+
+      const destination = direction === 1 ? bounds.end : bounds.start;
+
+      const duration =
+        direction === 1 ? config.forwardDuration : config.reverseDuration;
+
+      /* =================================
+           GSAP SINGLE SCROLL ANIMATION
+        ================================= */
+
+      scrollTween = gsap.to(window, {
+        scrollTo: {
+          y: destination,
+
+          // Do not let trackpad momentum
+          // automatically cancel the tween.
+          autoKill: false,
+        },
+
+        duration,
+
+        ease: config.ease,
+
+        overwrite: "auto",
+
+        onUpdate: () => {
+          ScrollTrigger.update();
+        },
+
+        onComplete: () => {
+          scrollTween = null;
+
+          // Synchronize the exact endpoint.
+          window.scrollTo(
+            0,
+
+            destination,
+          );
+
+          ScrollTrigger.update();
+        },
+
+        onInterrupt: () => {
+          scrollTween = null;
+        },
+      });
+    }
+
+    /* =================================
+         PRESERVE NESTED SCROLL AREAS
+
+         Do not hijack navigation menus,
+         form inputs or scrollable panels.
+      ================================= */
+
+    function shouldIgnoreInput(event: Event, direction: ScrollDirection) {
+      for (const node of event.composedPath()) {
+        if (!(node instanceof HTMLElement)) {
+          continue;
+        }
+
+        if (node === document.body || node === html) {
+          break;
+        }
+
+        if (
+          node.matches(
+            "input, textarea, select, [contenteditable='true'], [role='dialog'], .ape-menu-panel, [data-native-scroll]",
+          ) ||
+          node.isContentEditable
+        ) {
+          return true;
+        }
+
+        const style = window.getComputedStyle(node);
+
+        const scrollable = /auto|scroll|overlay/.test(style.overflowY);
+
+        if (!scrollable) {
+          continue;
+        }
+
+        if (node.scrollHeight <= node.clientHeight + 1) {
+          continue;
+        }
+
+        const canScrollUp = node.scrollTop > 1;
+
+        const canScrollDown =
+          node.scrollTop + node.clientHeight < node.scrollHeight - 1;
+
+        if (
+          (direction === -1 && canScrollUp) ||
+          (direction === 1 && canScrollDown) ||
+          style.overscrollBehaviorY === "contain" ||
+          style.overscrollBehaviorY === "none"
+        ) {
+          return true;
+        }
+      }
+
+      return false;
+    }
+
+    /* =================================
+         MOUSE AND TRACKPAD CONTROLLER
+      ================================= */
+
+    function handleWheel(event: WheelEvent) {
       if (
-        disposed ||
-        pointerDown ||
-        snapTween ||
-        !ABOUT_MOTION.snap.enabled ||
-        document.hidden ||
-        document.documentElement.classList.contains("is-loading")
+        !isControllerAvailable() ||
+        event.defaultPrevented ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.shiftKey
+      ) {
+        return;
+      }
+
+      /* Preserve horizontal scrolling */
+
+      if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) {
+        return;
+      }
+
+      /* Normalize wheel input */
+
+      let delta = event.deltaY;
+
+      if (event.deltaMode === 1) {
+        delta *= 16;
+      }
+
+      if (event.deltaMode === 2) {
+        delta *= window.innerHeight;
+      }
+
+      if (Math.abs(delta) < 0.1) {
+        return;
+      }
+
+      const direction: ScrollDirection = delta > 0 ? 1 : -1;
+
+      if (shouldIgnoreInput(event, direction)) {
+        return;
+      }
+
+      /* =================================
+           LOCK ADDITIONAL SCROLL INPUT
+
+           Prevent repeated transitions
+           while GSAP is animating.
+        ================================= */
+
+      if (scrollTween || wheelLocked) {
+        if (event.cancelable) {
+          event.preventDefault();
+        }
+
+        wheelLocked = true;
+
+        refreshWheelGesture();
+
+        return;
+      }
+
+      /* Allow normal scrolling outside
+           the Home / About Us transition. */
+
+      if (!canTransition(direction) || !event.cancelable) {
+        return;
+      }
+
+      /* Block native intermediate scroll */
+
+      event.preventDefault();
+
+      clearSettleTimer();
+
+      /* Reset accumulation if direction
+           changes before activation. */
+
+      if (direction !== wheelDirection) {
+        wheelTravel = 0;
+      }
+
+      wheelDirection = direction;
+
+      wheelTravel += Math.abs(delta);
+
+      refreshWheelGesture();
+
+      /* Ignore tiny accidental gestures */
+
+      if (wheelTravel < config.wheelThreshold) {
+        return;
+      }
+
+      /* =================================
+           ONE SCROLL = COMPLETE TRANSITION
+        ================================= */
+
+      wheelLocked = true;
+
+      wheelTravel = 0;
+
+      transitionTo(direction);
+    }
+
+    /* =================================
+         MOBILE TOUCH CONTROLLER
+      ================================= */
+
+    function handleTouchStart(event: TouchEvent) {
+      touchGesture = null;
+
+      if (!isControllerAvailable() || event.touches.length !== 1) {
+        return;
+      }
+
+      const touch = event.touches[0];
+
+      touchGesture = {
+        startX: touch.clientX,
+
+        startY: touch.clientY,
+
+        consumed: false,
+      };
+
+      clearSettleTimer();
+    }
+
+    function handleTouchMove(event: TouchEvent) {
+      if (
+        !touchGesture ||
+        !isControllerAvailable() ||
+        event.touches.length !== 1
+      ) {
+        return;
+      }
+
+      const touch = event.touches[0];
+
+      const deltaX = touchGesture.startX - touch.clientX;
+
+      const deltaY = touchGesture.startY - touch.clientY;
+
+      /* Preserve horizontal gestures */
+
+      if (Math.abs(deltaX) > Math.abs(deltaY)) {
+        return;
+      }
+
+      if (deltaY === 0) {
+        return;
+      }
+
+      const direction: ScrollDirection = deltaY > 0 ? 1 : -1;
+
+      if (shouldIgnoreInput(event, direction)) {
+        return;
+      }
+
+      /* One swipe can only trigger
+           one complete transition. */
+
+      if (touchGesture.consumed || scrollTween) {
+        if (event.cancelable) {
+          event.preventDefault();
+        }
+
+        touchGesture.consumed = true;
+
+        return;
+      }
+
+      if (!canTransition(direction) || !event.cancelable) {
+        return;
+      }
+
+      event.preventDefault();
+
+      if (Math.abs(deltaY) < config.touchThreshold) {
+        return;
+      }
+
+      touchGesture.consumed = true;
+
+      transitionTo(direction);
+    }
+
+    function handleTouchEnd() {
+      touchGesture = null;
+
+      scheduleNativeSettle();
+    }
+
+    /* =================================
+         KEYBOARD SCROLL CONTROLLER
+
+         Preserve accessibility.
+      ================================= */
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (
+        !isControllerAvailable() ||
+        event.defaultPrevented ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.altKey
+      ) {
+        return;
+      }
+
+      let direction: ScrollDirection | null = null;
+
+      switch (event.key) {
+        case "ArrowDown":
+        case "PageDown":
+          direction = 1;
+          break;
+
+        case "ArrowUp":
+        case "PageUp":
+          direction = -1;
+          break;
+
+        case " ":
+          direction = event.shiftKey ? -1 : 1;
+          break;
+
+        default:
+          return;
+      }
+
+      const target = event.target;
+
+      if (
+        target instanceof HTMLElement &&
+        target.closest("button, a, input, textarea, select, [contenteditable]")
+      ) {
+        return;
+      }
+
+      if (shouldIgnoreInput(event, direction)) {
+        return;
+      }
+
+      if (!scrollTween && !canTransition(direction)) {
+        return;
+      }
+
+      event.preventDefault();
+
+      if (event.repeat || scrollTween) {
+        return;
+      }
+
+      transitionTo(direction);
+    }
+
+    /* =================================
+         NATIVE SCROLL FALLBACK
+
+         Handles manual scrollbar dragging
+         and other browser scroll input.
+
+         This is not used for normal
+         wheel-controlled transitions.
+      ================================= */
+
+    function scheduleNativeSettle() {
+      clearSettleTimer();
+
+      if (
+        !isControllerAvailable() ||
+        scrollTween ||
+        pointerHeld ||
+        touchGesture
       ) {
         return;
       }
@@ -519,214 +1013,207 @@ export function initializeAboutMotion({
         return;
       }
 
-      const { start, end, distance } = bounds;
+      const current = window.scrollY;
 
-      const currentScroll = window.scrollY;
-
-      const tolerance = ABOUT_MOTION.snap.tolerance;
-
-      /* Do not snap outside this section */
+      /* Only settle intermediate positions */
 
       if (
-        currentScroll < start - tolerance ||
-        currentScroll > end + tolerance
+        current <= bounds.start + config.tolerance ||
+        current >= bounds.end - config.tolerance
       ) {
         return;
       }
 
-      /* Already settled at Home */
+      settleTimer = window.setTimeout(
+        () => {
+          settleTimer = undefined;
 
-      if (Math.abs(currentScroll - start) <= tolerance) {
-        return;
-      }
+          if (
+            scrollTween ||
+            pointerHeld ||
+            touchGesture ||
+            !isControllerAvailable()
+          ) {
+            return;
+          }
 
-      /* Already settled at About Us */
+          const currentBounds = getScrollBounds();
 
-      if (Math.abs(currentScroll - end) <= tolerance) {
-        return;
-      }
+          if (!currentBounds) {
+            return;
+          }
 
-      /* Calculate real scroll progress */
+          const position = window.scrollY;
 
-      const progress = clamp((currentScroll - start) / distance);
+          if (
+            position <= currentBounds.start ||
+            position >= currentBounds.end
+          ) {
+            return;
+          }
 
-      /* Determine destination */
+          const progress = clamp(
+            (position - currentBounds.start) / currentBounds.distance,
+          );
 
-      const destination = progress >= ABOUT_MOTION.snap.threshold ? end : start;
-
-      /* =================================
-           GSAP AUTOMATIC SCROLL COMPLETION
-        ================================= */
-
-      snapTween = gsap.to(window, {
-        scrollTo: {
-          y: destination,
-
-          autoKill: true,
-
-          onAutoKill: () => {
-            snapTween = null;
-
-            scheduleSnap();
-          },
+          transitionTo(progress >= 0.5 ? 1 : -1);
         },
 
-        duration: ABOUT_MOTION.snap.duration,
-
-        ease: ABOUT_MOTION.snap.ease,
-
-        overwrite: "auto",
-
-        onUpdate: () => {
-          ScrollTrigger.update();
-        },
-
-        onComplete: () => {
-          snapTween = null;
-
-          ScrollTrigger.update();
-        },
-      });
+        config.settleDelay,
+      );
     }
 
-    /* =================================
-         NATIVE SCROLL EVENT
-
-         Ignore scroll events generated
-         by our own GSAP snap tween.
-      ================================= */
-
-    function handleScroll() {
-      if (disposed || snapTween) {
+    function handleNativeScroll() {
+      if (disposed || scrollTween) {
         return;
       }
 
-      scheduleSnap();
-    }
-
-    /* =================================
-         MANUAL WHEEL / TRACKPAD INPUT
-
-         Allow immediate interruption
-         of an active snap.
-      ================================= */
-
-    function handleWheel(event: WheelEvent) {
-      if (
-        event.ctrlKey ||
-        event.metaKey ||
-        Math.abs(event.deltaX) > Math.abs(event.deltaY)
-      ) {
-        return;
-      }
-
-      cancelSnap();
-
-      scheduleSnap();
+      scheduleNativeSettle();
     }
 
     /* =================================
          POINTER INTERACTION
 
-         Preserve scrollbar dragging
-         and touchscreen interaction.
+         Preserve scrollbar dragging.
       ================================= */
 
-    function handlePointerDown() {
-      pointerDown = true;
+    function handlePointerDown(event: PointerEvent) {
+      if (event.pointerType !== "touch") {
+        pointerHeld = true;
 
-      cancelSnap();
-    }
-
-    function handlePointerUp() {
-      pointerDown = false;
-
-      scheduleSnap();
-    }
-
-    /* =================================
-         KEYBOARD SCROLLING
-      ================================= */
-
-    function handleKeyDown(event: KeyboardEvent) {
-      const scrollKeys = [
-        "ArrowUp",
-        "ArrowDown",
-        "PageUp",
-        "PageDown",
-        "Home",
-        "End",
-        " ",
-      ];
-
-      if (scrollKeys.includes(event.key)) {
-        cancelSnap();
-
-        scheduleSnap();
+        clearSettleTimer();
       }
     }
 
+    function handlePointerUp() {
+      pointerHeld = false;
+
+      scheduleNativeSettle();
+    }
+
     /* =================================
-         WINDOW RESIZE
+         EXISTING NAVIGATION COMPATIBILITY
+
+         Allow explicit Home / About
+         navigation to interrupt a tween.
+      ================================= */
+
+    function handleNavigationClick(event: MouseEvent) {
+      const target = event.target;
+
+      if (!(target instanceof Element)) {
+        return;
+      }
+
+      const link = target.closest<HTMLAnchorElement>(
+        'a[href="#home"], a[href="#about"]',
+      );
+
+      if (!link) {
+        return;
+      }
+
+      stopTransition();
+
+      resetWheelGesture();
+
+      // Existing native anchor navigation
+      // remains responsible for the click.
+    }
+
+    /* =================================
+         RESIZE / VISIBILITY HANDLING
       ================================= */
 
     function handleResize() {
-      cancelSnap();
+      stopTransition();
+
+      resetWheelGesture();
+
+      touchGesture = null;
 
       renderSurface();
 
-      scheduleSnap();
+      scheduleNativeSettle();
     }
-
-    /* =================================
-         WINDOW FOCUS / VISIBILITY
-      ================================= */
 
     function handleBlur() {
-      pointerDown = false;
+      pointerHeld = false;
 
-      cancelSnap();
-    }
+      touchGesture = null;
 
-    function handleFocus() {
-      pointerDown = false;
+      resetWheelGesture();
 
-      scheduleSnap();
+      clearSettleTimer();
     }
 
     function handleVisibility() {
       if (document.hidden) {
-        cancelSnap();
+        handleBlur();
       } else {
-        scheduleSnap();
+        ScrollTrigger.update();
+
+        scheduleNativeSettle();
       }
     }
 
     /* =================================
-         REGISTER EVENT LISTENERS
+         REGISTER SCROLL LISTENERS
+
+         passive:false is necessary
+         for preventing native wheel
+         and touch scrolling.
       ================================= */
 
-    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("wheel", handleWheel, {
+      passive: false,
 
-    window.addEventListener("wheel", handleWheel, { passive: true });
+      capture: true,
+    });
 
-    window.addEventListener("pointerdown", handlePointerDown, {
+    window.addEventListener("touchstart", handleTouchStart, {
       passive: true,
     });
 
-    window.addEventListener("pointerup", handlePointerUp, { passive: true });
+    window.addEventListener("touchmove", handleTouchMove, {
+      passive: false,
 
-    window.addEventListener("pointercancel", handlePointerUp, {
+      capture: true,
+    });
+
+    window.addEventListener("touchend", handleTouchEnd, {
+      passive: true,
+    });
+
+    window.addEventListener("touchcancel", handleTouchEnd, {
       passive: true,
     });
 
     window.addEventListener("keydown", handleKeyDown);
 
-    window.addEventListener("resize", handleResize, { passive: true });
+    window.addEventListener("scroll", handleNativeScroll, {
+      passive: true,
+    });
+
+    window.addEventListener("pointerdown", handlePointerDown, {
+      passive: true,
+    });
+
+    window.addEventListener("pointerup", handlePointerUp, {
+      passive: true,
+    });
+
+    window.addEventListener("pointercancel", handlePointerUp, {
+      passive: true,
+    });
+
+    window.addEventListener("click", handleNavigationClick, true);
+
+    window.addEventListener("resize", handleResize, {
+      passive: true,
+    });
 
     window.addEventListener("blur", handleBlur);
-
-    window.addEventListener("focus", handleFocus);
 
     document.addEventListener("visibilitychange", handleVisibility);
 
@@ -736,20 +1223,36 @@ export function initializeAboutMotion({
 
     ScrollTrigger.refresh();
 
-    scheduleSnap();
+    scheduleNativeSettle();
 
     /* =================================
-         RESPONSIVE CLEANUP
+         CLEANUP
       ================================= */
 
     return () => {
       disposed = true;
 
-      cancelSnap();
+      stopTransition();
 
-      window.removeEventListener("scroll", handleScroll);
+      resetWheelGesture();
 
-      window.removeEventListener("wheel", handleWheel);
+      clearSettleTimer();
+
+      touchGesture = null;
+
+      window.removeEventListener("wheel", handleWheel, true);
+
+      window.removeEventListener("touchstart", handleTouchStart);
+
+      window.removeEventListener("touchmove", handleTouchMove, true);
+
+      window.removeEventListener("touchend", handleTouchEnd);
+
+      window.removeEventListener("touchcancel", handleTouchEnd);
+
+      window.removeEventListener("keydown", handleKeyDown);
+
+      window.removeEventListener("scroll", handleNativeScroll);
 
       window.removeEventListener("pointerdown", handlePointerDown);
 
@@ -757,13 +1260,11 @@ export function initializeAboutMotion({
 
       window.removeEventListener("pointercancel", handlePointerUp);
 
-      window.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("click", handleNavigationClick, true);
 
       window.removeEventListener("resize", handleResize);
 
       window.removeEventListener("blur", handleBlur);
-
-      window.removeEventListener("focus", handleFocus);
 
       document.removeEventListener("visibilitychange", handleVisibility);
 

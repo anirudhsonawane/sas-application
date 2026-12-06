@@ -1,7 +1,10 @@
 /* =========================================
    AYUSH PHARMA & ENGINEERING
 
-   CUSTOM CURVED SURFACE SCROLL REVEAL
+   ABOUT US — QUIET LUXURY
+
+   MIDNIGHT NAVY & ROSE
+   PROGRESSIVE INK
 ========================================= */
 
 /* =========================================
@@ -26,9 +29,6 @@
 
 /* =========================================
    ABOUT US NAVIGATION ANCHOR
-
-   Existing #about navigation remains
-   compatible with the reveal.
 ========================================= */
 
 .ayush-about-anchor {
@@ -46,7 +46,7 @@
 }
 
 /* =========================================
-   GSAP SMOOTH SCROLL COMPATIBILITY
+   GSAP SCROLL COMPATIBILITY
 ========================================= */
 
 html,
@@ -56,9 +56,6 @@ body {
 
 /* =========================================
    STICKY VIEWPORT COMPATIBILITY
-
-   Prevent overflow-x:hidden from creating
-   an unwanted scroll container.
 ========================================= */
 
 html:not(.is-loading):has(.ayush-cascade-ready),
@@ -81,8 +78,7 @@ html:not(.is-loading) body:has(.ayush-cascade-ready) {
 /* =========================================
    SHARED STICKY VIEWPORT
 
-   Homepage and About Us occupy
-   the same viewport during the reveal.
+   Preserve existing curved curtain.
 ========================================= */
 
 .ayush-cascade-ready .ayush-cascade-viewport {
@@ -103,9 +99,6 @@ html:not(.is-loading) body:has(.ayush-cascade-ready) {
 
 /* =========================================
    OUTGOING HOMEPAGE
-
-   Keep the existing navbar independent
-   from the curved surface animation.
 ========================================= */
 
 .ayush-cascade-ready .ayush-cascade-viewport > .landing-page {
@@ -135,14 +128,9 @@ html:not(.is-loading) body:has(.ayush-cascade-ready) {
 }
 
 /* =========================================
-   CUSTOM CURVED SURFACE MASK
+   ORIGINAL CURVED SURFACE MASK
 
-   GSAP dynamically updates the mask.
-
-   Apply only to the original background
-   and homepage content.
-
-   Do not apply to the navbar.
+   Controlled by about-motion.ts.
 ========================================= */
 
 .ayush-cascade-ready .landing-page > .landing-background,
@@ -155,7 +143,7 @@ html:not(.is-loading) body:has(.ayush-cascade-ready) {
 }
 
 /* =========================================
-   PRESERVE EXISTING INTERACTIONS
+   EXISTING NAVBAR INTERACTIONS
 ========================================= */
 
 .ayush-cascade-ready .landing-brand,
@@ -181,7 +169,9 @@ html:not(.is-loading) body:has(.ayush-cascade-ready) {
 ========================================= */
 
 .about-page {
-  /* Typography */
+  /* =====================================
+     ORIGINAL TYPOGRAPHY
+  ===================================== */
 
   --about-font: "Surgena", Arial, sans-serif;
 
@@ -193,13 +183,17 @@ html:not(.is-loading) body:has(.ayush-cascade-ready) {
 
   --about-word-gap: 0.22em;
 
-  /* Heading positioning */
+  /* =====================================
+     ORIGINAL HEADING POSITION
+  ===================================== */
 
   --about-heading-left: 3.6vw;
 
   --about-heading-bottom: 3.5vh;
 
-  /* Vertical company signature */
+  /* =====================================
+     VERTICAL COMPANY SIGNATURE
+  ===================================== */
 
   --about-signature-size: 0.95vw;
 
@@ -207,7 +201,101 @@ html:not(.is-loading) body:has(.ayush-cascade-ready) {
 
   --about-signature-top: 18.7%;
 
-  /* Background video settings */
+  /* =====================================
+     QUIET LUXURY COLOUR PALETTE
+  ===================================== */
+
+  --about-intro-color: #101b45;
+
+  --about-accent: #ff2d55;
+
+  --about-text-color: #ffffff;
+
+  --about-background-color: #1008bd;
+
+  /* =====================================
+     PROGRESSIVE INK SETTINGS
+
+     Initial ink visibility: 12%.
+  ===================================== */
+
+  --about-ink-initial-opacity: 12%;
+
+  --about-ink-ghost: rgba(16, 27, 69, 0.12);
+
+  /* =====================================
+     RIGHT-SIDE INTRODUCTION POSITION
+  ===================================== */
+
+  --about-intro-top: 19%;
+
+  --about-intro-left: 53%;
+
+  --about-intro-right: 7.5%;
+
+  /* =====================================
+     INTRODUCTION HEADLINE
+  ===================================== */
+
+  --about-intro-heading-size: 4.4vw;
+
+  --about-intro-heading-weight: 400;
+
+  --about-intro-heading-spacing: -0.045em;
+
+  --about-intro-heading-line-height: 1.12;
+
+  /* =====================================
+     PINK QUOTATION MARK
+  ===================================== */
+
+  --about-quote-size: 9vw;
+
+  --about-quote-height: 5.5vw;
+
+  --about-quote-bottom-gap: 1.6vw;
+
+  /* =====================================
+     HORIZONTAL DIVIDER
+  ===================================== */
+
+  --about-divider-height: 1px;
+
+  --about-divider-top-gap: 2.8vw;
+
+  --about-divider-bottom-gap: 2.2vw;
+
+  /* =====================================
+     COMPANY DESCRIPTION
+  ===================================== */
+
+  --about-description-size: 1.7vw;
+
+  --about-description-line-height: 1.55;
+
+  --about-description-spacing: -0.015em;
+
+  /* =====================================
+     COMPANY ATTRIBUTION
+  ===================================== */
+
+  --about-attribution-size: 1.08vw;
+
+  --about-attribution-spacing: 0.09em;
+
+  --about-attribution-top-gap: 2.6vw;
+
+  --about-attribution-inline-gap: 0.9vw;
+
+  /* =====================================
+     PINK ACCENT DOT
+  ===================================== */
+
+  --about-dot-size: 0.8vw;
+
+  /* =====================================
+     ORIGINAL BACKGROUND VIDEO SETTINGS
+  ===================================== */
 
   --about-video-scale: 1;
 
@@ -221,13 +309,9 @@ html:not(.is-loading) body:has(.ayush-cascade-ready) {
 
   --about-video-reveal-duration: 0.6s;
 
-  /* Colours */
-
-  --about-text-color: #ffffff;
-
-  --about-background-color: #1008bd;
-
-  /* Page structure */
+  /* =====================================
+     PAGE STRUCTURE
+  ===================================== */
 
   position: relative;
 
@@ -279,9 +363,9 @@ html:not(.is-loading) body:has(.ayush-cascade-ready) {
 }
 
 /* =========================================
-   BACKGROUND CONTAINER
+   ORIGINAL BACKGROUND CONTAINER
 
-   Original static gradient fallback.
+   Static gradient fallback.
 ========================================= */
 
 .about-background {
@@ -319,7 +403,7 @@ html:not(.is-loading) body:has(.ayush-cascade-ready) {
 }
 
 /* =========================================
-   FULLSCREEN ANIMATED BACKGROUND
+   FULLSCREEN ANIMATED BACKGROUND VIDEO
 ========================================= */
 
 .about-background-video {
@@ -381,7 +465,9 @@ html:not(.is-loading) body:has(.ayush-cascade-ready) {
 }
 
 /* =========================================
-   ABOUT US — MAIN TYPOGRAPHY
+   ORIGINAL ABOUT US HEADING
+
+   White typography remains unchanged.
 ========================================= */
 
 .about-heading {
@@ -425,7 +511,7 @@ html:not(.is-loading) body:has(.ayush-cascade-ready) {
 }
 
 /* =========================================
-   INDEPENDENT TYPOGRAPHY MASKS
+   ORIGINAL HEADING MASKS
 ========================================= */
 
 .about-heading-mask {
@@ -443,7 +529,7 @@ html:not(.is-loading) body:has(.ayush-cascade-ready) {
 }
 
 /* =========================================
-   ANIMATED HEADING WORDS
+   ORIGINAL ANIMATED HEADING WORDS
 ========================================= */
 
 .about-heading-word {
@@ -457,7 +543,293 @@ html:not(.is-loading) body:has(.ayush-cascade-ready) {
 }
 
 /* =========================================
-   VERTICAL COMPANY SIGNATURE
+   QUIET LUXURY
+
+   RIGHT-SIDE COMPANY INTRODUCTION
+========================================= */
+
+.about-intro {
+  position: absolute;
+
+  top: var(--about-intro-top);
+
+  left: var(--about-intro-left);
+
+  right: var(--about-intro-right);
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: stretch;
+
+  min-width: 0;
+
+  font-family: var(--about-font);
+
+  font-weight: 400;
+
+  color: var(--about-intro-color);
+
+  pointer-events: none;
+}
+
+/* =========================================
+   PINK QUOTATION MARK
+
+   Accent: #FF2D55
+========================================= */
+
+.about-intro-quote {
+  display: block;
+
+  flex-shrink: 0;
+
+  width: max-content;
+
+  height: var(--about-quote-height);
+
+  margin-left: -0.025em;
+
+  margin-bottom: var(--about-quote-bottom-gap);
+
+  font-family: Georgia, "Times New Roman", serif;
+
+  font-size: var(--about-quote-size);
+
+  font-weight: 400;
+
+  line-height: 0.75;
+
+  color: var(--about-accent);
+
+  user-select: none;
+
+  -webkit-user-select: none;
+}
+
+/* =========================================
+   MAIN COMPANY STATEMENT
+
+   Excellence begins
+   with precision.
+========================================= */
+
+.about-intro-headline {
+  display: block;
+
+  width: 100%;
+
+  margin: 0;
+
+  padding: 0;
+
+  font-family: var(--about-font);
+
+  font-size: var(--about-intro-heading-size);
+
+  font-weight: var(--about-intro-heading-weight);
+
+  line-height: var(--about-intro-heading-line-height);
+
+  letter-spacing: var(--about-intro-heading-spacing);
+
+  color: var(--about-intro-color);
+
+  font-synthesis: none;
+}
+
+/* =========================================
+   PROGRESSIVE INK — BASE TEXT STATE
+
+   Text remains visible without JavaScript.
+
+   GSAP changes --ink-progress.
+========================================= */
+
+.about-ink-line {
+  --ink-progress: 100%;
+
+  display: block;
+
+  width: 100%;
+
+  padding-right: 0.035em;
+
+  padding-bottom: 0.035em;
+
+  color: var(--about-intro-color);
+}
+
+/* =========================================
+   PROGRESSIVE INK — ANIMATED TEXT FILL
+
+   No vertical movement.
+   No scale.
+   No blur.
+   No letter displacement.
+========================================= */
+
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+  .about-ink-line {
+    background-image: linear-gradient(
+      90deg,
+      var(--about-intro-color) 0%,
+
+      var(--about-intro-color) var(--ink-progress),
+      var(--about-ink-ghost) var(--ink-progress),
+      var(--about-ink-ghost) 100%
+    );
+
+    background-size: 100% 100%;
+
+    background-repeat: no-repeat;
+
+    background-clip: text;
+
+    -webkit-background-clip: text;
+
+    color: transparent;
+
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+/* =========================================
+   INITIAL INK OPACITY CONTROL
+
+   Modern browser colour-mix support.
+========================================= */
+
+@supports (color: color-mix(in srgb, #101b45 12%, transparent)) {
+  .about-page {
+    --about-ink-ghost: color-mix(
+      in srgb,
+
+      var(--about-intro-color) var(--about-ink-initial-opacity),
+      transparent
+    );
+  }
+}
+
+/* =========================================
+   QUIET LUXURY DIVIDER
+
+   GSAP animates its horizontal expansion.
+========================================= */
+
+.about-intro-divider {
+  display: block;
+
+  flex-shrink: 0;
+
+  width: 100%;
+
+  height: var(--about-divider-height);
+
+  margin-top: var(--about-divider-top-gap);
+
+  margin-bottom: var(--about-divider-bottom-gap);
+
+  background-color: var(--about-intro-color);
+
+  opacity: 0.55;
+
+  transform-origin: left center;
+}
+
+/* =========================================
+   COMPANY DESCRIPTION
+========================================= */
+
+.about-intro-description {
+  display: block;
+
+  width: 100%;
+
+  margin: 0;
+
+  padding: 0;
+
+  font-family: var(--about-font);
+
+  font-size: var(--about-description-size);
+
+  font-weight: 400;
+
+  line-height: var(--about-description-line-height);
+
+  letter-spacing: var(--about-description-spacing);
+
+  color: var(--about-intro-color);
+
+  font-synthesis: none;
+}
+
+/* =========================================
+   COMPANY ATTRIBUTION
+========================================= */
+
+.about-intro-attribution {
+  display: flex;
+
+  align-items: center;
+
+  gap: var(--about-attribution-inline-gap);
+
+  width: fit-content;
+
+  max-width: 100%;
+
+  margin-top: var(--about-attribution-top-gap);
+
+  color: var(--about-intro-color);
+}
+
+/* =========================================
+   PINK ACCENT DOT
+========================================= */
+
+.about-intro-dot {
+  display: block;
+
+  flex-shrink: 0;
+
+  width: var(--about-dot-size);
+
+  height: var(--about-dot-size);
+
+  border-radius: 50%;
+
+  background-color: var(--about-accent);
+
+  transform-origin: center center;
+}
+
+/* =========================================
+   COMPANY NAME TYPOGRAPHY
+========================================= */
+
+.about-intro-company {
+  display: block;
+
+  min-width: 0;
+
+  font-family: var(--about-font);
+
+  font-size: var(--about-attribution-size);
+
+  font-weight: 400;
+
+  line-height: 1.4;
+
+  letter-spacing: var(--about-attribution-spacing);
+
+  color: var(--about-intro-color);
+}
+
+/* =========================================
+   ORIGINAL VERTICAL COMPANY SIGNATURE
 ========================================= */
 
 .about-company-signature {
@@ -475,10 +847,6 @@ html:not(.is-loading) body:has(.ayush-cascade-ready) {
 
   -webkit-user-select: none;
 }
-
-/* =========================================
-   SIGNATURE TYPOGRAPHY
-========================================= */
 
 .about-signature-text {
   display: block;
@@ -506,9 +874,6 @@ html:not(.is-loading) body:has(.ayush-cascade-ready) {
 
 /* =========================================
    PRELOADER COMPATIBILITY
-
-   Display only the original homepage
-   during the existing intro animation.
 ========================================= */
 
 html.is-loading .ayush-cascade-track {
@@ -528,29 +893,115 @@ html.is-loading .about-page {
 }
 
 /* =========================================
-   TABLET RESPONSIVE DESIGN
+   LARGE DESKTOP
+========================================= */
+
+@media (min-width: 1800px) {
+  .about-page {
+    --about-intro-top: 19%;
+
+    --about-intro-heading-size: 4.4vw;
+
+    --about-description-size: 1.7vw;
+
+    --about-attribution-size: 1.08vw;
+  }
+}
+
+/* =========================================
+   LAPTOP
+========================================= */
+
+@media (max-width: 1200px) {
+  .about-page {
+    --about-intro-top: 19%;
+
+    --about-intro-left: 52%;
+
+    --about-intro-right: 7%;
+
+    --about-intro-heading-size: 4.4vw;
+
+    --about-description-size: clamp(14px, 1.7vw, 21px);
+
+    --about-attribution-size: clamp(10px, 1.08vw, 14px);
+
+    --about-dot-size: 8px;
+  }
+}
+
+/* =========================================
+   TABLET
 ========================================= */
 
 @media (max-width: 900px) {
   .about-page {
+    /* Original About Us heading */
+
     --about-heading-size: 14vw;
 
     --about-heading-left: 4vw;
 
     --about-heading-bottom: 4vh;
 
+    /* Original signature */
+
     --about-signature-size: 11px;
 
     --about-signature-right: 10px;
+
+    /* Company introduction */
+
+    --about-intro-top: 20%;
+
+    --about-intro-left: 43%;
+
+    --about-intro-right: 8%;
+
+    --about-intro-heading-size: 5vw;
+
+    --about-intro-heading-line-height: 1.15;
+
+    /* Quotation mark */
+
+    --about-quote-size: 11vw;
+
+    --about-quote-height: 6.5vw;
+
+    --about-quote-bottom-gap: 2vw;
+
+    /* Divider */
+
+    --about-divider-top-gap: 3.5vw;
+
+    --about-divider-bottom-gap: 2.7vw;
+
+    /* Description */
+
+    --about-description-size: 2vw;
+
+    --about-description-line-height: 1.55;
+
+    /* Attribution */
+
+    --about-attribution-size: 11px;
+
+    --about-attribution-top-gap: 3.5vw;
+
+    --about-attribution-inline-gap: 9px;
+
+    --about-dot-size: 7px;
   }
 }
 
 /* =========================================
-   MOBILE RESPONSIVE DESIGN
+   MOBILE
 ========================================= */
 
 @media (max-width: 600px) {
   .about-page {
+    /* Original About Us heading */
+
     --about-heading-size: 18vw;
 
     --about-heading-left: 5vw;
@@ -561,20 +1012,145 @@ html.is-loading .about-page {
 
     --about-word-gap: 0.18em;
 
+    /* Original vertical signature */
+
     --about-signature-size: 9px;
 
     --about-signature-right: 9px;
 
     --about-signature-top: 23%;
 
+    /* Introduction position */
+
+    --about-intro-top: 18%;
+
+    --about-intro-left: 7%;
+
+    --about-intro-right: 9%;
+
+    /* Introduction typography */
+
+    --about-intro-heading-size: 8.4vw;
+
+    --about-intro-heading-line-height: 1.1;
+
+    --about-intro-heading-spacing: -0.045em;
+
+    /* Quotation mark */
+
+    --about-quote-size: 18vw;
+
+    --about-quote-height: 10vw;
+
+    --about-quote-bottom-gap: 3vw;
+
+    /* Divider */
+
+    --about-divider-top-gap: 5vw;
+
+    --about-divider-bottom-gap: 4vw;
+
+    /* Description */
+
+    --about-description-size: 3.8vw;
+
+    --about-description-line-height: 1.55;
+
+    /* Attribution */
+
+    --about-attribution-size: 2.6vw;
+
+    --about-attribution-spacing: 0.06em;
+
+    --about-attribution-top-gap: 5vw;
+
+    --about-attribution-inline-gap: 8px;
+
+    --about-dot-size: 7px;
+
+    /* Original background video */
+
     --about-video-position: 40% center;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 360px) {
+  .about-page {
+    --about-intro-top: 17%;
+
+    --about-intro-heading-size: 8.2vw;
+
+    --about-description-size: 3.65vw;
+
+    --about-attribution-size: 9px;
+
+    --about-divider-top-gap: 4vw;
+
+    --about-divider-bottom-gap: 3vw;
+  }
+}
+
+/* =========================================
+   SHORT DESKTOP / LANDSCAPE
+========================================= */
+
+@media (min-width: 601px) and (max-height: 650px) {
+  .about-page {
+    --about-intro-top: 17%;
+
+    --about-intro-heading-size: min(4.4vw, 7.5vh);
+
+    --about-quote-size: min(9vw, 13vh);
+
+    --about-quote-height: min(5.5vw, 7.5vh);
+
+    --about-quote-bottom-gap: 1.2vh;
+
+    --about-description-size: min(1.7vw, 3vh);
+
+    --about-divider-top-gap: 3vh;
+
+    --about-divider-bottom-gap: 2.5vh;
+
+    --about-attribution-top-gap: 3vh;
+
+    --about-attribution-size: 10px;
+  }
+}
+
+/* =========================================
+   SHORT MOBILE
+========================================= */
+
+@media (max-width: 600px) and (max-height: 650px) {
+  .about-page {
+    --about-intro-top: 16%;
+
+    --about-intro-heading-size: 7.8vw;
+
+    --about-quote-size: 15vw;
+
+    --about-quote-height: 8vw;
+
+    --about-description-size: 3.5vw;
+
+    --about-divider-top-gap: 3.5vw;
+
+    --about-divider-bottom-gap: 3vw;
+
+    --about-attribution-top-gap: 3.5vw;
   }
 }
 
 /* =========================================
    REDUCED MOTION ACCESSIBILITY
 
-   Fall back to standard page scrolling.
+   Display the complete design without
+   animated transitions.
 ========================================= */
 
 @media (prefers-reduced-motion: reduce) {
@@ -594,5 +1170,31 @@ html.is-loading .about-page {
     transition: none !important;
 
     will-change: auto;
+  }
+
+  .about-ink-line {
+    --ink-progress: 100% !important;
+
+    background: none !important;
+
+    color: var(--about-intro-color) !important;
+
+    -webkit-text-fill-color: var(--about-intro-color) !important;
+  }
+
+  .about-intro-quote,
+  .about-intro-attribution,
+  .about-intro-dot {
+    transform: none !important;
+
+    opacity: 1 !important;
+
+    visibility: visible !important;
+  }
+
+  .about-intro-divider {
+    transform: none !important;
+
+    opacity: 0.55 !important;
   }
 }
