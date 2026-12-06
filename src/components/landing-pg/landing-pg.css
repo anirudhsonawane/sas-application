@@ -476,44 +476,130 @@
 }
 
 /* =========================================
-   HAMBURGER MENU BUTTON
+   DESKTOP NAVIGATION
 ========================================= */
 
-.landing-menu-button {
+.landing-navigation {
+  display: grid;
+
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  align-items: center;
+  justify-items: center;
+
+  width: 100%;
+  min-width: 0;
+}
+
+.landing-nav-link {
+  /* Animation controls */
+
+  --nav-roll-duration: 0.45s;
+  --nav-roll-stagger: 0.035s;
+  --nav-roll-ease: cubic-bezier(0.76, 0, 0.24, 1);
+
   position: relative;
 
-  display: flex;
-  flex-direction: column;
+  display: inline-flex;
 
   align-items: center;
   justify-content: center;
 
-  justify-self: end;
-  align-self: center;
+  font-family: var(--landing-font);
+  font-size: var(--navigation-size);
+  font-weight: 400;
 
-  gap: var(--menu-bar-gap);
+  line-height: 1.3;
+  letter-spacing: 0;
 
-  width: var(--menu-button-size);
-  height: var(--menu-button-size);
+  text-transform: none;
+  white-space: nowrap;
 
-  margin: 0;
-  padding: 0;
-
-  border: none;
-  border-radius: 0;
-
-  background: transparent;
-
-  appearance: none;
-  -webkit-appearance: none;
+  color: #ffffff;
 
   cursor: pointer;
+}
 
-  z-index: 30;
+/* =========================================
+   STAGGERED LETTER ROLL
+========================================= */
 
-  transform: translate(var(--menu-offset-x), var(--menu-offset-y));
+.nav-roll-text {
+  display: inline-flex;
 
-  -webkit-tap-highlight-color: transparent;
+  align-items: center;
+
+  white-space: nowrap;
+}
+
+.nav-roll-mask {
+  position: relative;
+
+  display: block;
+
+  height: 1.3em;
+
+  overflow: hidden;
+}
+
+.nav-roll-letter {
+  position: relative;
+
+  display: block;
+
+  height: 1.3em;
+  line-height: 1.3em;
+
+  transform: translateY(0);
+
+  transition-property: transform;
+  transition-duration: var(--nav-roll-duration);
+  transition-timing-function: var(--nav-roll-ease);
+
+  will-change: transform;
+}
+
+/* Duplicate letter below the original */
+
+.nav-roll-letter::after {
+  content: attr(data-letter);
+
+  position: absolute;
+
+  top: 100%;
+  left: 0;
+
+  width: 100%;
+  height: 100%;
+
+  line-height: inherit;
+
+  color: inherit;
+}
+
+/* =========================================
+   HOVER INTERACTION
+========================================= */
+
+@media (hover: hover) and (pointer: fine) {
+  .landing-nav-link:hover .nav-roll-letter {
+    transform: translateY(-100%);
+  }
+}
+
+/* Keyboard accessibility */
+
+.landing-nav-link:focus-visible .nav-roll-letter {
+  transform: translateY(-100%);
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-nav-link .nav-roll-letter {
+    transform: none !important;
+    transition: none !important;
+  }
 }
 
 /* =========================================

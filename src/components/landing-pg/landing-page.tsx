@@ -87,8 +87,27 @@ export function LandingPage() {
 
         <nav className="landing-navigation" aria-label="Main navigation">
           {navigation.map((item) => (
-            <a key={item.label} href={item.href} className="landing-nav-link">
-              <span>{item.label}</span>
+            <a
+              key={item.label}
+              href={item.href}
+              className="landing-nav-link"
+              aria-label={item.label}
+            >
+              <span className="nav-roll-text" aria-hidden="true">
+                {Array.from(item.label).map((letter, index) => (
+                  <span key={index} className="nav-roll-mask">
+                    <span
+                      className="nav-roll-letter"
+                      data-letter={letter === " " ? "\u00A0" : letter}
+                      style={{
+                        transitionDelay: `calc(${index} * var(--nav-roll-stagger))`,
+                      }}
+                    >
+                      {letter === " " ? "\u00A0" : letter}
+                    </span>
+                  </span>
+                ))}
+              </span>
             </a>
           ))}
         </nav>
