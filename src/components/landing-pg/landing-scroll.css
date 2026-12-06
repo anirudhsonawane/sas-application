@@ -1,0 +1,588 @@
+/* =========================================
+   AYUSH PHARMA & ENGINEERING
+
+   GSAP CENTRE-COLLAPSE NAVBAR
+========================================= */
+
+/* =========================================
+   GLOBAL SCROLL NAVBAR CONTROLS
+========================================= */
+
+.landing-page {
+  /* Collapsed capsule dimensions */
+
+  --dock-width: 130px;
+  --dock-height: 49px;
+
+  /* Capsule position */
+
+  --dock-top: 12px;
+  --dock-side-padding: 12px;
+
+  /* Collapsed AP logo */
+
+  --dock-logo-width: 40px;
+
+  /* Capsule appearance */
+
+  --dock-background: #17171d;
+  --dock-radius: 100px;
+
+  /* Dropdown appearance */
+
+  --dock-panel-radius: 16px;
+  --dock-panel-gap: 12px;
+
+  /* Stacking order */
+
+  --dock-z-index: 1000;
+}
+
+/* =========================================
+   NAVBAR PROGRESS
+
+   0 = Original full-width navbar
+   1 = Fully collapsed centre capsule
+========================================= */
+
+.landing-navbar {
+  --dock-progress: 0;
+
+  --dock-base-brand-track: var(--nav-brand-track, 10vw);
+
+  --dock-base-links-track: var(--nav-links-track, 70vw);
+}
+
+/* =========================================
+   EXISTING GSAP BRAND HOVER COMPATIBILITY
+
+   The hover controller animates its own
+   numerical progress independently
+   from the scroll controller.
+========================================= */
+
+.landing-page.landing-gsap-hover .landing-navbar {
+  --dock-base-brand-track: calc(
+    10vw + (var(--brand-expanded-width) - 10vw) * var(--gsap-brand-progress, 0)
+  );
+
+  --dock-base-links-track: calc(
+    70vw - (var(--brand-expanded-width) - 10vw) * var(--gsap-brand-progress, 0)
+  );
+}
+
+/* Preserve the original desktop grid
+   before the scroll controller activates. */
+
+@media (min-width: 901px) {
+  .landing-page.landing-gsap-hover .landing-navbar {
+    grid-template-columns:
+      var(--dock-base-brand-track)
+      minmax(0, var(--dock-base-links-track))
+      minmax(0, 1fr);
+
+    transition: none !important;
+  }
+}
+
+/* =========================================
+   NORMAL WEBSITE STATE
+
+   Do not make the navbar fixed while
+   the original preloader is running.
+
+   This preserves the existing live
+   homepage preview and reveal.
+========================================= */
+
+html:not(.is-loading) .landing-page.landing-scroll-nav-ready {
+  z-index: 2;
+}
+
+/* =========================================
+   FIXED NAVBAR
+
+   The positioning layer remains full
+   width, but only the centre capsule
+   becomes visible after scrolling.
+========================================= */
+
+html:not(.is-loading) .landing-page.landing-scroll-nav-ready .landing-navbar {
+  position: fixed;
+
+  top: calc(var(--dock-top) * var(--dock-progress));
+
+  left: 0;
+  right: 0;
+
+  z-index: var(--dock-z-index);
+
+  width: 100%;
+
+  min-height: calc(var(--dock-height) * var(--dock-progress));
+
+  /* Preserve the original vertical padding
+     and gradually remove it on collapse. */
+
+  padding-block: calc(var(--navbar-padding-y) * (1 - var(--dock-progress)));
+
+  /* =====================================
+     SYMMETRICAL COLLAPSE
+
+     Both sides move towards the exact
+     horizontal centre of the viewport.
+  ===================================== */
+
+  padding-inline: calc(
+    var(--landing-padding) * (1 - var(--dock-progress)) +
+      ((100% - var(--dock-width)) / 2 + var(--dock-side-padding)) *
+      var(--dock-progress)
+  );
+
+  background: transparent;
+
+  overflow: visible;
+
+  pointer-events: none;
+
+  /* GSAP handles all interpolation. */
+
+  transition: none !important;
+}
+
+/* =========================================
+   DESKTOP GRID INTERPOLATION
+
+   Original:
+
+   Logo | Navigation Links | Hamburger
+
+   Collapsed:
+
+   Logo | Hamburger
+========================================= */
+
+@media (min-width: 901px) {
+  html:not(.is-loading) .landing-page.landing-scroll-nav-ready .landing-navbar {
+    grid-template-columns:
+      calc(
+        var(--dock-base-brand-track) * (1 - var(--dock-progress)) +
+          var(--dock-logo-width) * var(--dock-progress)
+      )
+      minmax(0, calc(var(--dock-base-links-track) * (1 - var(--dock-progress))))
+      minmax(0, 1fr);
+
+    column-gap: 0;
+  }
+}
+
+/* =========================================
+   FLOATING CAPSULE BACKGROUND
+
+   The background contracts independently
+   from the invisible positioning layer.
+========================================= */
+
+html:not(.is-loading)
+  .landing-page.landing-scroll-nav-ready
+  .landing-navbar::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  bottom: 0;
+  left: 50%;
+
+  z-index: -1;
+
+  width: calc(100% + (var(--dock-width) - 100%) * var(--dock-progress));
+
+  background-color: var(--dock-background);
+
+  border-radius: calc(var(--dock-radius) * var(--dock-progress));
+
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.14);
+
+  opacity: var(--dock-progress);
+
+  transform: translateX(-50%);
+
+  pointer-events: none;
+}
+
+/* =========================================
+   AP LOGO WIDTH
+
+   Gradually reduce the actual logo width
+   without using a scale transform.
+
+   This prevents conflicts with the
+   existing brand hover animation.
+========================================= */
+
+html:not(.is-loading)
+  .landing-page.landing-scroll-nav-ready
+  .landing-navbar
+  .landing-brand-logo {
+  width: calc(
+    var(--logo-width) + (var(--dock-logo-width) - var(--logo-width)) *
+      var(--dock-progress)
+  );
+
+  height: auto;
+
+  transition: none;
+}
+
+/* =========================================
+   RESTORE INTERACTIVE ELEMENTS
+
+   The invisible full-width navbar must
+   not block the website content.
+========================================= */
+
+html:not(.is-loading) .landing-page.landing-scroll-nav-ready .landing-brand,
+html:not(.is-loading) .landing-page.landing-scroll-nav-ready .landing-nav-link,
+html:not(.is-loading) .landing-page.landing-scroll-nav-ready .ape-menu-trigger {
+  pointer-events: auto;
+}
+
+/* =========================================
+   DESKTOP NAVIGATION
+
+   Hide interactive links while collapsed.
+========================================= */
+
+.landing-page.landing-scroll-nav-ready .landing-navigation {
+  min-width: 0;
+
+  transition: none !important;
+}
+
+.landing-page.landing-scroll-nav-ready
+  .landing-nav-is-collapsed
+  .landing-navigation,
+.landing-page.landing-scroll-nav-ready
+  .landing-nav-is-collapsed
+  .landing-nav-link,
+.landing-page.landing-scroll-nav-ready .landing-nav-docking .landing-nav-link {
+  pointer-events: none;
+}
+
+/* =========================================
+   BRAND HOVER — COLLAPSED STATE
+
+   Retain the original Ayush and
+   Pharma & Engineering reveal.
+
+   In the collapsed navbar, display the
+   company name underneath the AP logo
+   rather than across the hamburger.
+========================================= */
+
+.landing-page.landing-scroll-nav-ready
+  .landing-nav-is-collapsed
+  .landing-brand-reveal {
+  top: calc(100% + 16px);
+
+  left: 0;
+
+  z-index: 50;
+
+  gap: 9px;
+
+  padding: 10px 12px;
+
+  transform: none;
+
+  pointer-events: none;
+}
+
+.landing-page.landing-scroll-nav-ready
+  .landing-nav-is-collapsed
+  .landing-brand-reveal::before {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  z-index: -1;
+
+  background: var(--dock-background);
+
+  border-radius: 8px;
+
+  opacity: var(--brand-open, 0);
+
+  transition: opacity 0.2s ease;
+}
+
+/* Smaller brand typography inside tooltip */
+
+.landing-page.landing-scroll-nav-ready
+  .landing-nav-is-collapsed
+  .landing-brand-name {
+  font-size: 21px;
+}
+
+.landing-page.landing-scroll-nav-ready
+  .landing-nav-is-collapsed
+  .landing-brand-subtitle {
+  font-size: 10px;
+}
+
+.landing-page.landing-scroll-nav-ready
+  .landing-nav-is-collapsed
+  .landing-brand-divider {
+  height: 28px;
+}
+
+/* Prevent tooltip from moving across
+   the navbar while docking. */
+
+.landing-page.landing-scroll-nav-ready
+  .landing-nav-docking
+  .landing-brand-reveal {
+  visibility: hidden;
+}
+
+/* Give the expanded menu priority over
+   the brand tooltip. */
+
+.landing-page.landing-scroll-nav-ready
+  .landing-nav-is-collapsed:has(.ape-menu.is-open)
+  .landing-brand-reveal {
+  visibility: hidden;
+}
+
+/* =========================================
+   HAMBURGER MENU
+
+   Keep the existing hamburger size
+   and hover/cross animations.
+========================================= */
+
+.landing-page.landing-scroll-nav-ready .ape-menu {
+  justify-self: end;
+
+  align-self: center;
+
+  min-width: 0;
+}
+
+/* =========================================
+   DROPDOWN MENU POSITION
+
+   Expanded navbar:
+   Original right-aligned dropdown.
+
+   Collapsed navbar:
+   Centre-aligned dropdown.
+
+   The alignment follows the same
+   GSAP scroll progress variable.
+========================================= */
+
+html:not(.is-loading)
+  .landing-page.landing-scroll-nav-ready
+  .landing-navbar
+  .ape-menu-panel {
+  --dock-panel-width: min(
+    var(--ape-panel-width, 440px),
+    calc(100% - 2 * var(--landing-padding))
+  );
+
+  width: var(--dock-panel-width);
+
+  left: auto;
+
+  right: calc(
+    var(--landing-padding) * (1 - var(--dock-progress)) +
+      ((100% - var(--dock-panel-width)) / 2) * var(--dock-progress)
+  );
+
+  top: calc(
+    100% + 8px * (1 - var(--dock-progress)) + var(--dock-panel-gap) *
+      var(--dock-progress)
+  );
+
+  border-radius: calc(
+    var(--ape-panel-radius, 4px) * (1 - var(--dock-progress)) +
+      var(--dock-panel-radius) * var(--dock-progress)
+  );
+
+  transform-origin: calc(100% - 50% * var(--dock-progress)) top;
+}
+
+/* =========================================
+   COLLAPSED DROPDOWN BACKGROUND
+========================================= */
+
+html:not(.is-loading)
+  .landing-page.landing-scroll-nav-ready
+  .landing-nav-is-collapsed
+  .ape-menu-panel {
+  background-color: var(--dock-background);
+}
+
+/* =========================================
+   EXISTING GSAP HOVER COMPATIBILITY
+
+   Prevent CSS transitions from competing
+   with the existing GSAP timelines.
+========================================= */
+
+/* Brand reveal */
+
+.landing-page.landing-gsap-hover .landing-brand-divider,
+.landing-page.landing-gsap-hover .landing-brand-name,
+.landing-page.landing-gsap-hover .landing-brand-subtitle {
+  transition: none !important;
+}
+
+/* Navigation letter roll */
+
+.landing-page.landing-gsap-hover .nav-roll-letter {
+  transition: none !important;
+
+  transition-delay: 0s !important;
+
+  will-change: transform;
+}
+
+/* Navigation underline */
+
+.landing-page.landing-gsap-hover .landing-nav-link::after,
+.landing-page.landing-gsap-hover .landing-nav-link:hover::after,
+.landing-page.landing-gsap-hover .landing-nav-link:focus-visible::after {
+  transform: scaleX(var(--gsap-underline-progress, 0));
+
+  transform-origin: left center;
+
+  transition: none !important;
+}
+
+/* Hamburger bottom line */
+
+.landing-page.landing-gsap-hover
+  .ape-menu
+  .ape-menu-trigger
+  .ape-menu-bar:last-child::before {
+  transform: scaleX(var(--gsap-menu-scale, 1));
+
+  transform-origin: right center;
+
+  transition: none !important;
+}
+
+/* AirFlow Visualisation / Smoke Study */
+
+.landing-page.landing-gsap-hover .landing-service-text {
+  transition: none !important;
+
+  will-change: transform;
+}
+
+.landing-page.landing-gsap-hover .landing-service-switch {
+  pointer-events: auto;
+}
+
+/* Expanded menu link hover */
+
+.landing-page.landing-gsap-hover .ape-menu-label,
+.landing-page.landing-gsap-hover .ape-menu-arrow {
+  transition: none !important;
+
+  will-change: transform;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+  .landing-page {
+    --dock-width: 124px;
+
+    --dock-height: 49px;
+
+    --dock-logo-width: 38px;
+
+    --dock-side-padding: 12px;
+  }
+
+  html:not(.is-loading) .landing-page.landing-scroll-nav-ready .landing-navbar {
+    grid-template-columns:
+      minmax(0, 1fr)
+      auto;
+
+    column-gap: 12px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .landing-page {
+    --dock-width: 118px;
+
+    --dock-height: 48px;
+
+    --dock-top: 10px;
+
+    --dock-side-padding: 11px;
+
+    --dock-logo-width: 36px;
+
+    --dock-panel-radius: 12px;
+
+    --dock-panel-gap: 10px;
+  }
+
+  /* Preserve the original full-width
+     mobile menu dropdown. */
+
+  html:not(.is-loading)
+    .landing-page.landing-scroll-nav-ready
+    .landing-navbar
+    .ape-menu-panel {
+    --dock-panel-width: calc(100% - 2 * var(--landing-padding));
+
+    top: calc(
+      100% + 4px * (1 - var(--dock-progress)) + var(--dock-panel-gap) *
+        var(--dock-progress)
+    );
+  }
+
+  /* Centre the collapsed dropdown and
+     limit its width on wider phones. */
+
+  html:not(.is-loading)
+    .landing-page.landing-scroll-nav-ready
+    .landing-nav-is-collapsed
+    .ape-menu-panel {
+    --dock-panel-width: min(340px, calc(100% - 2 * var(--landing-padding)));
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+
+   The GSAP controller also applies
+   the scroll state immediately when
+   reduced motion is enabled.
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-page.landing-scroll-nav-ready .landing-navbar,
+  .landing-page.landing-scroll-nav-ready .landing-navbar::before,
+  .landing-page.landing-scroll-nav-ready .landing-navigation,
+  .landing-page.landing-scroll-nav-ready .landing-brand-logo,
+  .landing-page.landing-scroll-nav-ready .landing-brand-reveal::before {
+    transition: none !important;
+  }
+}

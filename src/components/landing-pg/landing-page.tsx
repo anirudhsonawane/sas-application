@@ -1,19 +1,38 @@
 import { useRef } from "react";
 
 import { LandingMenu } from "./landing-menu";
+
 import { useLandingHover } from "./landing-hover";
 
+import { useLandingScroll } from "./landing-scroll";
+
 import "./landing-pg.css";
+import "./landing-scroll.css";
 
 /* =========================================
    NAVIGATION
 ========================================= */
 
 const navigation = [
-  { label: "about", href: "#about" },
-  { label: "services", href: "#services" },
-  { label: "our experts", href: "#experts" },
-  { label: "contact us", href: "#contact" },
+  {
+    label: "about",
+    href: "#about",
+  },
+
+  {
+    label: "services",
+    href: "#services",
+  },
+
+  {
+    label: "our experts",
+    href: "#experts",
+  },
+
+  {
+    label: "contact us",
+    href: "#contact",
+  },
 ];
 
 /* =========================================
@@ -21,13 +40,28 @@ const navigation = [
 ========================================= */
 
 export function LandingPage() {
-  /* Landing page reference */
+  /* =====================================
+     LANDING PAGE REFERENCE
+  ===================================== */
 
   const pageRef = useRef<HTMLElement>(null);
 
-  /* Initialise all GSAP hover effects */
+  /* =====================================
+     EXISTING GSAP HOVER ANIMATIONS
+
+     Preserve all existing hover effects.
+  ===================================== */
 
   useLandingHover(pageRef);
+
+  /* =====================================
+     GSAP CENTRE-COLLAPSE NAVBAR
+
+     Handles scroll independently from
+     the existing hover controller.
+  ===================================== */
+
+  useLandingScroll(pageRef);
 
   return (
     <section
@@ -44,10 +78,15 @@ export function LandingPage() {
 
       {/* =====================================
           NAVIGATION BAR
+
+          Full width at the top.
+          Centre capsule after scrolling.
       ===================================== */}
 
       <header className="landing-navbar">
-        {/* AP Logo */}
+        {/* ===================================
+            AP LOGO
+        =================================== */}
 
         <a
           href="#home"
@@ -61,7 +100,9 @@ export function LandingPage() {
             draggable={false}
           />
 
-          {/* Company Name — Hover Reveal */}
+          {/* =================================
+              COMPANY NAME HOVER REVEAL
+          ================================= */}
 
           <span className="landing-brand-reveal" aria-hidden="true">
             <span className="landing-brand-divider" />
@@ -82,6 +123,9 @@ export function LandingPage() {
 
         {/* =====================================
             DESKTOP NAVIGATION
+
+            Existing staggered GSAP letter
+            roll remains unchanged.
         ===================================== */}
 
         <nav className="landing-navigation" aria-label="Main navigation">
@@ -113,6 +157,11 @@ export function LandingPage() {
 
         {/* =====================================
             ANIMATED HAMBURGER MENU
+
+            Existing component is reused.
+
+            The new scroll stylesheet
+            handles centre alignment.
         ===================================== */}
 
         <LandingMenu navigation={navigation} />
@@ -124,22 +173,26 @@ export function LandingPage() {
 
       <div className="landing-content">
         <div className="landing-hero">
-          {/* Year Label */}
+          {/* =================================
+              YEAR LABEL
+          ================================= */}
 
           <div className="landing-copyright">
             <span>@</span>
             <span>2026</span>
           </div>
 
-          {/* Main Headline */}
+          {/* =================================
+              MAIN HEADLINE
+          ================================= */}
 
           <h1
             className="landing-headline"
             aria-label="Expertise in Airflow Visualisation and Smoke Study"
           >
-            {/* =================================
+            {/* ===============================
                 FIRST HEADLINE ROW
-            ================================= */}
+            =============================== */}
 
             <span className="landing-headline-row landing-headline-row-first">
               <span className="landing-expertise">Expertise</span>
@@ -147,13 +200,13 @@ export function LandingPage() {
               <span className="landing-headline-in">in</span>
             </span>
 
-            {/* =================================
+            {/* ===============================
                 SECOND HEADLINE ROW
-            ================================= */}
+            =============================== */}
 
             <span className="landing-headline-row landing-headline-row-second">
               <span className="landing-service-switch" aria-hidden="true">
-                {/* Original Headline */}
+                {/* Original headline */}
 
                 <span className="landing-service-text landing-service-original">
                   <span className="landing-airflow">AirFlow</span>
@@ -161,7 +214,7 @@ export function LandingPage() {
                   <span className="landing-visualisation">Visualisation</span>
                 </span>
 
-                {/* Alternate Headline */}
+                {/* Hover headline */}
 
                 <span className="landing-service-text landing-service-alternate">
                   <span className="landing-smoke-study">Smoke Study</span>
