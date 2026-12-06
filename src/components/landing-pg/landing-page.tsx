@@ -1,4 +1,8 @@
-import { useEffect, useState } from "react";
+import { useRef } from "react";
+
+import { LandingMenu } from "./landing-menu";
+import { useLandingHover } from "./landing-hover";
+
 import "./landing-pg.css";
 
 /* =========================================
@@ -17,24 +21,17 @@ const navigation = [
 ========================================= */
 
 export function LandingPage() {
-  const [menuOpen, setMenuOpen] = useState(false);
+  /* Landing page reference */
 
-  useEffect(() => {
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setMenuOpen(false);
-      }
-    };
+  const pageRef = useRef<HTMLElement>(null);
 
-    window.addEventListener("keydown", handleKeyDown);
+  /* Initialise all GSAP hover effects */
 
-    return () => {
-      window.removeEventListener("keydown", handleKeyDown);
-    };
-  }, []);
+  useLandingHover(pageRef);
 
   return (
     <section
+      ref={pageRef}
       className="landing-page"
       id="home"
       aria-label="Ayush Pharma and Engineering"
@@ -83,7 +80,9 @@ export function LandingPage() {
           </span>
         </a>
 
-        {/* Desktop Navigation */}
+        {/* =====================================
+            DESKTOP NAVIGATION
+        ===================================== */}
 
         <nav className="landing-navigation" aria-label="Main navigation">
           {navigation.map((item) => (
@@ -112,50 +111,12 @@ export function LandingPage() {
           ))}
         </nav>
 
-        {/* Hamburger Menu */}
+        {/* =====================================
+            ANIMATED HAMBURGER MENU
+        ===================================== */}
 
-        <button
-          type="button"
-          className={`landing-menu-button ${menuOpen ? "is-active" : ""}`}
-          aria-label={menuOpen ? "Close menu" : "Open menu"}
-          aria-expanded={menuOpen}
-          aria-controls="landing-menu-panel"
-          onClick={() => setMenuOpen((previous) => !previous)}
-        >
-          <span />
-          <span />
-        </button>
+        <LandingMenu navigation={navigation} />
       </header>
-
-      {/* =====================================
-          EXPANDED MENU
-      ===================================== */}
-
-      <nav
-        id="landing-menu-panel"
-        className={`landing-menu-panel ${menuOpen ? "is-open" : ""}`}
-        aria-label="Expanded navigation"
-        hidden={!menuOpen}
-      >
-        {navigation.map((item, index) => (
-          <a
-            key={item.label}
-            href={item.href}
-            className="landing-menu-link"
-            onClick={() => setMenuOpen(false)}
-          >
-            <span className="landing-menu-index">
-              {String(index + 1).padStart(2, "0")}
-            </span>
-
-            <span className="landing-menu-label">{item.label}</span>
-
-            <span className="landing-menu-arrow" aria-hidden="true">
-              ↗
-            </span>
-          </a>
-        ))}
-      </nav>
 
       {/* =====================================
           MAIN HERO CONTENT
@@ -174,9 +135,11 @@ export function LandingPage() {
 
           <h1
             className="landing-headline"
-            aria-label="Expertise in Airflow Visualisation"
+            aria-label="Expertise in Airflow Visualisation and Smoke Study"
           >
-            {/* First Line */}
+            {/* =================================
+                FIRST HEADLINE ROW
+            ================================= */}
 
             <span className="landing-headline-row landing-headline-row-first">
               <span className="landing-expertise">Expertise</span>
@@ -184,12 +147,26 @@ export function LandingPage() {
               <span className="landing-headline-in">in</span>
             </span>
 
-            {/* Second Line */}
+            {/* =================================
+                SECOND HEADLINE ROW
+            ================================= */}
 
             <span className="landing-headline-row landing-headline-row-second">
-              <span className="landing-airflow">AirFlow</span>
+              <span className="landing-service-switch" aria-hidden="true">
+                {/* Original Headline */}
 
-              <span className="landing-visualisation">Visualisation</span>
+                <span className="landing-service-text landing-service-original">
+                  <span className="landing-airflow">AirFlow</span>
+
+                  <span className="landing-visualisation">Visualisation</span>
+                </span>
+
+                {/* Alternate Headline */}
+
+                <span className="landing-service-text landing-service-alternate">
+                  <span className="landing-smoke-study">Smoke Study</span>
+                </span>
+              </span>
             </span>
           </h1>
         </div>

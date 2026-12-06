@@ -1,0 +1,531 @@
+/* =========================================
+   AYUSH PHARMA & ENGINEERING
+   ANIMATED NAVIGATION MENU
+========================================= */
+
+/* =========================================
+   MENU CONTROLS
+========================================= */
+
+.ape-menu {
+  /* Animation */
+
+  --ape-menu-duration: 0.65s;
+  --ape-menu-close-duration: 0.4s;
+
+  --ape-menu-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Hamburger animation controls */
+
+  --ape-hover-duration: 0.45s;
+  --ape-hover-scale: 0.65;
+  --ape-cross-duration: 0.5s;
+
+  /* Button */
+
+  --ape-button-size: 48px;
+  --ape-bar-width: 38px;
+  --ape-bar-height: 1.5px;
+  --ape-bar-gap: 10px;
+
+  /* Panel */
+
+  --ape-panel-width: 440px;
+  --ape-panel-padding: 30px;
+  --ape-panel-background: #17105d;
+  --ape-panel-radius: 4px;
+
+  /* Typography */
+
+  --ape-link-size: 34px;
+  --ape-link-padding: 22px;
+
+  /* Layout */
+
+  position: static;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: flex-end;
+
+  justify-self: end;
+  align-self: center;
+
+  width: max-content;
+  min-width: 0;
+}
+
+/* =========================================
+   HAMBURGER BUTTON
+
+   Explicit reset for Safari
+========================================= */
+
+.landing-page .ape-menu-trigger {
+  position: relative;
+
+  display: block;
+
+  width: var(--ape-button-size);
+  height: var(--ape-button-size);
+
+  min-width: var(--ape-button-size);
+  min-height: var(--ape-button-size);
+
+  flex-shrink: 0;
+
+  padding: 0;
+  margin: 0;
+
+  border: 0;
+  border-radius: 0;
+
+  background: transparent;
+  background-image: none;
+
+  box-shadow: none;
+
+  appearance: none;
+  -webkit-appearance: none;
+
+  color: #ffffff;
+
+  cursor: pointer;
+
+  overflow: visible;
+
+  z-index: 40;
+
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* =========================================
+   HAMBURGER LINES
+
+   Outer element controls positioning
+   and rotation only.
+
+   Inner pseudo-element controls
+   visual scaling independently.
+========================================= */
+
+.ape-menu-bar {
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  display: block;
+
+  width: var(--ape-bar-width);
+  height: var(--ape-bar-height);
+
+  background: transparent;
+
+  transform-origin: center center;
+
+  pointer-events: none;
+
+  transition: transform var(--ape-cross-duration) var(--ape-menu-ease);
+}
+
+/* =========================================
+   VISIBLE HAMBURGER LINE
+
+   Permanent right-side anchor prevents
+   horizontal jumping on hover-out.
+========================================= */
+
+.ape-menu-bar::before {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  background-color: #ffffff;
+
+  border-radius: 1px;
+
+  transform: scaleX(1);
+
+  transform-origin: right center;
+
+  pointer-events: none;
+
+  transition: transform var(--ape-hover-duration) var(--ape-menu-ease);
+}
+
+/* =========================================
+   TOP HAMBURGER LINE
+========================================= */
+
+.ape-menu-bar:first-child {
+  transform: translate(-50%, calc(-50% - var(--ape-bar-gap) / 2));
+}
+
+/* =========================================
+   BOTTOM HAMBURGER LINE
+========================================= */
+
+.ape-menu-bar:last-child {
+  transform: translate(-50%, calc(-50% + var(--ape-bar-gap) / 2));
+}
+
+/* =========================================
+   HAMBURGER HOVER
+
+   Only the visible bottom line scales.
+
+   The outer element remains stationary,
+   eliminating position changes and jerks.
+========================================= */
+
+@media (hover: hover) and (pointer: fine) {
+  .ape-menu:not(.is-open)
+    .ape-menu-trigger:hover
+    .ape-menu-bar:last-child::before {
+    transform: scaleX(var(--ape-hover-scale));
+  }
+}
+
+/* =========================================
+   KEYBOARD FOCUS
+========================================= */
+
+.ape-menu:not(.is-open)
+  .ape-menu-trigger:focus-visible
+  .ape-menu-bar:last-child::before {
+  transform: scaleX(var(--ape-hover-scale));
+}
+
+/* =========================================
+   HAMBURGER TO CROSS
+
+   Rotation is applied independently
+   from the hover scaling animation.
+========================================= */
+
+.ape-menu.is-open .ape-menu-bar:first-child {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.ape-menu.is-open .ape-menu-bar:last-child {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+/* Restore full line width when menu opens */
+
+.ape-menu.is-open .ape-menu-bar::before {
+  transform: scaleX(1);
+}
+
+/* =========================================
+   MENU PANEL — CLOSED STATE
+========================================= */
+
+.ape-menu-panel {
+  position: absolute;
+
+  top: calc(100% + 8px);
+  right: var(--landing-padding, 24px);
+
+  z-index: 35;
+
+  display: flex;
+  flex-direction: column;
+
+  width: min(
+    var(--ape-panel-width),
+    calc(100% - 2 * var(--landing-padding, 24px))
+  );
+
+  max-height: 70vh;
+  max-height: 70svh;
+
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  padding: var(--ape-panel-padding);
+
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--ape-panel-radius);
+
+  background-color: var(--ape-panel-background);
+
+  color: #ffffff;
+
+  font-family: var(--landing-font);
+
+  opacity: 0;
+  visibility: hidden;
+
+  pointer-events: none;
+
+  transform: translateY(-12px) scale(0.96);
+
+  transform-origin: top right;
+
+  clip-path: inset(0 0 100% 0);
+
+  transition:
+    transform var(--ape-menu-close-duration) var(--ape-menu-ease),
+    opacity var(--ape-menu-close-duration) ease,
+    clip-path var(--ape-menu-close-duration) var(--ape-menu-ease),
+    visibility 0s var(--ape-menu-close-duration);
+}
+
+/* =========================================
+   MENU PANEL — OPEN STATE
+========================================= */
+
+.ape-menu.is-open .ape-menu-panel {
+  opacity: 1;
+  visibility: visible;
+
+  pointer-events: auto;
+
+  transform: translateY(0) scale(1);
+
+  clip-path: inset(0 0 0 0);
+
+  transition:
+    transform var(--ape-menu-duration) var(--ape-menu-ease),
+    opacity 0.4s ease,
+    clip-path var(--ape-menu-duration) var(--ape-menu-ease),
+    visibility 0s;
+}
+
+/* =========================================
+   MENU HEADER
+========================================= */
+
+.ape-menu-heading {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+
+  padding-bottom: 15px;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+
+  font-size: 11px;
+
+  letter-spacing: 0.08em;
+
+  text-transform: uppercase;
+
+  opacity: 0.65;
+}
+
+/* =========================================
+   MENU NAVIGATION LINKS
+========================================= */
+
+.ape-menu-links {
+  display: flex;
+  flex-direction: column;
+}
+
+.ape-menu-link {
+  position: relative;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 20px;
+
+  padding: var(--ape-link-padding) 0;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+
+  color: #ffffff;
+
+  text-decoration: none;
+
+  font-family: var(--landing-font);
+  font-size: var(--ape-link-size);
+  font-weight: 400;
+
+  line-height: 1.2;
+
+  opacity: 0;
+
+  transform: translateY(22px);
+
+  transition:
+    transform 0.65s var(--ape-menu-ease),
+    opacity 0.4s ease;
+}
+
+.ape-menu.is-open .ape-menu-link {
+  opacity: 1;
+
+  transform: translateY(0);
+}
+
+/* =========================================
+   MENU LINK INDEX
+========================================= */
+
+.ape-menu-index {
+  flex-shrink: 0;
+
+  font-size: 11px;
+  font-weight: 400;
+
+  opacity: 0.55;
+}
+
+/* =========================================
+   MENU LINK LABEL
+========================================= */
+
+.ape-menu-label {
+  flex: 1;
+
+  min-width: 0;
+
+  transition: transform 0.45s var(--ape-menu-ease);
+}
+
+/* =========================================
+   MENU LINK ARROW
+========================================= */
+
+.ape-menu-arrow {
+  display: block;
+
+  flex-shrink: 0;
+
+  font-family: Arial, sans-serif;
+  font-size: 25px;
+
+  transition:
+    transform 0.45s var(--ape-menu-ease),
+    opacity 0.3s ease;
+
+  opacity: 0.7;
+}
+
+/* =========================================
+   MENU LINK HOVER ANIMATION
+========================================= */
+
+@media (hover: hover) and (pointer: fine) {
+  .ape-menu-link:hover .ape-menu-label {
+    transform: translateX(8px);
+  }
+
+  .ape-menu-link:hover .ape-menu-arrow {
+    transform: translate(4px, -4px);
+
+    opacity: 1;
+  }
+}
+
+.ape-menu-link:focus-visible .ape-menu-label {
+  transform: translateX(8px);
+}
+
+.ape-menu-link:focus-visible .ape-menu-arrow {
+  transform: translate(4px, -4px);
+
+  opacity: 1;
+}
+
+/* =========================================
+   MENU FOOTER
+========================================= */
+
+.ape-menu-footer {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+
+  padding-top: 22px;
+
+  font-size: 10px;
+
+  line-height: 1.4;
+
+  opacity: 0.55;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+  .ape-menu {
+    --ape-button-size: 44px;
+    --ape-bar-width: 32px;
+
+    --ape-panel-width: 400px;
+    --ape-link-size: 30px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .ape-menu {
+    --ape-button-size: 44px;
+    --ape-bar-width: 30px;
+    --ape-bar-gap: 9px;
+
+    --ape-panel-padding: 24px;
+
+    --ape-link-size: 27px;
+    --ape-link-padding: 20px;
+  }
+
+  .ape-menu-panel {
+    top: calc(100% + 4px);
+
+    left: var(--landing-padding, 20px);
+    right: var(--landing-padding, 20px);
+
+    width: auto;
+  }
+
+  .ape-menu-link {
+    gap: 14px;
+  }
+
+  .ape-menu-arrow {
+    font-size: 22px;
+  }
+
+  .ape-menu-footer {
+    font-size: 9px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .ape-menu *,
+  .ape-menu *::before,
+  .ape-menu *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

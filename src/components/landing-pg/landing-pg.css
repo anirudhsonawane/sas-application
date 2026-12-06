@@ -6,12 +6,12 @@
 ========================================= */
 
 /* =========================================
-   CUSTOM FONT
+   CUSTOM FONT — SURGENA
 ========================================= */
 
 @font-face {
-  font-family: "Landing Soiren";
-  src: url("/fonts/soiren.otf") format("opentype");
+  font-family: "Surgena";
+  src: url("/fonts/Surgena.ttf") format("truetype");
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -24,7 +24,7 @@
 .landing-page {
   /* Font */
 
-  --landing-font: "Landing Soiren", Arial, sans-serif;
+  --landing-font: "Surgena", Arial, sans-serif;
 
   /* Main headline */
 
@@ -34,6 +34,12 @@
 
   --headline-row-gap: 0.7vw;
   --headline-word-gap: 0.28em;
+
+  /* Service headline hover switch */
+
+  --service-switch-duration: 0.75s;
+  --service-switch-ease: cubic-bezier(0.76, 0, 0.24, 1);
+  --service-switch-distance: 125%;
 
   /* Main headline position */
 
@@ -134,6 +140,10 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
+
+/* =========================================
+   GLOBAL ELEMENT RESET
+========================================= */
 
 .landing-page *,
 .landing-page *::before,
@@ -319,6 +329,7 @@
   font-weight: 400;
 
   color: #ffffff;
+
   white-space: nowrap;
 }
 
@@ -334,6 +345,7 @@
 .landing-brand-name {
   display: block;
 
+  font-family: var(--landing-font);
   font-size: var(--brand-name-size);
   font-weight: 400;
 
@@ -354,6 +366,7 @@
 .landing-brand-subtitle {
   display: block;
 
+  font-family: var(--landing-font);
   font-size: var(--brand-subtitle-size);
   font-weight: 400;
 
@@ -424,74 +437,6 @@
 }
 
 .landing-nav-link {
-  position: relative;
-
-  display: inline-flex;
-
-  align-items: center;
-  justify-content: center;
-
-  font-family: var(--landing-font);
-  font-size: var(--navigation-size);
-  font-weight: 400;
-
-  line-height: 1.3;
-  letter-spacing: 0;
-
-  text-transform: none;
-  white-space: nowrap;
-
-  color: #ffffff;
-}
-
-.landing-nav-link span {
-  display: inline-block;
-}
-
-/* Navigation underline animation */
-
-.landing-nav-link::after {
-  content: "";
-
-  position: absolute;
-
-  right: 0;
-  bottom: -5px;
-  left: 0;
-
-  height: 1px;
-
-  background-color: #ffffff;
-
-  transform: scaleX(0);
-  transform-origin: right;
-
-  transition: transform 0.45s var(--landing-ease);
-}
-
-.landing-nav-link:hover::after,
-.landing-nav-link:focus-visible::after {
-  transform: scaleX(1);
-  transform-origin: left;
-}
-
-/* =========================================
-   DESKTOP NAVIGATION
-========================================= */
-
-.landing-navigation {
-  display: grid;
-
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-
-  align-items: center;
-  justify-items: center;
-
-  width: 100%;
-  min-width: 0;
-}
-
-.landing-nav-link {
   /* Animation controls */
 
   --nav-roll-duration: 0.45s;
@@ -520,11 +465,44 @@
   cursor: pointer;
 }
 
+.landing-nav-link span {
+  display: inline-block;
+}
+
+/* =========================================
+   NAVIGATION UNDERLINE
+========================================= */
+
+.landing-nav-link::after {
+  content: "";
+
+  position: absolute;
+
+  right: 0;
+  bottom: -5px;
+  left: 0;
+
+  height: 1px;
+
+  background-color: #ffffff;
+
+  transform: scaleX(0);
+  transform-origin: right;
+
+  transition: transform 0.45s var(--landing-ease);
+}
+
+.landing-nav-link:hover::after,
+.landing-nav-link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
 /* =========================================
    STAGGERED LETTER ROLL
 ========================================= */
 
-.nav-roll-text {
+.landing-nav-link .nav-roll-text {
   display: inline-flex;
 
   align-items: center;
@@ -532,7 +510,7 @@
   white-space: nowrap;
 }
 
-.nav-roll-mask {
+.landing-nav-link .nav-roll-mask {
   position: relative;
 
   display: block;
@@ -542,12 +520,14 @@
   overflow: hidden;
 }
 
-.nav-roll-letter {
+.landing-nav-link .nav-roll-letter {
   position: relative;
 
   display: block;
 
   height: 1.3em;
+
+  font-family: var(--landing-font);
   line-height: 1.3em;
 
   transform: translateY(0);
@@ -559,7 +539,7 @@
   will-change: transform;
 }
 
-/* Duplicate letter below the original */
+/* Duplicate letter below original */
 
 .nav-roll-letter::after {
   content: attr(data-letter);
@@ -572,13 +552,14 @@
   width: 100%;
   height: 100%;
 
+  font-family: var(--landing-font);
   line-height: inherit;
 
   color: inherit;
 }
 
 /* =========================================
-   HOVER INTERACTION
+   NAVIGATION HOVER INTERACTION
 ========================================= */
 
 @media (hover: hover) and (pointer: fine) {
@@ -603,7 +584,10 @@
 }
 
 /* =========================================
-   HAMBURGER MENU BARS
+   LEGACY HAMBURGER MENU BARS
+
+   Current menu functionality is handled
+   separately by landingMenu.css.
 ========================================= */
 
 .landing-menu-button span {
@@ -657,7 +641,7 @@
 }
 
 /* =========================================
-   EXPANDED MENU PANEL
+   LEGACY EXPANDED MENU PANEL
 ========================================= */
 
 .landing-menu-panel {
@@ -688,6 +672,8 @@
 
   background-color: #19105d;
 
+  font-family: var(--landing-font);
+
   transform-origin: top right;
 }
 
@@ -716,7 +702,6 @@
   border-bottom: 1px solid rgba(255, 255, 255, 0.18);
 
   font-family: var(--landing-font);
-
   font-size: 30px;
   font-weight: 400;
 
@@ -729,6 +714,7 @@
 
 .landing-menu-index {
   font-size: 12px;
+
   opacity: 0.55;
 }
 
@@ -739,7 +725,7 @@
 }
 
 .landing-menu-arrow {
-  font-family: Arial, sans-serif;
+  font-family: var(--landing-font);
   font-size: 22px;
 
   transition: transform 0.4s var(--landing-ease);
@@ -756,11 +742,13 @@
 @keyframes landing-menu-reveal {
   from {
     opacity: 0;
+
     transform: translateY(-12px) scale(0.97);
   }
 
   to {
     opacity: 1;
+
     transform: translateY(0) scale(1);
   }
 }
@@ -780,9 +768,6 @@
 
 /* =========================================
    HERO POSITIONING
-
-   Main headline is positioned according
-   to the latest Figma reference.
 ========================================= */
 
 .landing-hero {
@@ -873,6 +858,10 @@
   line-height: 1.05;
 }
 
+/* =========================================
+   WORD "EXPERTISE"
+========================================= */
+
 .landing-expertise {
   display: inline-block;
 
@@ -950,7 +939,8 @@
 .landing-expertise,
 .landing-headline-in,
 .landing-airflow,
-.landing-visualisation {
+.landing-visualisation,
+.landing-smoke-study {
   background: none;
 
   color: #ffffff;
@@ -962,6 +952,123 @@
   filter: none;
 
   animation: none;
+}
+
+/* =========================================
+   AIRFLOW VISUALISATION / SMOKE STUDY
+
+   MASKED VERTICAL HOVER TRANSITION
+========================================= */
+
+.landing-service-switch {
+  position: relative;
+
+  display: inline-grid;
+
+  grid-template-columns: max-content;
+
+  flex: 0 0 auto;
+
+  width: max-content;
+
+  /* Preserve text width and provide
+     space for the custom font's glyphs. */
+
+  padding: 0.12em 0.04em;
+  margin: -0.12em -0.04em;
+
+  overflow: hidden;
+
+  /* Restore hover interaction */
+
+  pointer-events: auto;
+
+  cursor: default;
+}
+
+/* =========================================
+   SHARED SERVICE TEXT LAYERS
+========================================= */
+
+.landing-service-text {
+  grid-area: 1 / 1;
+
+  display: flex;
+
+  align-items: baseline;
+  justify-content: flex-end;
+
+  gap: var(--headline-word-gap);
+
+  font: inherit;
+  font-family: var(--landing-font);
+
+  letter-spacing: inherit;
+
+  white-space: nowrap;
+
+  color: #ffffff;
+
+  pointer-events: none;
+
+  transition: transform var(--service-switch-duration)
+    var(--service-switch-ease);
+}
+
+/* =========================================
+   ORIGINAL HEADLINE
+========================================= */
+
+.landing-service-original {
+  transform: translateY(0);
+}
+
+/* =========================================
+   ALTERNATE HEADLINE
+========================================= */
+
+.landing-service-alternate {
+  transform: translateY(var(--service-switch-distance));
+}
+
+/* =========================================
+   SMOKE STUDY TYPOGRAPHY
+========================================= */
+
+.landing-smoke-study {
+  display: inline-block;
+
+  flex-shrink: 0;
+
+  font: inherit;
+  font-family: var(--landing-font);
+
+  letter-spacing: inherit;
+
+  color: #ffffff;
+
+  -webkit-text-fill-color: #ffffff;
+  -webkit-text-stroke: 0;
+
+  background: none;
+
+  text-shadow: none;
+
+  filter: none;
+}
+
+/* =========================================
+   SERVICE HEADLINE HOVER IN / HOVER OUT
+========================================= */
+
+@media (hover: hover) and (pointer: fine) {
+  .landing-service-switch:hover .landing-service-original {
+    transform: translateY(calc(-1 * var(--service-switch-distance)));
+  }
+
+  .landing-service-switch:hover .landing-service-alternate {
+    transform: translateY(0);
+  }
 }
 
 /* =========================================
@@ -1056,6 +1163,8 @@
 
 .landing-description-line {
   display: block;
+
+  font-family: var(--landing-font);
 }
 
 /* =========================================
@@ -1221,15 +1330,21 @@
     --brand-divider-height: 29px;
   }
 
+  /* Background */
+
   .landing-background {
     background-position: 58% center;
   }
+
+  /* Navbar */
 
   .landing-navbar {
     grid-template-columns:
       minmax(0, 1fr)
       auto;
   }
+
+  /* Menu */
 
   .landing-menu-panel {
     right: 5vw;
@@ -1243,6 +1358,8 @@
   .landing-menu-link {
     font-size: 27px;
   }
+
+  /* Main headline */
 
   .landing-headline {
     letter-spacing: -0.035em;
@@ -1275,11 +1392,31 @@
     font-size: 11.8vw;
   }
 
-  /* Move the vertical signature to the
-     bottom on narrow mobile screens. */
+  /* Preserve stacked service headline */
+
+  .landing-service-original {
+    flex-direction: column;
+
+    align-items: flex-start;
+    justify-content: flex-start;
+
+    gap: 2vw;
+  }
+
+  .landing-service-alternate {
+    align-items: center;
+    justify-content: flex-start;
+  }
+
+  .landing-smoke-study {
+    font-size: 11.8vw;
+  }
+
+  /* Company signature */
 
   .landing-company-signature {
     top: auto;
+
     right: 5vw;
     left: 5vw;
 
@@ -1290,6 +1427,7 @@
 
   .landing-signature-text {
     writing-mode: horizontal-tb;
+
     transform: none;
 
     font-size: var(--signature-size);
@@ -1297,6 +1435,8 @@
     white-space: normal;
     text-align: right;
   }
+
+  /* Description */
 
   .landing-bottom {
     max-width: 90%;
@@ -1323,6 +1463,7 @@
 
     --brand-name-size: 19px;
     --brand-subtitle-size: 8px;
+
     --brand-gap: 7px;
 
     --signature-size: 9px;
@@ -1357,16 +1498,20 @@
 
   .landing-menu-panel {
     max-height: calc(100svh - 110px);
+
     overflow-y: auto;
   }
 
   .landing-menu-link {
     padding-block: 12px;
+
     font-size: 24px;
   }
 }
 
-/* Short mobile screens */
+/* =========================================
+   SHORT MOBILE SCREENS
+========================================= */
 
 @media (max-width: 600px) and (max-height: 650px) {
   .landing-page {
@@ -1381,9 +1526,6 @@
 
    Existing landing-motion-visible hook
    remains unchanged.
-
-   Each element receives an independent
-   reveal animation.
 ========================================= */
 
 @media (prefers-reduced-motion: no-preference) {
@@ -1420,7 +1562,7 @@
       var(--landing-ease) 0.35s both;
   }
 
-  /* Description line-by-line animation */
+  /* Description line-by-line reveal */
 
   .landing-motion-visible .landing-description-line {
     animation: landing-description-reveal var(--description-reveal-duration)
@@ -1453,11 +1595,13 @@
 @keyframes landing-rise {
   from {
     opacity: 0;
+
     transform: translateY(18px);
   }
 
   to {
     opacity: 1;
+
     transform: translateY(0);
   }
 }
@@ -1531,6 +1675,44 @@ html.is-loading.is-live-preview .landing-page {
 }
 
 /* =========================================
+   GLOBAL SURGENA TYPOGRAPHY
+
+   Applies to every text element inside
+   the landing page, including the
+   separate hamburger menu component.
+
+   Font sizes, weights, positioning and
+   animations remain independently
+   controlled.
+========================================= */
+
+.landing-page,
+.landing-page *,
+.landing-page *::before,
+.landing-page *::after {
+  font-family: var(--landing-font) !important;
+}
+
+/* =========================================
+   MENU COMPONENT TYPOGRAPHY
+
+   Ensures landingMenu.css uses Surgena.
+========================================= */
+
+.landing-page .ape-menu,
+.landing-page .ape-menu-trigger,
+.landing-page .ape-menu-panel,
+.landing-page .ape-menu-heading,
+.landing-page .ape-menu-links,
+.landing-page .ape-menu-link,
+.landing-page .ape-menu-label,
+.landing-page .ape-menu-index,
+.landing-page .ape-menu-arrow,
+.landing-page .ape-menu-footer {
+  font-family: var(--landing-font);
+}
+
+/* =========================================
    REDUCED MOTION / ACCESSIBILITY
 ========================================= */
 
@@ -1540,6 +1722,10 @@ html.is-loading.is-live-preview .landing-page {
   .landing-page *::after {
     animation: none !important;
 
+    transition: none !important;
+  }
+
+  .landing-service-text {
     transition: none !important;
   }
 }
