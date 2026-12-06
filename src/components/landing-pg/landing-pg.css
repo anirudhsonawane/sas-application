@@ -1729,3 +1729,530 @@ html.is-loading.is-live-preview .landing-page {
     transition: none !important;
   }
 }
+
+/* =========================================
+   AYUSH PHARMA & ENGINEERING
+
+   UPDATED FIGMA LANDING PAGE DESIGN
+
+   Accent colour: #FF2D55
+========================================= */
+
+/* =========================================
+   MASTER DESIGN CONTROLS
+========================================= */
+
+.landing-page {
+  /* Brand accent */
+
+  --landing-accent: #ff2d55;
+
+  /* Main headline */
+
+  --expertise-size: 9.4vw;
+  --airflow-size: 7.8vw;
+  --headline-in-size: 4.6vw;
+
+  --headline-row-gap: 0.7vw;
+
+  /* Main headline positioning */
+
+  --hero-top: 37.2%;
+  --hero-left: 1.5vw;
+  --hero-right: 4.4vw;
+
+  /* Bottom description positioning */
+
+  --description-right: -15vw;
+  --description-bottom: 4.5%;
+  --description-width: 32vw;
+
+  /* Bottom description typography */
+
+  --description-size: 1.25vw;
+  --description-line-height: 1.45;
+
+  /* Experience number */
+
+  --experience-number-size: 4vw;
+
+  --experience-number-weight: 400;
+
+  --experience-plus-size: 2.1vw;
+
+  --experience-inline-gap: 0.45em;
+
+  /* Plus positioning */
+
+  --experience-plus-top: -0.04em;
+  --experience-plus-right: 0;
+}
+
+/* =========================================
+   PINK HEADLINE ACCENT
+
+   Only the word "in" is highlighted.
+
+   Override the previous solid-white
+   text fill without affecting GSAP.
+========================================= */
+
+.landing-page .landing-headline-in {
+  color: var(--landing-accent);
+
+  -webkit-text-fill-color: var(--landing-accent);
+
+  -webkit-text-stroke: 0;
+
+  background: none;
+
+  text-shadow: none;
+
+  filter: none;
+}
+
+/* =========================================
+   PRESERVE WHITE MAIN HEADLINE
+========================================= */
+
+.landing-page .landing-expertise,
+.landing-page .landing-airflow,
+.landing-page .landing-visualisation,
+.landing-page .landing-smoke-study {
+  color: #ffffff;
+
+  -webkit-text-fill-color: #ffffff;
+}
+
+/* =========================================
+   BOTTOM RIGHT DESCRIPTION
+
+   Match the updated Figma design.
+========================================= */
+
+.landing-page .landing-bottom {
+  position: absolute;
+
+  right: var(--description-right);
+
+  bottom: var(--description-bottom);
+
+  display: flex;
+
+  justify-content: flex-end;
+
+  width: max-content;
+
+  max-width: calc(100% - var(--description-right) * 2);
+
+  color: #ffffff;
+}
+
+/* =========================================
+   DESCRIPTION LAYOUT
+
+   Three animation masks are retained.
+
+   First mask occupies the full first row.
+
+   The remaining two masks sit together
+   on the second row.
+========================================= */
+
+.landing-page .landing-description {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  align-items: baseline;
+
+  justify-content: flex-start;
+
+  column-gap: 0.28em;
+
+  row-gap: 0.15em;
+
+  width: max-content;
+
+  max-width: 100%;
+
+  margin: 0;
+
+  padding: 0;
+
+  font-family: var(--landing-font);
+
+  font-size: var(--description-size);
+
+  font-weight: 400;
+
+  line-height: var(--description-line-height);
+
+  letter-spacing: 0;
+
+  text-align: left;
+
+  color: #ffffff;
+}
+
+/* =========================================
+   DESCRIPTION ANIMATION MASKS
+========================================= */
+
+.landing-page .landing-description-mask {
+  display: block;
+
+  overflow: hidden;
+
+  min-width: 0;
+}
+
+/* =========================================
+   EXPERIENCE MASK
+
+   Occupies an independent full row.
+========================================= */
+
+.landing-description-mask--experience {
+  flex: 0 0 100%;
+
+  padding-top: 0.3em;
+
+  padding-bottom: 0.05em;
+}
+
+/* =========================================
+   SUPPORTING TEXT MASKS
+
+   Both are placed on the same line
+   whenever screen space permits.
+========================================= */
+
+.landing-description-mask--supporting {
+  flex: 0 0 auto;
+
+  max-width: 100%;
+}
+
+/* =========================================
+   EXPERIENCE LINE
+
+   Built on 12+ years of experience,
+========================================= */
+
+.landing-page .landing-description-experience {
+  display: inline-flex;
+
+  align-items: baseline;
+
+  gap: var(--experience-inline-gap);
+
+  width: max-content;
+
+  max-width: 100%;
+
+  font-family: var(--landing-font);
+
+  font-weight: 400;
+
+  white-space: nowrap;
+
+  color: #ffffff;
+}
+
+/* =========================================
+   SUPPORTING TYPOGRAPHY
+========================================= */
+
+.landing-experience-prefix,
+.landing-experience-suffix {
+  display: inline-block;
+
+  font-family: var(--landing-font);
+
+  font-size: var(--description-size);
+
+  font-weight: 400;
+
+  line-height: 1.4;
+
+  letter-spacing: 0;
+
+  color: #ffffff;
+
+  -webkit-text-fill-color: #ffffff;
+}
+
+/* =========================================
+   EXPERIENCE VALUE WRAPPER
+========================================= */
+
+.landing-experience-value {
+  position: relative;
+
+  display: inline-block;
+
+  flex-shrink: 0;
+
+  font-size: var(--experience-number-size);
+
+  line-height: 1;
+
+  padding-top: 0.18em;
+
+  padding-right: 0.32em;
+
+  padding-bottom: 0.04em;
+
+  white-space: nowrap;
+}
+
+/* =========================================
+   LARGE WHITE NUMBER — 12
+========================================= */
+
+.landing-experience-number {
+  display: inline-block;
+
+  font-family: var(--landing-font);
+
+  font-size: 1em;
+
+  font-weight: var(--experience-number-weight);
+
+  line-height: 0.95;
+
+  letter-spacing: -0.045em;
+
+  color: #ffffff;
+
+  -webkit-text-fill-color: #ffffff;
+
+  font-variant-numeric: lining-nums;
+
+  font-synthesis: none;
+}
+
+/* =========================================
+   PINK SUPERSCRIPT PLUS — +
+
+   Positioned independently of the number.
+========================================= */
+
+.landing-experience-plus {
+  position: absolute;
+
+  top: var(--experience-plus-top);
+
+  right: var(--experience-plus-right);
+
+  display: block;
+
+  font-family: var(--landing-font);
+
+  font-size: var(--experience-plus-size);
+
+  font-weight: 400;
+
+  line-height: 1;
+
+  color: var(--landing-accent);
+
+  -webkit-text-fill-color: var(--landing-accent);
+
+  -webkit-text-stroke: 0;
+
+  background: none;
+
+  text-shadow: none;
+
+  pointer-events: none;
+}
+
+/* =========================================
+   LARGE DESKTOP
+========================================= */
+
+@media (min-width: 1800px) {
+  .landing-page {
+    --description-size: 1.25vw;
+
+    --experience-number-size: 4vw;
+
+    --experience-plus-size: 2.1vw;
+
+    --description-right: 1.5vw;
+
+    --description-bottom: 4.5%;
+  }
+}
+
+/* =========================================
+   LAPTOP
+========================================= */
+
+@media (max-width: 1200px) {
+  .landing-page {
+    --description-size: clamp(13px, 1.25vw, 18px);
+
+    --experience-number-size: 4.3vw;
+
+    --experience-plus-size: 2.2vw;
+
+    --description-right: 2vw;
+
+    --description-bottom: 4.5%;
+  }
+}
+
+/* =========================================
+   TABLET
+
+   Preserve the existing responsive
+   headline and navbar layout.
+========================================= */
+
+@media (max-width: 900px) {
+  .landing-page {
+    --hero-top: 37%;
+
+    --hero-left: 3vw;
+    --hero-right: 4.5vw;
+
+    --expertise-size: 10.4vw;
+    --airflow-size: 8.1vw;
+    --headline-in-size: 5vw;
+
+    --headline-row-gap: 2vw;
+
+    --description-right: 3vw;
+    --description-bottom: 5%;
+
+    --description-size: 14px;
+
+    --experience-number-size: 46px;
+    --experience-plus-size: 25px;
+
+    --experience-inline-gap: 0.35em;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .landing-page {
+    /* Original mobile headline */
+
+    --hero-top: 34%;
+
+    --hero-left: 5vw;
+    --hero-right: 5vw;
+
+    --expertise-size: 16vw;
+    --airflow-size: 12vw;
+    --headline-in-size: 7vw;
+
+    --headline-row-gap: 3vw;
+
+    /* Description */
+
+    --description-right: 5vw;
+    --description-bottom: 8%;
+
+    --description-size: clamp(11px, 3.3vw, 14px);
+
+    --description-line-height: 1.5;
+
+    /* Experience number */
+
+    --experience-number-size: 42px;
+    --experience-plus-size: 22px;
+
+    --experience-inline-gap: 0.3em;
+  }
+
+  .landing-page .landing-bottom {
+    width: max-content;
+
+    max-width: 90%;
+  }
+
+  .landing-page .landing-description {
+    width: max-content;
+
+    max-width: 100%;
+
+    column-gap: 0.25em;
+
+    row-gap: 0.1em;
+  }
+
+  .landing-page .landing-description-experience {
+    max-width: 100%;
+  }
+
+  .landing-description-mask--supporting {
+    flex: 0 0 auto;
+
+    white-space: normal;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 360px) {
+  .landing-page {
+    --hero-top: 30%;
+
+    --expertise-size: 15.8vw;
+
+    --description-size: 11px;
+
+    --experience-number-size: 34px;
+
+    --experience-plus-size: 19px;
+
+    --experience-inline-gap: 0.3em;
+  }
+}
+
+/* =========================================
+   SHORT DESKTOP / LANDSCAPE
+========================================= */
+
+@media (min-width: 601px) and (max-height: 600px) {
+  .landing-page {
+    --hero-top: 30%;
+
+    --expertise-size: 8.4vw;
+    --airflow-size: 7.2vw;
+
+    --description-bottom: 3%;
+
+    --description-size: 12px;
+
+    --experience-number-size: 38px;
+
+    --experience-plus-size: 21px;
+  }
+}
+
+/* =========================================
+   SHORT MOBILE
+========================================= */
+
+@media (max-width: 600px) and (max-height: 650px) {
+  .landing-page {
+    --hero-top: 29%;
+
+    --description-bottom: 7%;
+
+    --experience-number-size: 36px;
+
+    --experience-plus-size: 20px;
+  }
+}

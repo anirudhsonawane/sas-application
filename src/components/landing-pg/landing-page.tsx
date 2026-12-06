@@ -1,9 +1,7 @@
 import { useRef } from "react";
 
 import { LandingMenu } from "./landing-menu";
-
 import { useLandingHover } from "./landing-hover";
-
 import { useLandingScroll } from "./landing-scroll";
 
 import "./landing-pg.css";
@@ -36,31 +34,27 @@ const navigation = [
 ];
 
 /* =========================================
+   COMPANY DETAILS
+========================================= */
+
+const COMPANY = {
+  year: "2026",
+  experience: "12",
+};
+
+/* =========================================
+   AYUSH PHARMA & ENGINEERING
    LANDING PAGE
 ========================================= */
 
 export function LandingPage() {
-  /* =====================================
-     LANDING PAGE REFERENCE
-  ===================================== */
-
   const pageRef = useRef<HTMLElement>(null);
 
   /* =====================================
-     EXISTING GSAP HOVER ANIMATIONS
-
-     Preserve all existing hover effects.
+     EXISTING GSAP ANIMATIONS
   ===================================== */
 
   useLandingHover(pageRef);
-
-  /* =====================================
-     GSAP CENTRE-COLLAPSE NAVBAR
-
-     Handles scroll independently from
-     the existing hover controller.
-  ===================================== */
-
   useLandingScroll(pageRef);
 
   return (
@@ -71,22 +65,17 @@ export function LandingPage() {
       aria-label="Ayush Pharma and Engineering"
     >
       {/* =====================================
-          BACKGROUND
+          ORIGINAL BACKGROUND
       ===================================== */}
 
       <div className="landing-background" aria-hidden="true" />
 
       {/* =====================================
           NAVIGATION BAR
-
-          Full width at the top.
-          Centre capsule after scrolling.
       ===================================== */}
 
       <header className="landing-navbar">
-        {/* ===================================
-            AP LOGO
-        =================================== */}
+        {/* AP LOGO */}
 
         <a
           href="#home"
@@ -100,9 +89,7 @@ export function LandingPage() {
             draggable={false}
           />
 
-          {/* =================================
-              COMPANY NAME HOVER REVEAL
-          ================================= */}
+          {/* COMPANY NAME HOVER REVEAL */}
 
           <span className="landing-brand-reveal" aria-hidden="true">
             <span className="landing-brand-divider" />
@@ -121,12 +108,12 @@ export function LandingPage() {
           </span>
         </a>
 
-        {/* =====================================
+        {/* ===================================
             DESKTOP NAVIGATION
 
-            Existing staggered GSAP letter
-            roll remains unchanged.
-        ===================================== */}
+            Existing GSAP letter-roll
+            animation remains unchanged.
+        =================================== */}
 
         <nav className="landing-navigation" aria-label="Main navigation">
           {navigation.map((item) => (
@@ -155,14 +142,7 @@ export function LandingPage() {
           ))}
         </nav>
 
-        {/* =====================================
-            ANIMATED HAMBURGER MENU
-
-            Existing component is reused.
-
-            The new scroll stylesheet
-            handles centre alignment.
-        ===================================== */}
+        {/* EXISTING ANIMATED MENU */}
 
         <LandingMenu navigation={navigation} />
       </header>
@@ -173,13 +153,11 @@ export function LandingPage() {
 
       <div className="landing-content">
         <div className="landing-hero">
-          {/* =================================
-              YEAR LABEL
-          ================================= */}
+          {/* YEAR LABEL */}
 
           <div className="landing-copyright">
             <span>@</span>
-            <span>2026</span>
+            <span>{COMPANY.year}</span>
           </div>
 
           {/* =================================
@@ -190,23 +168,26 @@ export function LandingPage() {
             className="landing-headline"
             aria-label="Expertise in Airflow Visualisation and Smoke Study"
           >
-            {/* ===============================
-                FIRST HEADLINE ROW
-            =============================== */}
+            {/* FIRST HEADLINE ROW */}
 
             <span className="landing-headline-row landing-headline-row-first">
               <span className="landing-expertise">Expertise</span>
 
+              {/* PINK ACCENT */}
+
               <span className="landing-headline-in">in</span>
             </span>
 
-            {/* ===============================
+            {/* =================================
                 SECOND HEADLINE ROW
-            =============================== */}
+
+                Existing AirFlow Visualisation
+                to Smoke Study hover animation.
+            ================================= */}
 
             <span className="landing-headline-row landing-headline-row-second">
               <span className="landing-service-switch" aria-hidden="true">
-                {/* Original headline */}
+                {/* ORIGINAL SERVICE */}
 
                 <span className="landing-service-text landing-service-original">
                   <span className="landing-airflow">AirFlow</span>
@@ -214,7 +195,7 @@ export function LandingPage() {
                   <span className="landing-visualisation">Visualisation</span>
                 </span>
 
-                {/* Hover headline */}
+                {/* ALTERNATE SERVICE */}
 
                 <span className="landing-service-text landing-service-alternate">
                   <span className="landing-smoke-study">Smoke Study</span>
@@ -239,23 +220,47 @@ export function LandingPage() {
 
         {/* =====================================
             BOTTOM RIGHT DESCRIPTION
+
+            Redesigned according to Figma.
+
+            Built on 12+ years of experience,
+            driven by excellence and
+            committed to precision.
         ===================================== */}
 
         <div className="landing-bottom">
           <p className="landing-description">
-            <span className="landing-description-mask">
-              <span className="landing-description-line">
-                Built on years of experience,
+            {/* EXPERIENCE LINE */}
+
+            <span className="landing-description-mask landing-description-mask--experience">
+              <span className="landing-description-line landing-description-experience">
+                <span className="landing-experience-prefix">Built on</span>
+
+                <span className="landing-experience-value">
+                  <span className="landing-experience-number">
+                    {COMPANY.experience}
+                  </span>
+
+                  <span className="landing-experience-plus">+</span>
+                </span>
+
+                <span className="landing-experience-suffix">
+                  years of experience,
+                </span>
               </span>
             </span>
 
-            <span className="landing-description-mask">
+            {/* SECOND LINE — FIRST PART */}
+
+            <span className="landing-description-mask landing-description-mask--supporting">
               <span className="landing-description-line">
                 driven by excellence and
               </span>
             </span>
 
-            <span className="landing-description-mask">
+            {/* SECOND LINE — SECOND PART */}
+
+            <span className="landing-description-mask landing-description-mask--supporting">
               <span className="landing-description-line">
                 committed to precision.
               </span>
