@@ -1,0 +1,582 @@
+/* =========================================
+   AYUSH PHARMA & ENGINEERING
+
+   DIRECT CASCADE SCROLL REVEAL
+
+   No solid-colour transition panels.
+========================================= */
+
+/* =========================================
+   SHARED SECTION STRUCTURE
+========================================= */
+
+.ayush-cascade-track {
+  position: relative;
+
+  width: 100%;
+
+  --ayush-scroll-length: 100svh;
+
+  --ayush-home-mask: inset(0%);
+}
+
+.ayush-cascade-viewport {
+  position: relative;
+
+  width: 100%;
+}
+
+/* =========================================
+   ABOUT NAVIGATION ANCHOR
+========================================= */
+
+.ayush-about-anchor {
+  position: absolute;
+
+  left: 0;
+
+  bottom: 100svh;
+
+  width: 1px;
+
+  height: 1px;
+
+  pointer-events: none;
+}
+
+/* =========================================
+   STICKY SCROLL COMPATIBILITY
+
+   Prevent overflow-x:hidden from creating
+   an unwanted sticky scroll container.
+========================================= */
+
+html:not(.is-loading):has(.ayush-cascade-ready),
+html:not(.is-loading) body:has(.ayush-cascade-ready) {
+  overflow-x: clip;
+}
+
+html:not(.is-loading) body:has(.ayush-cascade-ready) {
+  overflow-y: visible;
+}
+
+/* =========================================
+   ACTIVE CASCADE SCROLL TRACK
+========================================= */
+
+.ayush-cascade-track.ayush-cascade-ready {
+  height: calc(100svh + var(--ayush-scroll-length));
+}
+
+/* =========================================
+   STICKY VIEWPORT
+
+   Both existing sections share the same
+   viewport during the transition.
+========================================= */
+
+.ayush-cascade-ready .ayush-cascade-viewport {
+  position: sticky;
+
+  top: 0;
+
+  display: grid;
+
+  grid-template-columns: minmax(0, 1fr);
+
+  grid-template-rows: minmax(0, 1fr);
+
+  width: 100%;
+
+  height: 100svh;
+}
+
+/* =========================================
+   OUTGOING HOMEPAGE
+
+   Keep the navbar in its existing
+   stacking context.
+
+   Only the homepage visuals are clipped.
+========================================= */
+
+.ayush-cascade-ready .ayush-cascade-viewport > .landing-page {
+  grid-area: 1 / 1;
+
+  position: relative;
+
+  z-index: 2;
+
+  width: 100%;
+
+  height: 100%;
+
+  min-height: 0;
+
+  background-color: transparent;
+
+  pointer-events: none;
+}
+
+/* =========================================
+   HOMEPAGE BACKGROUND FALLBACK
+========================================= */
+
+.ayush-cascade-ready .landing-page > .landing-background {
+  background-color: var(--landing-background-color, #17105d);
+}
+
+/* =========================================
+   FIVE-COLUMN CASCADE MASK
+
+   These are the actual homepage layers.
+
+   The navbar itself is not clipped.
+========================================= */
+
+.ayush-cascade-ready .landing-page > .landing-background,
+.ayush-cascade-ready .landing-page > .landing-content {
+  clip-path: var(--ayush-home-mask);
+
+  -webkit-clip-path: var(--ayush-home-mask);
+
+  will-change: clip-path;
+}
+
+/* =========================================
+   PRESERVE EXISTING NAVBAR INTERACTION
+========================================= */
+
+.ayush-cascade-ready .landing-brand,
+.ayush-cascade-ready .landing-nav-link,
+.ayush-cascade-ready .ape-menu-trigger {
+  pointer-events: auto;
+}
+
+/* =========================================
+   INCOMING ABOUT US SECTION
+
+   Positioned directly underneath
+   the existing homepage.
+========================================= */
+
+.ayush-cascade-ready .ayush-cascade-viewport > .about-page {
+  grid-area: 1 / 1;
+
+  z-index: 1;
+
+  height: 100%;
+}
+
+/* =========================================
+   ABOUT US — DESIGN CONTROLS
+========================================= */
+
+.about-page {
+  /* Typography */
+
+  --about-font: "Surgena", Arial, sans-serif;
+
+  --about-heading-size: 12.5vw;
+
+  --about-heading-weight: 400;
+
+  --about-heading-spacing: -0.045em;
+
+  --about-word-gap: 0.22em;
+
+  /* Heading position */
+
+  --about-heading-left: 3.6vw;
+
+  --about-heading-bottom: 3.5vh;
+
+  /* Company signature */
+
+  --about-signature-size: 0.95vw;
+
+  --about-signature-right: 0.6vw;
+
+  --about-signature-top: 18.7%;
+
+  /* Background video */
+
+  --about-video-scale: 1;
+
+  --about-video-position: center center;
+
+  --about-video-saturation: 1;
+
+  --about-video-brightness: 1;
+
+  --about-video-contrast: 1;
+
+  --about-video-reveal-duration: 0.6s;
+
+  /* Colours */
+
+  --about-text-color: #ffffff;
+
+  --about-background-color: #1008bd;
+
+  /* Structure */
+
+  position: relative;
+
+  isolation: isolate;
+
+  width: 100%;
+
+  background: var(--about-background-color);
+
+  color: var(--about-text-color);
+
+  font-family: var(--about-font);
+
+  font-weight: 400;
+
+  -webkit-font-smoothing: antialiased;
+
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* =========================================
+   ELEMENT RESET
+========================================= */
+
+.about-page *,
+.about-page *::before,
+.about-page *::after {
+  box-sizing: border-box;
+}
+
+/* =========================================
+   ABOUT US STAGE
+========================================= */
+
+.about-stage {
+  position: relative;
+
+  isolation: isolate;
+
+  width: 100%;
+
+  height: 100vh;
+
+  height: 100svh;
+
+  overflow: hidden;
+
+  background: var(--about-background-color);
+}
+
+/* =========================================
+   BACKGROUND CONTAINER
+========================================= */
+
+.about-background {
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 0;
+
+  width: 100%;
+
+  height: 100%;
+
+  overflow: hidden;
+
+  pointer-events: none;
+
+  background:
+    radial-gradient(ellipse at 22% 80%, #1000ba 0%, transparent 65%),
+    radial-gradient(
+      ellipse at 85% 5%,
+      #efeffb 0%,
+      #e9eafa 30%,
+      transparent 75%
+    ),
+    linear-gradient(145deg, #e9eafa, #879bff, #1428fc);
+
+  transform-origin: center center;
+
+  will-change: transform;
+
+  backface-visibility: hidden;
+
+  -webkit-backface-visibility: hidden;
+}
+
+/* =========================================
+   ANIMATED BACKGROUND VIDEO
+========================================= */
+
+.about-background-video {
+  position: absolute;
+
+  inset: 0;
+
+  display: block;
+
+  width: 100%;
+
+  height: 100%;
+
+  object-fit: cover;
+
+  object-position: var(--about-video-position);
+
+  transform: scale(var(--about-video-scale));
+
+  filter: saturate(var(--about-video-saturation))
+    brightness(var(--about-video-brightness))
+    contrast(var(--about-video-contrast));
+
+  opacity: 0;
+
+  transition: opacity var(--about-video-reveal-duration) ease;
+
+  pointer-events: none;
+
+  user-select: none;
+
+  -webkit-user-select: none;
+}
+
+/* =========================================
+   VIDEO READY STATE
+========================================= */
+
+.about-background-video.about-video-ready {
+  opacity: 1;
+}
+
+/* =========================================
+   MAIN ABOUT CONTENT
+========================================= */
+
+.about-content {
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 2;
+
+  pointer-events: none;
+}
+
+/* =========================================
+   ABOUT US HEADING
+========================================= */
+
+.about-heading {
+  position: absolute;
+
+  left: var(--about-heading-left);
+
+  bottom: var(--about-heading-bottom);
+
+  display: flex;
+
+  align-items: baseline;
+
+  gap: var(--about-word-gap);
+
+  width: max-content;
+
+  max-width: 94%;
+
+  margin: 0;
+
+  padding: 0;
+
+  font-family: var(--about-font);
+
+  font-size: var(--about-heading-size);
+
+  font-weight: var(--about-heading-weight);
+
+  letter-spacing: var(--about-heading-spacing);
+
+  line-height: 0.95;
+
+  white-space: nowrap;
+
+  color: var(--about-text-color);
+
+  user-select: none;
+
+  -webkit-user-select: none;
+}
+
+/* =========================================
+   WORD REVEAL MASKS
+========================================= */
+
+.about-heading-mask {
+  position: relative;
+
+  display: block;
+
+  overflow: hidden;
+
+  padding-top: 0.07em;
+
+  padding-bottom: 0.08em;
+
+  padding-right: 0.025em;
+}
+
+/* =========================================
+   ANIMATED WORDS
+========================================= */
+
+.about-heading-word {
+  display: block;
+
+  will-change: transform;
+
+  backface-visibility: hidden;
+
+  -webkit-backface-visibility: hidden;
+}
+
+/* =========================================
+   COMPANY SIGNATURE
+========================================= */
+
+.about-company-signature {
+  position: absolute;
+
+  top: var(--about-signature-top);
+
+  right: var(--about-signature-right);
+
+  z-index: 3;
+
+  pointer-events: none;
+
+  user-select: none;
+
+  -webkit-user-select: none;
+}
+
+/* =========================================
+   VERTICAL SIGNATURE TYPOGRAPHY
+========================================= */
+
+.about-signature-text {
+  display: block;
+
+  writing-mode: vertical-rl;
+
+  rotate: 180deg;
+
+  font-family: var(--about-font);
+
+  font-size: var(--about-signature-size);
+
+  font-weight: 400;
+
+  line-height: 1;
+
+  white-space: nowrap;
+
+  color: #ffffff;
+
+  text-shadow: 0 1px 6px rgba(24, 36, 130, 0.2);
+
+  will-change: transform, opacity;
+}
+
+/* =========================================
+   PRELOADER COMPATIBILITY
+
+   During the existing intro, only the
+   original homepage is displayed.
+========================================= */
+
+html.is-loading .ayush-cascade-track {
+  height: auto;
+}
+
+html.is-loading .ayush-cascade-viewport {
+  position: relative;
+
+  display: block;
+
+  height: auto;
+}
+
+html.is-loading .about-page {
+  display: none;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+  .about-page {
+    --about-heading-size: 14vw;
+
+    --about-heading-left: 4vw;
+
+    --about-heading-bottom: 4vh;
+
+    --about-signature-size: 11px;
+
+    --about-signature-right: 10px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .about-page {
+    --about-heading-size: 18vw;
+
+    --about-heading-left: 5vw;
+
+    --about-heading-bottom: 5vh;
+
+    --about-heading-spacing: -0.055em;
+
+    --about-word-gap: 0.18em;
+
+    --about-signature-size: 9px;
+
+    --about-signature-right: 9px;
+
+    --about-signature-top: 23%;
+
+    --about-video-position: 40% center;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .about-background-video {
+    display: none;
+  }
+
+  .about-background,
+  .about-heading-word,
+  .about-signature-text {
+    transform: none !important;
+
+    opacity: 1 !important;
+
+    visibility: visible !important;
+
+    transition: none !important;
+
+    will-change: auto;
+  }
+}
