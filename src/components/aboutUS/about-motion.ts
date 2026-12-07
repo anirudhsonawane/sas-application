@@ -5,6 +5,7 @@ import { ScrollToPlugin } from "gsap/ScrollToPlugin";
 import {
   FOUNDER_MOTION,
   initializeFounderMotion,
+  initializeFounderEntrance,
 } from "./aboutFOUNDER/founder-motion";
 
 gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
@@ -115,6 +116,10 @@ export function initializeAboutMotion({
 
   const heading = headingWords[0]?.closest<HTMLElement>(".about-heading");
 
+  /* =====================================
+     VALIDATE REQUIRED ELEMENTS
+  ===================================== */
+
   if (
     !trackElement ||
     !homepage ||
@@ -139,6 +144,7 @@ export function initializeAboutMotion({
 
   media.add("(prefers-reduced-motion: no-preference)", () => {
     const config = ABOUT_MOTION.scroll;
+
     const html = document.documentElement;
 
     const state = {
@@ -147,16 +153,19 @@ export function initializeAboutMotion({
     };
 
     let disposed = false;
+
     let scrollTween: gsap.core.Tween | null = null;
 
     let wheelLocked = false;
     let wheelTravel = 0;
+
     let wheelDirection: ScrollDirection = 1;
 
     let wheelTimer: number | undefined;
     let settleTimer: number | undefined;
 
     let pointerHeld = false;
+
     let touchGesture: TouchGesture | null = null;
 
     /* =================================
@@ -175,15 +184,28 @@ export function initializeAboutMotion({
 
     track.classList.add("ayush-cascade-ready");
 
+    /* =================================
+         FOUNDER ANIMATION CONTROLLERS
+      ================================= */
+
     const founderMotion = initializeFounderMotion(unitTwo);
 
-    /* =================================
-         VERTICAL MASK + SHARED PORTRAIT
+    const founderEntrance = initializeFounderEntrance(unitTwo, stage);
 
-         0 = About Us
-         1 = Founder introduction
-         2 = Founder profile
-         3 = Commitment
+    /* =================================
+         MASTER PANEL REVEAL
+
+         Progress 0:
+         About Us
+
+         Progress 1:
+         Founder Introduction
+
+         Progress 2:
+         Founder Profile
+
+         Progress 3:
+         Commitment
       ================================= */
 
     function renderVerticalReveal() {
@@ -201,13 +223,34 @@ export function initializeAboutMotion({
           ? nearest
           : raw;
 
-      // Keep the founder panel pinned during
-      // the shared portrait transition.
+      /* ===============================
+           PIN THE SHARED FOUNDER PANEL
+        =============================== */
 
       const panelProgress =
         progress <= 1 ? progress : progress <= 2 ? 1 : progress - 1;
 
+      /* ===============================
+           EXISTING SHARED PORTRAIT
+
+           Only active between the
+           founder cover and profile.
+        =============================== */
+
       founderMotion.render(clamp(progress - 1));
+
+      /* ===============================
+           NEW CINEMATIC APERTURE
+
+           Only active between
+           About Us and Founder.
+        =============================== */
+
+      const entranceMask = founderEntrance.render(clamp(progress));
+
+      /* ===============================
+           PHYSICAL PANEL MANAGEMENT
+        =============================== */
 
       const lowerIndex = Math.min(panels.length - 2, Math.floor(panelProgress));
 
@@ -216,12 +259,14 @@ export function initializeAboutMotion({
       const revealProgress = clamp(panelProgress - lowerIndex);
 
       const atStart = revealProgress <= 0.00001;
+
       const atEnd = revealProgress >= 0.99999;
 
       const maskTop = (1 - revealProgress) * 100;
 
       panels.forEach((panel, index) => {
         const isLower = index === lowerIndex;
+
         const isUpper = index === upperIndex;
 
         const isVisible = (isLower && !atEnd) || (isUpper && !atStart);
@@ -231,12 +276,25 @@ export function initializeAboutMotion({
         panel.style.visibility = isVisible ? "visible" : "hidden";
 
         panel.style.transform = "none";
+
         panel.style.boxShadow = "none";
 
         const isRevealing = isUpper && !atStart && !atEnd;
 
+        /* =============================
+             SELECT REVEAL TYPE
+
+             Founder:
+             Horizontal center aperture.
+
+             Commitment:
+             Original vertical mask.
+          ============================= */
+
         const mask = isRevealing
-          ? `inset(${maskTop.toFixed(4)}% 0% 0% 0%)`
+          ? index === 1
+            ? entranceMask
+            : `inset(${maskTop.toFixed(4)}% 0% 0% 0%)`
           : "none";
 
         panel.style.clipPath = mask;
@@ -248,6 +306,10 @@ export function initializeAboutMotion({
         panel.style.pointerEvents = isVisible ? "" : "none";
       });
 
+      /* ===============================
+           EXISTING VIDEO SYNCHRONIZATION
+        =============================== */
+
       const covered = panelProgress >= 0.99999;
 
       if (stage.hasAttribute("data-about-covered") !== covered) {
@@ -258,13 +320,14 @@ export function initializeAboutMotion({
     renderVerticalReveal();
 
     /* =================================
-         ORIGINAL BUBBLE SWIPE
+         ORIGINAL HOMEPAGE BUBBLE SWIPE
       ================================= */
 
     const surfaceEase = gsap.parseEase(ABOUT_MOTION.surface.ease);
 
     function renderSurface() {
       const progress = clamp(state.progress);
+
       const surface = ABOUT_MOTION.surface;
 
       if (progress <= 0.00001) {
@@ -309,14 +372,18 @@ export function initializeAboutMotion({
     renderSurface();
 
     /* =================================
-         INITIAL VISUAL STATES
+         ORIGINAL INITIAL VISUAL STATES
       ================================= */
 
     gsap.set(background, {
       scale: ABOUT_MOTION.background.initialScale,
+
       y: 0,
+
       yPercent: ABOUT_MOTION.background.initialY,
+
       transformOrigin: "center center",
+
       force3D: true,
     });
 
@@ -340,54 +407,88 @@ export function initializeAboutMotion({
 
       scrollTrigger: {
         id: "ayush-curved-surface",
+
         trigger: track,
+
         start: "top top",
+
         end: "clamp(bottom bottom)",
+
         scrub: true,
+
         invalidateOnRefresh: true,
+
         markers: config.markers,
       },
     });
+
+    /* =================================
+         ORIGINAL HOMEPAGE CURTAIN
+      ================================= */
 
     timeline.to(
       state,
       {
         progress: 1,
+
         duration: ABOUT_MOTION.surface.duration,
+
         ease: "none",
+
         onUpdate: renderSurface,
       },
       0,
     );
 
+    /* =================================
+         ORIGINAL BACKGROUND REVEAL
+      ================================= */
+
     timeline.to(
       background,
       {
         scale: 1,
+
         y: 0,
+
         yPercent: 0,
+
         duration: ABOUT_MOTION.background.duration,
+
         ease: ABOUT_MOTION.background.ease,
       },
       0,
     );
 
+    /* =================================
+         ORIGINAL SIGNATURE REVEAL
+      ================================= */
+
     timeline.to(
       heading,
       {
         clipPath: "inset(0% 0% 0% 0%)",
+
         duration: ABOUT_MOTION.heading.duration,
+
         ease: ABOUT_MOTION.heading.ease,
       },
       ABOUT_MOTION.heading.start,
     );
 
+    /* =================================
+         ORIGINAL COMPANY SIGNATURE
+      ================================= */
+
     timeline.to(
       signature,
       {
         y: 0,
+
         autoAlpha: 1,
+
         duration: ABOUT_MOTION.signature.duration,
+
         ease: ABOUT_MOTION.signature.ease,
       },
       ABOUT_MOTION.signature.start,
@@ -395,6 +496,21 @@ export function initializeAboutMotion({
 
     /* =================================
          FOUR LOGICAL SCROLL SEGMENTS
+
+         Segment 0:
+         Homepage -> About Us
+
+         Segment 1:
+         About Us -> Founder
+         Cinematic Portrait Aperture
+
+         Segment 2:
+         Founder -> Profile
+         Shared Portrait Transition
+
+         Segment 3:
+         Profile -> Commitment
+         Original Vertical Reveal
       ================================= */
 
     const curtainDuration = timeline.duration();
@@ -404,8 +520,11 @@ export function initializeAboutMotion({
         state,
         {
           verticalProgress: index,
+
           duration: curtainDuration,
+
           ease: "none",
+
           onUpdate: renderVerticalReveal,
         },
         curtainDuration * index,
@@ -432,6 +551,7 @@ export function initializeAboutMotion({
       const maxScroll = ScrollTrigger.maxScroll(window);
 
       const start = Math.max(0, trigger.start);
+
       const end = Math.min(maxScroll, trigger.end);
 
       if (end <= start) {
@@ -445,6 +565,10 @@ export function initializeAboutMotion({
       };
     }
 
+    /* =================================
+         CALCULATE SCROLL STOPS
+      ================================= */
+
     function getStops() {
       const bounds = getScrollBounds();
 
@@ -452,10 +576,18 @@ export function initializeAboutMotion({
         return null;
       }
 
-      return Array.from({ length: segmentCount + 1 }, (_, index) =>
-        Math.round(bounds.start + (bounds.distance * index) / segmentCount),
+      return Array.from(
+        {
+          length: segmentCount + 1,
+        },
+        (_, index) =>
+          Math.round(bounds.start + (bounds.distance * index) / segmentCount),
       );
     }
+
+    /* =================================
+         FIND NEXT SCROLL DESTINATION
+      ================================= */
 
     function getDestination(direction: ScrollDirection) {
       const stops = getStops();
@@ -493,6 +625,10 @@ export function initializeAboutMotion({
       return null;
     }
 
+    /* =================================
+         CHECK TRANSITION AVAILABILITY
+      ================================= */
+
     function canTransition(direction: ScrollDirection) {
       if (!isControllerAvailable()) {
         return false;
@@ -505,6 +641,7 @@ export function initializeAboutMotion({
       }
 
       const current = window.scrollY;
+
       const tolerance = config.tolerance;
 
       if (
@@ -521,9 +658,14 @@ export function initializeAboutMotion({
       return current > bounds.start + tolerance;
     }
 
+    /* =================================
+         SCROLL BUFFER MANAGEMENT
+      ================================= */
+
     function clearSettleTimer() {
       if (settleTimer !== undefined) {
         window.clearTimeout(settleTimer);
+
         settleTimer = undefined;
       }
     }
@@ -531,10 +673,12 @@ export function initializeAboutMotion({
     function resetWheelGesture() {
       if (wheelTimer !== undefined) {
         window.clearTimeout(wheelTimer);
+
         wheelTimer = undefined;
       }
 
       wheelTravel = 0;
+
       wheelLocked = false;
     }
 
@@ -545,7 +689,9 @@ export function initializeAboutMotion({
 
       wheelTimer = window.setTimeout(() => {
         wheelTimer = undefined;
+
         wheelLocked = false;
+
         wheelTravel = 0;
       }, config.gestureIdleDelay);
     }
@@ -579,12 +725,30 @@ export function initializeAboutMotion({
 
       const destination = next.position;
 
+      /* ===============================
+           INDEPENDENT ANIMATION TIMINGS
+
+           Segment 0:
+           Original Bubble Swipe
+
+           Segment 1:
+           New Cinematic Aperture
+
+           Segment 2:
+           Shared Portrait Transition
+
+           Segment 3:
+           Original Vertical Mask
+        =============================== */
+
       const motion =
         next.segment === 0
           ? ABOUT_MOTION.scroll
-          : next.segment === 2
-            ? FOUNDER_MOTION
-            : ABOUT_MOTION.verticalReveal;
+          : next.segment === 1
+            ? FOUNDER_MOTION.entrance
+            : next.segment === 2
+              ? FOUNDER_MOTION
+              : ABOUT_MOTION.verticalReveal;
 
       const duration =
         direction === 1 ? motion.forwardDuration : motion.reverseDuration;
@@ -596,7 +760,9 @@ export function initializeAboutMotion({
         },
 
         duration,
+
         ease: motion.ease,
+
         overwrite: "auto",
 
         onUpdate: () => {
@@ -709,6 +875,8 @@ export function initializeAboutMotion({
         return;
       }
 
+      /* Prevent overlapping transitions. */
+
       if (scrollTween || wheelLocked) {
         if (event.cancelable) {
           event.preventDefault();
@@ -734,6 +902,7 @@ export function initializeAboutMotion({
       }
 
       wheelDirection = direction;
+
       wheelTravel += Math.abs(delta);
 
       refreshWheelGesture();
@@ -743,13 +912,14 @@ export function initializeAboutMotion({
       }
 
       wheelLocked = true;
+
       wheelTravel = 0;
 
       transitionTo(direction);
     }
 
     /* =================================
-         MOBILE TOUCH
+         MOBILE TOUCH SUPPORT
       ================================= */
 
     function handleTouchStart(event: TouchEvent) {
@@ -905,6 +1075,7 @@ export function initializeAboutMotion({
       }
 
       const bounds = getScrollBounds();
+
       const stops = getStops();
 
       if (!bounds || !stops) {
@@ -934,6 +1105,7 @@ export function initializeAboutMotion({
         }
 
         const currentBounds = getScrollBounds();
+
         const currentStops = getStops();
 
         if (!currentBounds || !currentStops) {
@@ -985,7 +1157,7 @@ export function initializeAboutMotion({
     }
 
     /* =================================
-         NAVBAR COMPATIBILITY
+         ORIGINAL NAVBAR COMPATIBILITY
       ================================= */
 
     function handleNavigationClick(event: MouseEvent) {
@@ -1004,30 +1176,39 @@ export function initializeAboutMotion({
       }
 
       stopTransition();
+
       resetWheelGesture();
     }
 
     /* =================================
-         RESIZE AND VISIBILITY
+         RESIZE HANDLING
       ================================= */
 
     function handleResize() {
       stopTransition();
+
       resetWheelGesture();
 
       touchGesture = null;
 
       renderSurface();
+
       renderVerticalReveal();
 
       scheduleNativeSettle();
     }
 
+    /* =================================
+         WINDOW VISIBILITY
+      ================================= */
+
     function handleBlur() {
       pointerHeld = false;
+
       touchGesture = null;
 
       resetWheelGesture();
+
       clearSettleTimer();
     }
 
@@ -1036,6 +1217,7 @@ export function initializeAboutMotion({
         handleBlur();
       } else {
         ScrollTrigger.update();
+
         scheduleNativeSettle();
       }
     }
@@ -1049,26 +1231,36 @@ export function initializeAboutMotion({
       capture: true,
     });
 
-    window.addEventListener("touchstart", handleTouchStart, { passive: true });
+    window.addEventListener("touchstart", handleTouchStart, {
+      passive: true,
+    });
 
     window.addEventListener("touchmove", handleTouchMove, {
       passive: false,
       capture: true,
     });
 
-    window.addEventListener("touchend", handleTouchEnd, { passive: true });
+    window.addEventListener("touchend", handleTouchEnd, {
+      passive: true,
+    });
 
-    window.addEventListener("touchcancel", handleTouchEnd, { passive: true });
+    window.addEventListener("touchcancel", handleTouchEnd, {
+      passive: true,
+    });
 
     window.addEventListener("keydown", handleKeyDown);
 
-    window.addEventListener("scroll", handleNativeScroll, { passive: true });
+    window.addEventListener("scroll", handleNativeScroll, {
+      passive: true,
+    });
 
     window.addEventListener("pointerdown", handlePointerDown, {
       passive: true,
     });
 
-    window.addEventListener("pointerup", handlePointerUp, { passive: true });
+    window.addEventListener("pointerup", handlePointerUp, {
+      passive: true,
+    });
 
     window.addEventListener("pointercancel", handlePointerUp, {
       passive: true,
@@ -1076,7 +1268,9 @@ export function initializeAboutMotion({
 
     window.addEventListener("click", handleNavigationClick, true);
 
-    window.addEventListener("resize", handleResize, { passive: true });
+    window.addEventListener("resize", handleResize, {
+      passive: true,
+    });
 
     window.addEventListener("blur", handleBlur);
 
@@ -1087,19 +1281,27 @@ export function initializeAboutMotion({
     scheduleNativeSettle();
 
     /* =================================
-         CLEANUP
+         COMPLETE ANIMATION CLEANUP
       ================================= */
 
     return () => {
       disposed = true;
 
       stopTransition();
+
       resetWheelGesture();
+
       clearSettleTimer();
 
       touchGesture = null;
 
+      /* Clean up both founder effects. */
+
+      founderEntrance.destroy();
+
       founderMotion.destroy();
+
+      /* Remove event listeners. */
 
       window.removeEventListener("wheel", handleWheel, true);
 
@@ -1129,6 +1331,8 @@ export function initializeAboutMotion({
 
       document.removeEventListener("visibilitychange", handleVisibility);
 
+      /* Restore original page structure. */
+
       track.classList.remove("ayush-cascade-ready");
 
       track.style.removeProperty("--ayush-home-mask");
@@ -1141,12 +1345,19 @@ export function initializeAboutMotion({
 
       panels.forEach((panel) => {
         panel.style.removeProperty("visibility");
+
         panel.style.removeProperty("transform");
+
         panel.style.removeProperty("z-index");
+
         panel.style.removeProperty("box-shadow");
+
         panel.style.removeProperty("clip-path");
+
         panel.style.removeProperty("-webkit-clip-path");
+
         panel.style.removeProperty("will-change");
+
         panel.style.removeProperty("pointer-events");
       });
 
