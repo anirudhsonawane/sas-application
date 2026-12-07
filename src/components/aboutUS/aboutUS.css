@@ -3,9 +3,23 @@
 
    ABOUT US — QUIET LUXURY
 
-   MIDNIGHT NAVY & ROSE
-   PROGRESSIVE INK
+   PRIMARY FONT: SURGENA
+   DESCRIPTION FONT: SOIREN
 ========================================= */
+
+/* =========================================
+   CUSTOM FONT — SOIREN
+
+   Exclusively for company description.
+========================================= */
+
+@font-face {
+  font-family: "Soiren";
+  src: url("/fonts/soiren.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
 
 /* =========================================
    SHARED PAGE STRUCTURE
@@ -13,17 +27,14 @@
 
 .ayush-cascade-track {
   position: relative;
-
   width: 100%;
 
   --ayush-scroll-length: 115svh;
-
   --ayush-home-mask: inset(0%);
 }
 
 .ayush-cascade-viewport {
   position: relative;
-
   width: 100%;
 }
 
@@ -33,15 +44,10 @@
 
 .ayush-about-anchor {
   position: absolute;
-
   left: 0;
-
   bottom: 100svh;
-
   width: 1px;
-
   height: 0;
-
   pointer-events: none;
 }
 
@@ -78,22 +84,18 @@ html:not(.is-loading) body:has(.ayush-cascade-ready) {
 /* =========================================
    SHARED STICKY VIEWPORT
 
-   Preserve existing curved curtain.
+   Single-scroll functionality preserved.
 ========================================= */
 
 .ayush-cascade-ready .ayush-cascade-viewport {
   position: sticky;
-
   top: 0;
 
   display: grid;
-
   grid-template-columns: minmax(0, 1fr);
-
   grid-template-rows: minmax(0, 1fr);
 
   width: 100%;
-
   height: 100svh;
 }
 
@@ -105,17 +107,13 @@ html:not(.is-loading) body:has(.ayush-cascade-ready) {
   grid-area: 1 / 1;
 
   position: relative;
-
   z-index: 2;
 
   width: 100%;
-
   height: 100%;
-
   min-height: 0;
 
   background-color: transparent;
-
   pointer-events: none;
 }
 
@@ -128,7 +126,7 @@ html:not(.is-loading) body:has(.ayush-cascade-ready) {
 }
 
 /* =========================================
-   ORIGINAL CURVED SURFACE MASK
+   CURVED CURTAIN MASK
 
    Controlled by about-motion.ts.
 ========================================= */
@@ -136,7 +134,6 @@ html:not(.is-loading) body:has(.ayush-cascade-ready) {
 .ayush-cascade-ready .landing-page > .landing-background,
 .ayush-cascade-ready .landing-page > .landing-content {
   clip-path: var(--ayush-home-mask);
-
   -webkit-clip-path: var(--ayush-home-mask);
 
   will-change: clip-path;
@@ -158,37 +155,36 @@ html:not(.is-loading) body:has(.ayush-cascade-ready) {
 
 .ayush-cascade-ready .ayush-cascade-viewport > .about-page {
   grid-area: 1 / 1;
-
   z-index: 1;
-
   height: 100%;
 }
 
 /* =========================================
-   ABOUT US — MASTER DESIGN CONTROLS
+   MASTER DESIGN CONTROLS
 ========================================= */
 
 .about-page {
   /* =====================================
-     ORIGINAL TYPOGRAPHY
+     FONT CONTROLS
+
+     Surgena: All primary typography.
+     Soiren: Company description only.
   ===================================== */
 
   --about-font: "Surgena", Arial, sans-serif;
 
-  --about-heading-size: 12.5vw;
-
-  --about-heading-weight: 400;
-
-  --about-heading-spacing: -0.045em;
-
-  --about-word-gap: 0.22em;
+  --about-description-font: "Soiren", Arial, sans-serif;
 
   /* =====================================
-     ORIGINAL HEADING POSITION
+     MAIN ABOUT US HEADING
   ===================================== */
 
-  --about-heading-left: 3.6vw;
+  --about-heading-size: 12.5vw;
+  --about-heading-weight: 400;
+  --about-heading-spacing: -0.045em;
+  --about-word-gap: 0.22em;
 
+  --about-heading-left: 3.6vw;
   --about-heading-bottom: 3.5vh;
 
   /* =====================================
@@ -196,53 +192,43 @@ html:not(.is-loading) body:has(.ayush-cascade-ready) {
   ===================================== */
 
   --about-signature-size: 0.95vw;
-
   --about-signature-right: 0.6vw;
-
   --about-signature-top: 18.7%;
 
   /* =====================================
      QUIET LUXURY COLOUR PALETTE
+
+     Midnight Navy & Rose.
   ===================================== */
 
   --about-intro-color: #101b45;
-
   --about-accent: #ff2d55;
 
   --about-text-color: #ffffff;
-
   --about-background-color: #1008bd;
 
   /* =====================================
-     PROGRESSIVE INK SETTINGS
-
-     Initial ink visibility: 12%.
+     PROGRESSIVE INK CONTROLS
   ===================================== */
 
   --about-ink-initial-opacity: 12%;
-
   --about-ink-ghost: rgba(16, 27, 69, 0.12);
 
   /* =====================================
-     RIGHT-SIDE INTRODUCTION POSITION
+     RIGHT-SIDE INFORMATION POSITION
   ===================================== */
 
   --about-intro-top: 19%;
-
   --about-intro-left: 53%;
-
   --about-intro-right: 7.5%;
 
   /* =====================================
-     INTRODUCTION HEADLINE
+     MAIN STATEMENT — SURGENA
   ===================================== */
 
   --about-intro-heading-size: 4.4vw;
-
   --about-intro-heading-weight: 400;
-
   --about-intro-heading-spacing: -0.045em;
-
   --about-intro-heading-line-height: 1.12;
 
   /* =====================================
@@ -250,9 +236,7 @@ html:not(.is-loading) body:has(.ayush-cascade-ready) {
   ===================================== */
 
   --about-quote-size: 9vw;
-
   --about-quote-height: 5.5vw;
-
   --about-quote-bottom-gap: 1.6vw;
 
   /* =====================================
@@ -260,51 +244,42 @@ html:not(.is-loading) body:has(.ayush-cascade-ready) {
   ===================================== */
 
   --about-divider-height: 1px;
-
   --about-divider-top-gap: 2.8vw;
-
   --about-divider-bottom-gap: 2.2vw;
 
   /* =====================================
-     COMPANY DESCRIPTION
+     COMPANY DESCRIPTION — SOIREN
+
+     Adjust the paragraph typography
+     independently from the headline.
   ===================================== */
 
   --about-description-size: 1.7vw;
-
+  --about-description-weight: 400;
   --about-description-line-height: 1.55;
-
   --about-description-spacing: -0.015em;
 
   /* =====================================
-     COMPANY ATTRIBUTION
+     COMPANY ATTRIBUTION — SURGENA
   ===================================== */
 
   --about-attribution-size: 1.08vw;
-
   --about-attribution-spacing: 0.09em;
 
   --about-attribution-top-gap: 2.6vw;
-
   --about-attribution-inline-gap: 0.9vw;
-
-  /* =====================================
-     PINK ACCENT DOT
-  ===================================== */
 
   --about-dot-size: 0.8vw;
 
   /* =====================================
-     ORIGINAL BACKGROUND VIDEO SETTINGS
+     BACKGROUND VIDEO SETTINGS
   ===================================== */
 
   --about-video-scale: 1;
-
   --about-video-position: center center;
 
   --about-video-saturation: 1;
-
   --about-video-brightness: 1;
-
   --about-video-contrast: 1;
 
   --about-video-reveal-duration: 0.6s;
@@ -314,21 +289,17 @@ html:not(.is-loading) body:has(.ayush-cascade-ready) {
   ===================================== */
 
   position: relative;
-
   isolation: isolate;
 
   width: 100%;
 
   background: var(--about-background-color);
-
   color: var(--about-text-color);
 
   font-family: var(--about-font);
-
   font-weight: 400;
 
   -webkit-font-smoothing: antialiased;
-
   -moz-osx-font-smoothing: grayscale;
 }
 
@@ -348,13 +319,10 @@ html:not(.is-loading) body:has(.ayush-cascade-ready) {
 
 .about-stage {
   position: relative;
-
   isolation: isolate;
 
   width: 100%;
-
   height: 100vh;
-
   height: 100svh;
 
   overflow: hidden;
@@ -364,23 +332,17 @@ html:not(.is-loading) body:has(.ayush-cascade-ready) {
 
 /* =========================================
    ORIGINAL BACKGROUND CONTAINER
-
-   Static gradient fallback.
 ========================================= */
 
 .about-background {
   position: absolute;
-
   inset: 0;
-
   z-index: 0;
 
   width: 100%;
-
   height: 100%;
 
   overflow: hidden;
-
   pointer-events: none;
 
   background:
@@ -398,7 +360,6 @@ html:not(.is-loading) body:has(.ayush-cascade-ready) {
   will-change: transform;
 
   backface-visibility: hidden;
-
   -webkit-backface-visibility: hidden;
 }
 
@@ -408,17 +369,14 @@ html:not(.is-loading) body:has(.ayush-cascade-ready) {
 
 .about-background-video {
   position: absolute;
-
   inset: 0;
 
   display: block;
 
   width: 100%;
-
   height: 100%;
 
   object-fit: cover;
-
   object-position: var(--about-video-position);
 
   transform: scale(var(--about-video-scale));
@@ -434,11 +392,9 @@ html:not(.is-loading) body:has(.ayush-cascade-ready) {
   pointer-events: none;
 
   user-select: none;
-
   -webkit-user-select: none;
 
   backface-visibility: hidden;
-
   -webkit-backface-visibility: hidden;
 }
 
@@ -456,49 +412,41 @@ html:not(.is-loading) body:has(.ayush-cascade-ready) {
 
 .about-content {
   position: absolute;
-
   inset: 0;
-
   z-index: 2;
 
   pointer-events: none;
 }
 
 /* =========================================
-   ORIGINAL ABOUT US HEADING
+   LARGE WHITE ABOUT US HEADING
 
-   White typography remains unchanged.
+   SURGENA FONT — UNCHANGED
 ========================================= */
 
 .about-heading {
   position: absolute;
 
   left: var(--about-heading-left);
-
   bottom: var(--about-heading-bottom);
 
   display: flex;
-
   align-items: baseline;
 
   gap: var(--about-word-gap);
 
   width: max-content;
-
   max-width: 94%;
 
   margin: 0;
-
   padding: 0;
 
   font-family: var(--about-font);
-
   font-size: var(--about-heading-size);
-
   font-weight: var(--about-heading-weight);
+  font-style: normal;
 
   letter-spacing: var(--about-heading-spacing);
-
   line-height: 0.95;
 
   white-space: nowrap;
@@ -506,7 +454,6 @@ html:not(.is-loading) body:has(.ayush-cascade-ready) {
   color: var(--about-text-color);
 
   user-select: none;
-
   -webkit-user-select: none;
 }
 
@@ -516,20 +463,17 @@ html:not(.is-loading) body:has(.ayush-cascade-ready) {
 
 .about-heading-mask {
   position: relative;
-
   display: block;
 
   overflow: hidden;
 
   padding-top: 0.07em;
-
   padding-bottom: 0.08em;
-
   padding-right: 0.025em;
 }
 
 /* =========================================
-   ORIGINAL ANIMATED HEADING WORDS
+   ANIMATED HEADING WORDS
 ========================================= */
 
 .about-heading-word {
@@ -538,38 +482,38 @@ html:not(.is-loading) body:has(.ayush-cascade-ready) {
   will-change: transform;
 
   backface-visibility: hidden;
-
   -webkit-backface-visibility: hidden;
 }
 
 /* =========================================
-   QUIET LUXURY
+   RIGHT-SIDE COMPANY INFORMATION
 
-   RIGHT-SIDE COMPANY INTRODUCTION
+   SURGENA IS THE DEFAULT FONT.
+
+   The description overrides this
+   independently using Soiren.
 ========================================= */
 
 .about-intro {
   position: absolute;
 
   top: var(--about-intro-top);
-
   left: var(--about-intro-left);
-
   right: var(--about-intro-right);
 
   display: flex;
-
   flex-direction: column;
-
   align-items: stretch;
 
   min-width: 0;
 
   font-family: var(--about-font);
-
   font-weight: 400;
+  font-style: normal;
 
   color: var(--about-intro-color);
+
+  font-synthesis: none;
 
   pointer-events: none;
 }
@@ -577,26 +521,21 @@ html:not(.is-loading) body:has(.ayush-cascade-ready) {
 /* =========================================
    PINK QUOTATION MARK
 
-   Accent: #FF2D55
+   GEORGIA FONT — UNCHANGED
 ========================================= */
 
 .about-intro-quote {
   display: block;
-
   flex-shrink: 0;
 
   width: max-content;
-
   height: var(--about-quote-height);
 
   margin-left: -0.025em;
-
   margin-bottom: var(--about-quote-bottom-gap);
 
   font-family: Georgia, "Times New Roman", serif;
-
   font-size: var(--about-quote-size);
-
   font-weight: 400;
 
   line-height: 0.75;
@@ -604,7 +543,6 @@ html:not(.is-loading) body:has(.ayush-cascade-ready) {
   color: var(--about-accent);
 
   user-select: none;
-
   -webkit-user-select: none;
 }
 
@@ -612,7 +550,9 @@ html:not(.is-loading) body:has(.ayush-cascade-ready) {
    MAIN COMPANY STATEMENT
 
    Excellence begins
-   with precision.
+   with Experience.
+
+   SURGENA FONT — UNCHANGED
 ========================================= */
 
 .about-intro-headline {
@@ -621,17 +561,14 @@ html:not(.is-loading) body:has(.ayush-cascade-ready) {
   width: 100%;
 
   margin: 0;
-
   padding: 0;
 
   font-family: var(--about-font);
-
   font-size: var(--about-intro-heading-size);
-
   font-weight: var(--about-intro-heading-weight);
+  font-style: normal;
 
   line-height: var(--about-intro-heading-line-height);
-
   letter-spacing: var(--about-intro-heading-spacing);
 
   color: var(--about-intro-color);
@@ -642,9 +579,11 @@ html:not(.is-loading) body:has(.ayush-cascade-ready) {
 /* =========================================
    PROGRESSIVE INK — BASE TEXT STATE
 
-   Text remains visible without JavaScript.
+   Each animated line inherits its font
+   from its respective parent.
 
-   GSAP changes --ink-progress.
+   Headline: Surgena.
+   Description: Soiren.
 ========================================= */
 
 .about-ink-line {
@@ -655,8 +594,11 @@ html:not(.is-loading) body:has(.ayush-cascade-ready) {
   width: 100%;
 
   padding-right: 0.035em;
-
   padding-bottom: 0.035em;
+
+  font-family: inherit;
+  font-weight: inherit;
+  font-style: inherit;
 
   color: var(--about-intro-color);
 }
@@ -664,10 +606,7 @@ html:not(.is-loading) body:has(.ayush-cascade-ready) {
 /* =========================================
    PROGRESSIVE INK — ANIMATED TEXT FILL
 
-   No vertical movement.
-   No scale.
-   No blur.
-   No letter displacement.
+   Original GSAP animation preserved.
 ========================================= */
 
 @supports ((background-clip: text) or (-webkit-background-clip: text)) {
@@ -682,23 +621,18 @@ html:not(.is-loading) body:has(.ayush-cascade-ready) {
     );
 
     background-size: 100% 100%;
-
     background-repeat: no-repeat;
 
     background-clip: text;
-
     -webkit-background-clip: text;
 
     color: transparent;
-
     -webkit-text-fill-color: transparent;
   }
 }
 
 /* =========================================
    INITIAL INK OPACITY CONTROL
-
-   Modern browser colour-mix support.
 ========================================= */
 
 @supports (color: color-mix(in srgb, #101b45 12%, transparent)) {
@@ -713,22 +647,17 @@ html:not(.is-loading) body:has(.ayush-cascade-ready) {
 }
 
 /* =========================================
-   QUIET LUXURY DIVIDER
-
-   GSAP animates its horizontal expansion.
+   QUIET LUXURY HORIZONTAL DIVIDER
 ========================================= */
 
 .about-intro-divider {
   display: block;
-
   flex-shrink: 0;
 
   width: 100%;
-
   height: var(--about-divider-height);
 
   margin-top: var(--about-divider-top-gap);
-
   margin-bottom: var(--about-divider-bottom-gap);
 
   background-color: var(--about-intro-color);
@@ -740,6 +669,12 @@ html:not(.is-loading) body:has(.ayush-cascade-ready) {
 
 /* =========================================
    COMPANY DESCRIPTION
+
+   Dedicated to airflow visualisation and
+   aseptic process simulation in the
+   pharmaceutical industry.
+
+   SOIREN FONT — NEW
 ========================================= */
 
 .about-intro-description {
@@ -748,17 +683,14 @@ html:not(.is-loading) body:has(.ayush-cascade-ready) {
   width: 100%;
 
   margin: 0;
-
   padding: 0;
 
-  font-family: var(--about-font);
-
+  font-family: var(--about-description-font);
   font-size: var(--about-description-size);
-
-  font-weight: 400;
+  font-weight: var(--about-description-weight);
+  font-style: normal;
 
   line-height: var(--about-description-line-height);
-
   letter-spacing: var(--about-description-spacing);
 
   color: var(--about-intro-color);
@@ -767,21 +699,48 @@ html:not(.is-loading) body:has(.ayush-cascade-ready) {
 }
 
 /* =========================================
+   SOIREN — DESCRIPTION ANIMATED LINES
+
+   Explicitly apply Soiren to the paragraph
+   and its Progressive Ink text spans.
+
+   No other text uses Soiren.
+========================================= */
+
+.about-intro-description .about-ink-line {
+  font-family: var(--about-description-font);
+  font-weight: var(--about-description-weight);
+  font-style: normal;
+}
+
+/* =========================================
+   SURGENA — HEADLINE ANIMATED LINES
+========================================= */
+
+.about-intro-headline .about-ink-line {
+  font-family: var(--about-font);
+  font-weight: var(--about-intro-heading-weight);
+  font-style: normal;
+}
+
+/* =========================================
    COMPANY ATTRIBUTION
+
+   SURGENA FONT — UNCHANGED
 ========================================= */
 
 .about-intro-attribution {
   display: flex;
-
   align-items: center;
 
   gap: var(--about-attribution-inline-gap);
 
   width: fit-content;
-
   max-width: 100%;
 
   margin-top: var(--about-attribution-top-gap);
+
+  font-family: var(--about-font);
 
   color: var(--about-intro-color);
 }
@@ -792,11 +751,9 @@ html:not(.is-loading) body:has(.ayush-cascade-ready) {
 
 .about-intro-dot {
   display: block;
-
   flex-shrink: 0;
 
   width: var(--about-dot-size);
-
   height: var(--about-dot-size);
 
   border-radius: 50%;
@@ -808,6 +765,10 @@ html:not(.is-loading) body:has(.ayush-cascade-ready) {
 
 /* =========================================
    COMPANY NAME TYPOGRAPHY
+
+   AYUSH PHARMA & ENGINEERING
+
+   SURGENA FONT — UNCHANGED
 ========================================= */
 
 .about-intro-company {
@@ -816,16 +777,16 @@ html:not(.is-loading) body:has(.ayush-cascade-ready) {
   min-width: 0;
 
   font-family: var(--about-font);
-
   font-size: var(--about-attribution-size);
-
   font-weight: 400;
+  font-style: normal;
 
   line-height: 1.4;
-
   letter-spacing: var(--about-attribution-spacing);
 
   color: var(--about-intro-color);
+
+  font-synthesis: none;
 }
 
 /* =========================================
@@ -836,7 +797,6 @@ html:not(.is-loading) body:has(.ayush-cascade-ready) {
   position: absolute;
 
   top: var(--about-signature-top);
-
   right: var(--about-signature-right);
 
   z-index: 3;
@@ -844,21 +804,23 @@ html:not(.is-loading) body:has(.ayush-cascade-ready) {
   pointer-events: none;
 
   user-select: none;
-
   -webkit-user-select: none;
 }
+
+/* =========================================
+   VERTICAL SIGNATURE TYPOGRAPHY
+
+   SURGENA FONT — UNCHANGED
+========================================= */
 
 .about-signature-text {
   display: block;
 
   writing-mode: vertical-rl;
-
   rotate: 180deg;
 
   font-family: var(--about-font);
-
   font-size: var(--about-signature-size);
-
   font-weight: 400;
 
   line-height: 1;
@@ -915,9 +877,7 @@ html.is-loading .about-page {
 @media (max-width: 1200px) {
   .about-page {
     --about-intro-top: 19%;
-
     --about-intro-left: 52%;
-
     --about-intro-right: 7%;
 
     --about-intro-heading-size: 4.4vw;
@@ -931,63 +891,53 @@ html.is-loading .about-page {
 }
 
 /* =========================================
-   TABLET
+   TABLET RESPONSIVE DESIGN
 ========================================= */
 
 @media (max-width: 900px) {
   .about-page {
-    /* Original About Us heading */
+    /* Main About Us heading */
 
     --about-heading-size: 14vw;
-
     --about-heading-left: 4vw;
-
     --about-heading-bottom: 4vh;
 
-    /* Original signature */
+    /* Vertical signature */
 
     --about-signature-size: 11px;
-
     --about-signature-right: 10px;
 
-    /* Company introduction */
+    /* Company introduction position */
 
     --about-intro-top: 20%;
-
     --about-intro-left: 43%;
-
     --about-intro-right: 8%;
 
-    --about-intro-heading-size: 5vw;
+    /* Surgena headline */
 
+    --about-intro-heading-size: 5vw;
     --about-intro-heading-line-height: 1.15;
 
     /* Quotation mark */
 
     --about-quote-size: 11vw;
-
     --about-quote-height: 6.5vw;
-
     --about-quote-bottom-gap: 2vw;
 
-    /* Divider */
+    /* Horizontal divider */
 
     --about-divider-top-gap: 3.5vw;
-
     --about-divider-bottom-gap: 2.7vw;
 
-    /* Description */
+    /* Soiren description */
 
     --about-description-size: 2vw;
-
     --about-description-line-height: 1.55;
 
-    /* Attribution */
+    /* Company attribution */
 
     --about-attribution-size: 11px;
-
     --about-attribution-top-gap: 3.5vw;
-
     --about-attribution-inline-gap: 9px;
 
     --about-dot-size: 7px;
@@ -995,80 +945,64 @@ html.is-loading .about-page {
 }
 
 /* =========================================
-   MOBILE
+   MOBILE RESPONSIVE DESIGN
 ========================================= */
 
 @media (max-width: 600px) {
   .about-page {
-    /* Original About Us heading */
+    /* Main About Us heading */
 
     --about-heading-size: 18vw;
-
     --about-heading-left: 5vw;
-
     --about-heading-bottom: 5vh;
 
     --about-heading-spacing: -0.055em;
-
     --about-word-gap: 0.18em;
 
-    /* Original vertical signature */
+    /* Vertical company signature */
 
     --about-signature-size: 9px;
-
     --about-signature-right: 9px;
-
     --about-signature-top: 23%;
 
     /* Introduction position */
 
     --about-intro-top: 18%;
-
     --about-intro-left: 7%;
-
     --about-intro-right: 9%;
 
-    /* Introduction typography */
+    /* Surgena headline */
 
     --about-intro-heading-size: 8.4vw;
-
     --about-intro-heading-line-height: 1.1;
-
     --about-intro-heading-spacing: -0.045em;
 
-    /* Quotation mark */
+    /* Pink quotation mark */
 
     --about-quote-size: 18vw;
-
     --about-quote-height: 10vw;
-
     --about-quote-bottom-gap: 3vw;
 
-    /* Divider */
+    /* Horizontal divider */
 
     --about-divider-top-gap: 5vw;
-
     --about-divider-bottom-gap: 4vw;
 
-    /* Description */
+    /* Soiren description */
 
     --about-description-size: 3.8vw;
-
     --about-description-line-height: 1.55;
 
-    /* Attribution */
+    /* Surgena company attribution */
 
     --about-attribution-size: 2.6vw;
-
     --about-attribution-spacing: 0.06em;
-
     --about-attribution-top-gap: 5vw;
-
     --about-attribution-inline-gap: 8px;
 
     --about-dot-size: 7px;
 
-    /* Original background video */
+    /* Background video position */
 
     --about-video-position: 40% center;
   }
@@ -1089,7 +1023,6 @@ html.is-loading .about-page {
     --about-attribution-size: 9px;
 
     --about-divider-top-gap: 4vw;
-
     --about-divider-bottom-gap: 3vw;
   }
 }
@@ -1113,11 +1046,9 @@ html.is-loading .about-page {
     --about-description-size: min(1.7vw, 3vh);
 
     --about-divider-top-gap: 3vh;
-
     --about-divider-bottom-gap: 2.5vh;
 
     --about-attribution-top-gap: 3vh;
-
     --about-attribution-size: 10px;
   }
 }
@@ -1133,13 +1064,11 @@ html.is-loading .about-page {
     --about-intro-heading-size: 7.8vw;
 
     --about-quote-size: 15vw;
-
     --about-quote-height: 8vw;
 
     --about-description-size: 3.5vw;
 
     --about-divider-top-gap: 3.5vw;
-
     --about-divider-bottom-gap: 3vw;
 
     --about-attribution-top-gap: 3.5vw;
@@ -1149,8 +1078,8 @@ html.is-loading .about-page {
 /* =========================================
    REDUCED MOTION ACCESSIBILITY
 
-   Display the complete design without
-   animated transitions.
+   Display all content without animations.
+   Preserve both custom fonts.
 ========================================= */
 
 @media (prefers-reduced-motion: reduce) {
@@ -1164,7 +1093,6 @@ html.is-loading .about-page {
     transform: none !important;
 
     opacity: 1 !important;
-
     visibility: visible !important;
 
     transition: none !important;
@@ -1188,7 +1116,6 @@ html.is-loading .about-page {
     transform: none !important;
 
     opacity: 1 !important;
-
     visibility: visible !important;
   }
 

@@ -25,10 +25,10 @@ const ABOUT_MOTION = {
     distance: 0.85,
 
     // Home to About Us animation duration
-    forwardDuration: 1.25,
+    forwardDuration: 1.7,
 
     // About Us to Home animation duration
-    reverseDuration: 1.25,
+    reverseDuration: 1.3,
 
     // Smooth acceleration and deceleration
     ease: "power3.inOut",
