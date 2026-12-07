@@ -10,13 +10,6 @@ import "./aboutUS.css";
 gsap.registerPlugin(ScrollTrigger);
 
 /* =========================================
-   AYUSH PHARMA & ENGINEERING
-
-   ABOUT US — QUIET LUXURY
-   PROGRESSIVE INK ANIMATION
-========================================= */
-
-/* =========================================
    BACKGROUND VIDEO CONTROLS
 ========================================= */
 
@@ -25,61 +18,40 @@ const BACKGROUND_VIDEO = {
 };
 
 /* =========================================
-   INTRODUCTION ANIMATION CONTROLS
+   EXISTING PROGRESSIVE INK CONTROLS
 
-   Adjust the animation from here.
+   Unit 02 and Unit 03 remain unchanged.
 ========================================= */
 
 const INTRO_MOTION = {
   trigger: {
     startProgress: 0.6,
-
     resetProgress: 0.15,
   },
 
   ink: {
     duration: 2.4,
-
     stagger: 0.12,
-
     ease: "power2.inOut",
-  },
-
-  quote: {
-    duration: 0.8,
-
-    ease: "power2.out",
-  },
-
-  headline: {
-    start: 0.15,
-  },
-
-  divider: {
-    start: 0.65,
-
-    duration: 1.4,
-
-    ease: "power3.out",
-  },
-
-  description: {
-    start: 1.08,
-  },
-
-  attribution: {
-    start: 1.6,
-
-    duration: 1.2,
-
-    ease: "power2.out",
   },
 };
 
 /* =========================================
-   COMPANY INTRODUCTION CONTENT
+   NEW SIGNATURE REVEAL
 
-   Edit your company information here.
+   Only affects the initial About Us content.
+
+   Increase duration to slow down.
+   Decrease duration to speed up.
+========================================= */
+
+const SIGNATURE_REVEAL = {
+  duration: 2.4,
+  ease: "power2.out",
+};
+
+/* =========================================
+   UNIT 01 — COMPANY INTRODUCTION
 ========================================= */
 
 const COMPANY_INTRO = {
@@ -95,12 +67,43 @@ const COMPANY_INTRO = {
 };
 
 /* =========================================
-   PROGRESSIVE INK ANIMATION
+   UNIT 02 — FOUNDER'S MESSAGE
+========================================= */
 
-   Independent of the existing curtain
-   and scroll snap controller.
+const FOUNDER_CONTENT = {
+  chapter: "THE FOUNDER",
 
-   No scroll position is modified here.
+  headline: ["Vision.", "Purpose.", "Legacy."],
+
+  micro: "AYUSH / THE VISION BEHIND OUR WORK",
+
+  eyebrow: "A MESSAGE FROM THE FOUNDER",
+
+  statement: ["Built with purpose.", "Driven by belief."],
+
+  description:
+    "I believe that true excellence is built through experience, integrity and an unwavering commitment to quality. AYUSH represents a vision to bring precision and reliability to pharmaceutical engineering.",
+
+  attribution: "FOUNDER & MANAGING DIRECTOR",
+};
+
+/* =========================================
+   UNIT 03 — OUR COMMITMENT
+========================================= */
+
+const COMMITMENT_CONTENT = {
+  eyebrow: "OUR COMMITMENT",
+
+  headline: ["Quality is", "in the details."],
+
+  tag: "CONSIDERED. CONSISTENT. PRECISE.",
+
+  description:
+    "We approach pharmaceutical validation with technical understanding, practical experience and a commitment to the details that matter.",
+};
+
+/* =========================================
+   SIGNATURE REVEAL + PROGRESSIVE INK
 ========================================= */
 
 function initializeIntroMotion(section: HTMLElement, intro: HTMLElement) {
@@ -108,14 +111,14 @@ function initializeIntroMotion(section: HTMLElement, intro: HTMLElement) {
 
   media.add("(prefers-reduced-motion: no-preference)", () => {
     /* =================================
-         ANIMATION ELEMENTS
+         UNIT 01 — ANIMATION ELEMENTS
       ================================= */
 
     const quote = intro.querySelector<HTMLElement>(".about-intro-quote");
 
-    const headlineLines = Array.from(
+    const headlineWords = Array.from(
       intro.querySelectorAll<HTMLElement>(
-        ".about-intro-headline .about-ink-line",
+        ".about-intro-headline .about-signature-word",
       ),
     );
 
@@ -138,66 +141,63 @@ function initializeIntroMotion(section: HTMLElement, intro: HTMLElement) {
       !divider ||
       !attribution ||
       !dot ||
-      !headlineLines.length ||
+      !headlineWords.length ||
       !descriptionLines.length
     ) {
       return;
     }
 
     /* =================================
-         INITIAL INK STATE
-
-         Text stays in its final position.
-
-         Only the colour-fill percentage
-         changes during the animation.
+         SIGNATURE REVEAL TIME CONTROLS
       ================================= */
 
-    const inkLines = [...headlineLines, ...descriptionLines];
+    const { duration, ease } = SIGNATURE_REVEAL;
 
-    gsap.set(inkLines, {
+    const time = (fraction: number) => fraction * duration;
+
+    /* =================================
+         INITIAL TEXT STATES
+      ================================= */
+
+    gsap.set(headlineWords, {
+      yPercent: 75,
+      autoAlpha: 0,
+    });
+
+    gsap.set(descriptionLines, {
       "--ink-progress": "0%",
     });
 
-    /* =================================
-         INITIAL DECORATIVE ELEMENTS
-      ================================= */
-
     gsap.set(quote, {
       autoAlpha: 0,
+      yPercent: 12,
     });
 
     gsap.set(divider, {
       scaleX: 0,
-
       opacity: 0,
-
       transformOrigin: "left center",
     });
 
     gsap.set(attribution, {
       autoAlpha: 0,
+      yPercent: 10,
     });
 
     gsap.set(dot, {
       scale: 0,
-
       transformOrigin: "center center",
     });
 
     /* =================================
-         MASTER PROGRESSIVE INK TIMELINE
-
-         Time-based animation.
-
-         It does not depend on the user
-         continuing to scroll.
+         MASTER SIGNATURE REVEAL TIMELINE
       ================================= */
 
     const timeline = gsap.timeline({
       paused: true,
 
       defaults: {
+        ease,
         overwrite: "auto",
       },
     });
@@ -210,56 +210,50 @@ function initializeIntroMotion(section: HTMLElement, intro: HTMLElement) {
       quote,
       {
         autoAlpha: 1,
-
-        duration: INTRO_MOTION.quote.duration,
-
-        ease: INTRO_MOTION.quote.ease,
+        yPercent: 0,
+        duration: time(0.4),
       },
-      0,
+      time(0.02),
     );
 
     /* =================================
-         02 — MAIN HEADLINE INK REVEAL
+         02 — WORD-BY-WORD CONSTRUCTION
 
-         Fills from left to right.
+         Excellence
+         begins
+         with
+         Experience.
       ================================= */
 
     timeline.to(
-      headlineLines,
+      headlineWords,
       {
-        "--ink-progress": "100%",
+        autoAlpha: 1,
+        yPercent: 0,
 
-        duration: INTRO_MOTION.ink.duration,
+        duration: time(0.45),
 
-        stagger: INTRO_MOTION.ink.stagger,
-
-        ease: INTRO_MOTION.ink.ease,
+        stagger: time(0.095),
       },
-
-      INTRO_MOTION.headline.start,
+      time(0.15),
     );
 
     /* =================================
-         03 — MINIMAL HORIZONTAL DIVIDER
+         03 — HORIZONTAL DIVIDER SWEEP
       ================================= */
 
     timeline.to(
       divider,
       {
         scaleX: 1,
-
         opacity: 0.55,
-
-        duration: INTRO_MOTION.divider.duration,
-
-        ease: INTRO_MOTION.divider.ease,
+        duration: time(0.42),
       },
-
-      INTRO_MOTION.divider.start,
+      time(0.32),
     );
 
     /* =================================
-         04 — SUPPORTING COMPANY DESCRIPTION
+         04 — SOFT PARAGRAPH INK REVEAL
       ================================= */
 
     timeline.to(
@@ -267,14 +261,11 @@ function initializeIntroMotion(section: HTMLElement, intro: HTMLElement) {
       {
         "--ink-progress": "100%",
 
-        duration: INTRO_MOTION.ink.duration,
+        duration: time(0.43),
 
-        stagger: INTRO_MOTION.ink.stagger,
-
-        ease: INTRO_MOTION.ink.ease,
+        stagger: time(0.065),
       },
-
-      INTRO_MOTION.description.start,
+      time(0.44),
     );
 
     /* =================================
@@ -285,40 +276,36 @@ function initializeIntroMotion(section: HTMLElement, intro: HTMLElement) {
       attribution,
       {
         autoAlpha: 1,
+        yPercent: 0,
 
-        duration: INTRO_MOTION.attribution.duration,
-
-        ease: INTRO_MOTION.attribution.ease,
+        duration: time(0.33),
       },
-
-      INTRO_MOTION.attribution.start,
+      time(0.67),
     );
 
     /* =================================
-         06 — PINK ACCENT DOT
+         06 — ACCENT DOT
       ================================= */
 
     timeline.to(
       dot,
       {
         scale: 1,
-
-        duration: 0.65,
-
-        ease: "power3.out",
+        duration: time(0.25),
       },
-
-      INTRO_MOTION.attribution.start + 0.1,
+      time(0.72),
     );
 
     /* =================================
-         ANIMATION PLAYBACK CONTROLLER
+         UNIT 01 PLAYBACK CONTROLLER
       ================================= */
 
     let hasPlayed = false;
 
     function playIntro() {
-      if (hasPlayed) return;
+      if (hasPlayed) {
+        return;
+      }
 
       hasPlayed = true;
 
@@ -326,7 +313,9 @@ function initializeIntroMotion(section: HTMLElement, intro: HTMLElement) {
     }
 
     function resetIntro() {
-      if (!hasPlayed) return;
+      if (!hasPlayed) {
+        return;
+      }
 
       hasPlayed = false;
 
@@ -334,44 +323,80 @@ function initializeIntroMotion(section: HTMLElement, intro: HTMLElement) {
     }
 
     /* =================================
-         SCROLL PROGRESS SYNCHRONIZATION
+         EXISTING UNIT 02 AND UNIT 03
 
-         Only observes the scroll.
-
-         Does not pin, snap or modify
-         the browser scroll position.
+         Original Soft Fade-to-Ink.
+         No changes to their animations.
       ================================= */
 
-    // Independent time-based ink timelines for the two editorial units.
-    // They never move the scroll position or add another snap controller.
     const chapters = Array.from(
       section.querySelectorAll<HTMLElement>(".about-editorial-unit"),
     ).map((panel) => {
       const lines = Array.from(
         panel.querySelectorAll<HTMLElement>(".about-ink-line"),
       );
-      gsap.set(lines, { "--ink-progress": "0%" });
-      const animation = gsap.timeline({ paused: true });
+
+      gsap.set(lines, {
+        "--ink-progress": "0%",
+      });
+
+      const animation = gsap.timeline({
+        paused: true,
+
+        defaults: {
+          overwrite: "auto",
+        },
+      });
+
       const ink = {
         "--ink-progress": "100%",
+
         duration: INTRO_MOTION.ink.duration,
+
         stagger: INTRO_MOTION.ink.stagger,
+
         ease: INTRO_MOTION.ink.ease,
       };
-      const titles = panel.querySelectorAll<HTMLElement>("h2 .about-ink-line");
-      const subtitles =
-        panel.querySelectorAll<HTMLElement>("h3 .about-ink-line");
-      const descriptions = panel.querySelectorAll<HTMLElement>(
-        ".about-editorial-description .about-ink-line",
+
+      const titles = Array.from(
+        panel.querySelectorAll<HTMLElement>("h2 .about-ink-line"),
       );
-      animation.to(titles, ink, 0);
-      if (subtitles.length) animation.to(subtitles, ink, 0);
-      animation.to(descriptions, ink, INTRO_MOTION.ink.stagger * 2);
-      return { animation, played: false };
+
+      const subtitles = Array.from(
+        panel.querySelectorAll<HTMLElement>("h3 .about-ink-line"),
+      );
+
+      const descriptions = Array.from(
+        panel.querySelectorAll<HTMLElement>(
+          ".about-editorial-description .about-ink-line",
+        ),
+      );
+
+      if (titles.length) {
+        animation.to(titles, ink, 0);
+      }
+
+      if (subtitles.length) {
+        animation.to(subtitles, ink, 0);
+      }
+
+      if (descriptions.length) {
+        animation.to(descriptions, ink, INTRO_MOTION.ink.stagger * 2);
+      }
+
+      return {
+        animation,
+        played: false,
+      };
     });
+
+    /* =================================
+         ORIGINAL SCROLL SYNCHRONIZATION
+      ================================= */
 
     function syncProgress(progress: number) {
       const position = progress * (chapters.length + 1);
+
       if (position >= INTRO_MOTION.trigger.startProgress && position <= 1.4) {
         playIntro();
       } else if (
@@ -380,23 +405,29 @@ function initializeIntroMotion(section: HTMLElement, intro: HTMLElement) {
       ) {
         resetIntro();
       }
+
       chapters.forEach((chapter, index) => {
         const stop = index + 2;
+
         const arrived = position >= stop - 0.4 && position <= stop + 0.4;
+
         const covered =
           position <= stop - 1 + 0.005 || position >= stop + 1 - 0.005;
+
         if (arrived && !chapter.played) {
           chapter.played = true;
+
           chapter.animation.play();
         } else if (covered && chapter.played) {
           chapter.played = false;
+
           chapter.animation.pause(0);
         }
       });
     }
 
     /* =================================
-         EXISTING CURVED CURTAIN CONTROLLER
+         MASTER SCROLL OBSERVER
       ================================= */
 
     const curtain = ScrollTrigger.getById("ayush-curved-surface");
@@ -406,13 +437,6 @@ function initializeIntroMotion(section: HTMLElement, intro: HTMLElement) {
     let observer: ScrollTrigger;
 
     if (curtain && track) {
-      /* ===============================
-           OVERLAPPING PAGE MODE
-
-           Observe the same scroll range
-           as the existing curved curtain.
-        =============================== */
-
       observer = ScrollTrigger.create({
         id: "ayush-about-progressive-ink",
 
@@ -433,10 +457,6 @@ function initializeIntroMotion(section: HTMLElement, intro: HTMLElement) {
 
       syncProgress(observer.progress);
     } else {
-      /* ===============================
-           NORMAL SCROLL FALLBACK
-        =============================== */
-
       observer = ScrollTrigger.create({
         id: "ayush-about-progressive-ink",
 
@@ -456,7 +476,10 @@ function initializeIntroMotion(section: HTMLElement, intro: HTMLElement) {
       if (observer.isActive || observer.progress === 1) {
         playIntro();
       }
-      chapters.forEach(({ animation }) => animation.progress(1).pause());
+
+      chapters.forEach(({ animation }) => {
+        animation.progress(1).pause();
+      });
     }
 
     /* =================================
@@ -467,7 +490,10 @@ function initializeIntroMotion(section: HTMLElement, intro: HTMLElement) {
       observer.kill();
 
       timeline.kill();
-      chapters.forEach(({ animation }) => animation.kill());
+
+      chapters.forEach(({ animation }) => {
+        animation.kill();
+      });
     };
   });
 
@@ -495,19 +521,17 @@ export default function AboutUs() {
 
   const introRef = useRef<HTMLDivElement>(null);
 
+  /* =====================================
+     COMPONENT INITIALIZATION
+  ===================================== */
+
   useEffect(() => {
     const section = sectionRef.current;
-
     const stage = stageRef.current;
-
     const background = backgroundRef.current;
-
     const video = videoRef.current;
-
     const heading = headingRef.current;
-
     const signature = signatureRef.current;
-
     const intro = introRef.current;
 
     if (
@@ -536,19 +560,15 @@ export default function AboutUs() {
 
     let cleanupIntro: (() => void) | undefined;
 
-    /* =====================================
-       ORIGINAL BACKGROUND VIDEO SETTINGS
-    ===================================== */
+    /* ===================================
+       ORIGINAL BACKGROUND VIDEO
+    =================================== */
 
     video.muted = true;
 
     video.defaultMuted = true;
 
     video.playbackRate = BACKGROUND_VIDEO.playbackSpeed;
-
-    /* =====================================
-       VIDEO PLAYBACK CONTROLLER
-    ===================================== */
 
     const syncVideoPlayback = () => {
       if (
@@ -564,44 +584,33 @@ export default function AboutUs() {
       }
 
       video.play().catch(() => {
-        // Original CSS gradient remains visible.
+        // Existing CSS gradient fallback.
       });
     };
 
-    /* =====================================
-       INITIALIZE ABOUT US ANIMATIONS
-
-       Existing curtain starts first.
-       Progressive Ink starts independently.
-    ===================================== */
+    /* ===================================
+       START ANIMATIONS
+    =================================== */
 
     const startAboutMotion = () => {
       if (cleanupMotion || html.classList.contains("is-loading")) {
         return;
       }
 
-      /* Existing curtain and scroll snap */
-
       cleanupMotion = initializeAboutMotion({
         section,
-
         stage,
-
         background,
-
         headingWords,
-
         signature,
       });
-
-      /* New company introduction animation */
 
       cleanupIntro = initializeIntroMotion(section, intro);
     };
 
-    /* =====================================
-       STOP ABOUT US ANIMATIONS
-    ===================================== */
+    /* ===================================
+       STOP ANIMATIONS
+    =================================== */
 
     const stopAboutMotion = () => {
       cleanupIntro?.();
@@ -613,9 +622,9 @@ export default function AboutUs() {
       cleanupMotion = undefined;
     };
 
-    /* =====================================
+    /* ===================================
        PRELOADER SYNCHRONIZATION
-    ===================================== */
+    =================================== */
 
     const handleIntroComplete = () => {
       startAboutMotion();
@@ -637,17 +646,18 @@ export default function AboutUs() {
 
     introObserver.observe(html, {
       attributes: true,
-
       attributeFilter: ["class"],
     });
 
-    /* =====================================
+    /* ===================================
        SECTION VISIBILITY
-    ===================================== */
+    =================================== */
 
     const visibilityObserver = new IntersectionObserver(
       ([entry]) => {
-        if (!entry) return;
+        if (!entry) {
+          return;
+        }
 
         isVisible = entry.isIntersecting;
 
@@ -659,15 +669,14 @@ export default function AboutUs() {
     );
 
     visibilityObserver.observe(stage);
+
     const coveredObserver = new MutationObserver(syncVideoPlayback);
+
     coveredObserver.observe(stage, {
       attributes: true,
+
       attributeFilter: ["data-about-covered"],
     });
-
-    /* =====================================
-       ACCESSIBILITY AND VISIBILITY
-    ===================================== */
 
     document.addEventListener("visibilitychange", syncVideoPlayback);
 
@@ -677,12 +686,13 @@ export default function AboutUs() {
 
     syncVideoPlayback();
 
-    /* =====================================
-       CLEANUP
-    ===================================== */
+    /* ===================================
+       COMPONENT CLEANUP
+    =================================== */
 
     return () => {
       visibilityObserver.disconnect();
+
       coveredObserver.disconnect();
 
       introObserver.disconnect();
@@ -699,17 +709,19 @@ export default function AboutUs() {
     };
   }, []);
 
+  /* =====================================
+     THREE UNIT ABOUT US STRUCTURE
+  ===================================== */
+
   return (
     <section
       ref={sectionRef}
       className="about-page"
       aria-labelledby="about-heading"
     >
-      <div ref={stageRef} className="about-stage">
-        {/* =================================
-            ORIGINAL ANIMATED BACKGROUND
-        ================================= */}
+      {/* UNIT 01 — ABOUT US */}
 
+      <div ref={stageRef} className="about-stage">
         <div
           ref={backgroundRef}
           className="about-background"
@@ -735,14 +747,8 @@ export default function AboutUs() {
           />
         </div>
 
-        {/* =================================
-            ABOUT US MAIN CONTENT
-        ================================= */}
-
         <div className="about-content">
-          {/* ===============================
-              ORIGINAL ABOUT US HEADING
-          =============================== */}
+          {/* LARGE ABOUT US HEADING */}
 
           <h2
             ref={headingRef}
@@ -759,34 +765,34 @@ export default function AboutUs() {
             </span>
           </h2>
 
-          {/* ===============================
-              QUIET LUXURY
-
-              RIGHT-SIDE COMPANY INTRODUCTION
-          =============================== */}
+          {/* SIGNATURE REVEAL CONTENT */}
 
           <div ref={introRef} className="about-intro">
-            {/* PINK QUOTATION MARK */}
-
             <span className="about-intro-quote" aria-hidden="true">
               “
             </span>
 
-            {/* MAIN COMPANY STATEMENT */}
+            {/* WORD-BY-WORD HEADLINE */}
 
             <h3 className="about-intro-headline">
               {COMPANY_INTRO.headline.map((line, index) => (
-                <span key={index} className="about-ink-line">
-                  {line}{" "}
+                <span key={index} className="about-signature-line">
+                  {line.split(" ").map((word, wordIndex) => (
+                    <span key={wordIndex}>
+                      {wordIndex > 0 ? " " : null}
+
+                      <span className="about-signature-word">{word}</span>
+                    </span>
+                  ))}{" "}
                 </span>
               ))}
             </h3>
 
-            {/* MINIMAL DIVIDER */}
+            {/* DIVIDER */}
 
             <div className="about-intro-divider" aria-hidden="true" />
 
-            {/* COMPANY DESCRIPTION */}
+            {/* SOFT INK DESCRIPTION */}
 
             <p className="about-intro-description">
               {COMPANY_INTRO.description.map((line, index) => (
@@ -808,9 +814,7 @@ export default function AboutUs() {
           </div>
         </div>
 
-        {/* =================================
-            ORIGINAL VERTICAL SIGNATURE
-        ================================= */}
+        {/* ORIGINAL VERTICAL SIGNATURE */}
 
         <aside
           className="about-company-signature"
@@ -822,85 +826,119 @@ export default function AboutUs() {
         </aside>
       </div>
 
+      {/* =================================
+          UNIT 02 — THE FOUNDER
+          ORIGINAL ASYMMETRIC CANVAS
+      ================================= */}
+
       <section
         className="about-editorial-unit about-unit-two"
         aria-labelledby="about-unit-two-title"
       >
         <div className="about-editorial-chapter">
-          <span>02</span> / ABOUT US
+          <span>02</span>
+          {" / "}
+          {FOUNDER_CONTENT.chapter}
         </div>
+
         <div className="about-unit-two-left">
           <h2 id="about-unit-two-title" className="about-unit-two-title">
-            {["Science", "meets", "precision."].map((line) => (
+            {FOUNDER_CONTENT.headline.map((line) => (
               <span key={line} className="about-ink-line">
                 {line}{" "}
               </span>
             ))}
           </h2>
-          <p className="about-editorial-micro">AYUSH / ESTABLISHED EXPERTISE</p>
+
+          <p className="about-editorial-micro">{FOUNDER_CONTENT.micro}</p>
         </div>
+
         <div className="about-unit-two-right">
           <div className="about-editorial-eyebrow">
             <span className="about-editorial-dot" aria-hidden="true" />
-            OUR APPROACH
+
+            {FOUNDER_CONTENT.eyebrow}
           </div>
+
           <h3 className="about-unit-two-statement">
-            <span className="about-ink-line">Purpose in </span>
-            <span className="about-ink-line">every process.</span>
+            {FOUNDER_CONTENT.statement.map((line) => (
+              <span key={line} className="about-ink-line">
+                {line}{" "}
+              </span>
+            ))}
           </h3>
+
           <p className="about-editorial-description">
             <span className="about-ink-line">
-              We bring technical expertise and a methodical approach to airflow
-              visualisation and aseptic process simulation, supporting the
-              pharmaceutical industry's pursuit of quality.
+              {FOUNDER_CONTENT.description}
             </span>
           </p>
+
           <div className="about-editorial-divider" aria-hidden="true" />
+
           <div className="about-editorial-attribution">
             <span className="about-editorial-dot" aria-hidden="true" />
-            FOCUSED ON QUALITY
+
+            {FOUNDER_CONTENT.attribution}
           </div>
         </div>
+
         <footer className="about-editorial-footer">
           <span>AYUSH PHARMA &amp; ENGINEERING</span>
+
           <span>02</span>
         </footer>
       </section>
+
+      {/* =================================
+          UNIT 03 — OUR COMMITMENT
+          ORIGINAL EDITORIAL MONOGRAPH
+      ================================= */}
 
       <section
         className="about-editorial-unit about-unit-three"
         aria-labelledby="about-unit-three-title"
       >
         <div className="about-editorial-chapter">
-          <span>03</span> / ABOUT US
+          <span>03</span>
+          {" / ABOUT US"}
         </div>
+
         <div className="about-unit-three-heading">
           <div className="about-editorial-eyebrow">
             <span className="about-editorial-dot" aria-hidden="true" />
-            OUR COMMITMENT
+
+            {COMMITMENT_CONTENT.eyebrow}
           </div>
+
           <h2 id="about-unit-three-title" className="about-unit-three-title">
-            <span className="about-ink-line">Quality is </span>
+            <span className="about-ink-line">
+              {COMMITMENT_CONTENT.headline[0]}{" "}
+            </span>
+
             <span className="about-ink-line about-editorial-indent">
-              in the details.
+              {COMMITMENT_CONTENT.headline[1]}
             </span>
           </h2>
         </div>
+
         <div className="about-unit-three-lower">
           <div className="about-editorial-tag">
             <span className="about-editorial-dot" aria-hidden="true" />
-            CONSIDERED. CONSISTENT. PRECISE.
+
+            {COMMITMENT_CONTENT.tag}
           </div>
+
           <p className="about-editorial-description">
             <span className="about-ink-line">
-              We approach pharmaceutical validation with technical
-              understanding, practical experience and a commitment to the
-              details that matter.
+              {COMMITMENT_CONTENT.description}
             </span>
           </p>
         </div>
+
         <footer className="about-editorial-footer">
           <span>AYUSH PHARMA &amp; ENGINEERING</span>
+
           <span>OUR COMMITMENT / 03</span>
         </footer>
       </section>
