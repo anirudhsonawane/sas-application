@@ -2,11 +2,18 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ScrollToPlugin } from "gsap/ScrollToPlugin";
 
+import {
+  FOUNDER_MOTION,
+  initializeFounderMotion,
+} from "./aboutFOUNDER/founder-motion";
+
 gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
 
 /* =========================================
    MASTER ANIMATION CONTROLS
 ========================================= */
+
+export const ABOUT_SCROLL_SEGMENTS = 4;
 
 const ABOUT_MOTION = {
   scroll: {
@@ -43,7 +50,6 @@ const ABOUT_MOTION = {
     ease: "power2.out",
   },
 
-  // Signature Reveal — horizontal heading sweep.
   heading: {
     start: 0.48,
     duration: 0.435,
@@ -127,7 +133,8 @@ export function initializeAboutMotion({
 
   const panels: HTMLElement[] = [stage, unitTwo, unitThree];
 
-  const segmentCount = panels.length;
+  const segmentCount = ABOUT_SCROLL_SEGMENTS;
+
   const media = gsap.matchMedia();
 
   media.add("(prefers-reduced-motion: no-preference)", () => {
@@ -152,9 +159,9 @@ export function initializeAboutMotion({
     let pointerHeld = false;
     let touchGesture: TouchGesture | null = null;
 
-    /* =====================================
-       STICKY PAGE STRUCTURE
-    ===================================== */
+    /* =================================
+         STICKY SCROLL STRUCTURE
+      ================================= */
 
     track.style.setProperty(
       "--ayush-scroll-length",
@@ -168,15 +175,21 @@ export function initializeAboutMotion({
 
     track.classList.add("ayush-cascade-ready");
 
-    /* =====================================
-       EXISTING VERTICAL MASK REVEAL
-       UNIT 01 → 02 → 03
-    ===================================== */
+    const founderMotion = initializeFounderMotion(unitTwo);
+
+    /* =================================
+         VERTICAL MASK + SHARED PORTRAIT
+
+         0 = About Us
+         1 = Founder introduction
+         2 = Founder profile
+         3 = Commitment
+      ================================= */
 
     function renderVerticalReveal() {
       const raw = Math.max(
         0,
-        Math.min(panels.length - 1, state.verticalProgress),
+        Math.min(segmentCount - 1, state.verticalProgress),
       );
 
       const nearest = Math.round(raw);
@@ -188,11 +201,19 @@ export function initializeAboutMotion({
           ? nearest
           : raw;
 
-      const lowerIndex = Math.min(panels.length - 2, Math.floor(progress));
+      // Keep the founder panel pinned during
+      // the shared portrait transition.
+
+      const panelProgress =
+        progress <= 1 ? progress : progress <= 2 ? 1 : progress - 1;
+
+      founderMotion.render(clamp(progress - 1));
+
+      const lowerIndex = Math.min(panels.length - 2, Math.floor(panelProgress));
 
       const upperIndex = lowerIndex + 1;
 
-      const revealProgress = clamp(progress - lowerIndex);
+      const revealProgress = clamp(panelProgress - lowerIndex);
 
       const atStart = revealProgress <= 0.00001;
       const atEnd = revealProgress >= 0.99999;
@@ -227,7 +248,7 @@ export function initializeAboutMotion({
         panel.style.pointerEvents = isVisible ? "" : "none";
       });
 
-      const covered = progress >= 0.99999;
+      const covered = panelProgress >= 0.99999;
 
       if (stage.hasAttribute("data-about-covered") !== covered) {
         stage.toggleAttribute("data-about-covered", covered);
@@ -236,9 +257,9 @@ export function initializeAboutMotion({
 
     renderVerticalReveal();
 
-    /* =====================================
-       ORIGINAL CURVED CURTAIN
-    ===================================== */
+    /* =================================
+         ORIGINAL BUBBLE SWIPE
+      ================================= */
 
     const surfaceEase = gsap.parseEase(ABOUT_MOTION.surface.ease);
 
@@ -287,9 +308,9 @@ export function initializeAboutMotion({
 
     renderSurface();
 
-    /* =====================================
-       INITIAL VISUAL STATES
-    ===================================== */
+    /* =================================
+         INITIAL VISUAL STATES
+      ================================= */
 
     gsap.set(background, {
       scale: ABOUT_MOTION.background.initialScale,
@@ -298,9 +319,6 @@ export function initializeAboutMotion({
       transformOrigin: "center center",
       force3D: true,
     });
-
-    // NEW: Signature Reveal.
-    // Keep the heading stationary and reveal it horizontally.
 
     gsap.set(heading, {
       clipPath: "inset(0% 100% 0% 0%)",
@@ -311,9 +329,9 @@ export function initializeAboutMotion({
       autoAlpha: 0,
     });
 
-    /* =====================================
-       MASTER SCROLL TIMELINE
-    ===================================== */
+    /* =================================
+         MASTER SCROLL TIMELINE
+      ================================= */
 
     const timeline = gsap.timeline({
       defaults: {
@@ -331,8 +349,6 @@ export function initializeAboutMotion({
       },
     });
 
-    // Original homepage curtain.
-
     timeline.to(
       state,
       {
@@ -343,8 +359,6 @@ export function initializeAboutMotion({
       },
       0,
     );
-
-    // Original background reveal.
 
     timeline.to(
       background,
@@ -358,8 +372,6 @@ export function initializeAboutMotion({
       0,
     );
 
-    // NEW: Horizontal Signature Reveal of About Us.
-
     timeline.to(
       heading,
       {
@@ -369,8 +381,6 @@ export function initializeAboutMotion({
       },
       ABOUT_MOTION.heading.start,
     );
-
-    // Original vertical company signature.
 
     timeline.to(
       signature,
@@ -383,37 +393,28 @@ export function initializeAboutMotion({
       ABOUT_MOTION.signature.start,
     );
 
-    /* =====================================
-       EXISTING UNIT TRANSITIONS
-    ===================================== */
+    /* =================================
+         FOUR LOGICAL SCROLL SEGMENTS
+      ================================= */
 
     const curtainDuration = timeline.duration();
 
-    timeline.to(
-      state,
-      {
-        verticalProgress: 1,
-        duration: curtainDuration,
-        ease: "none",
-        onUpdate: renderVerticalReveal,
-      },
-      curtainDuration,
-    );
+    for (let index = 1; index < segmentCount; index++) {
+      timeline.to(
+        state,
+        {
+          verticalProgress: index,
+          duration: curtainDuration,
+          ease: "none",
+          onUpdate: renderVerticalReveal,
+        },
+        curtainDuration * index,
+      );
+    }
 
-    timeline.to(
-      state,
-      {
-        verticalProgress: 2,
-        duration: curtainDuration,
-        ease: "none",
-        onUpdate: renderVerticalReveal,
-      },
-      curtainDuration * 2,
-    );
-
-    /* =====================================
-       SINGLE SCROLL CONTROLLER
-    ===================================== */
+    /* =================================
+         SINGLE SCROLL CONTROLLER
+      ================================= */
 
     function isControllerAvailable() {
       return (
@@ -431,7 +432,6 @@ export function initializeAboutMotion({
       const maxScroll = ScrollTrigger.maxScroll(window);
 
       const start = Math.max(0, trigger.start);
-
       const end = Math.min(maxScroll, trigger.end);
 
       if (end <= start) {
@@ -560,9 +560,9 @@ export function initializeAboutMotion({
       activeTween?.kill();
     }
 
-    /* =====================================
-       AUTOMATIC PAGE TRANSITION
-    ===================================== */
+    /* =================================
+         AUTOMATIC PAGE TRANSITION
+      ================================= */
 
     function transitionTo(direction: ScrollDirection) {
       if (scrollTween || !canTransition(direction)) {
@@ -580,7 +580,11 @@ export function initializeAboutMotion({
       const destination = next.position;
 
       const motion =
-        next.segment === 0 ? ABOUT_MOTION.scroll : ABOUT_MOTION.verticalReveal;
+        next.segment === 0
+          ? ABOUT_MOTION.scroll
+          : next.segment === 2
+            ? FOUNDER_MOTION
+            : ABOUT_MOTION.verticalReveal;
 
       const duration =
         direction === 1 ? motion.forwardDuration : motion.reverseDuration;
@@ -613,9 +617,9 @@ export function initializeAboutMotion({
       });
     }
 
-    /* =====================================
-       NESTED SCROLL COMPATIBILITY
-    ===================================== */
+    /* =================================
+         NESTED SCROLL COMPATIBILITY
+      ================================= */
 
     function shouldIgnoreInput(event: Event, direction: ScrollDirection) {
       for (const node of event.composedPath()) {
@@ -666,9 +670,9 @@ export function initializeAboutMotion({
       return false;
     }
 
-    /* =====================================
-       MOUSE AND TRACKPAD
-    ===================================== */
+    /* =================================
+         MOUSE AND TRACKPAD
+      ================================= */
 
     function handleWheel(event: WheelEvent) {
       if (
@@ -730,7 +734,6 @@ export function initializeAboutMotion({
       }
 
       wheelDirection = direction;
-
       wheelTravel += Math.abs(delta);
 
       refreshWheelGesture();
@@ -745,9 +748,9 @@ export function initializeAboutMotion({
       transitionTo(direction);
     }
 
-    /* =====================================
-       MOBILE TOUCH
-    ===================================== */
+    /* =================================
+         MOBILE TOUCH
+      ================================= */
 
     function handleTouchStart(event: TouchEvent) {
       touchGesture = null;
@@ -782,11 +785,7 @@ export function initializeAboutMotion({
 
       const deltaY = touchGesture.startY - touch.clientY;
 
-      if (Math.abs(deltaX) > Math.abs(deltaY)) {
-        return;
-      }
-
-      if (deltaY === 0) {
+      if (Math.abs(deltaX) > Math.abs(deltaY) || deltaY === 0) {
         return;
       }
 
@@ -827,9 +826,9 @@ export function initializeAboutMotion({
       scheduleNativeSettle();
     }
 
-    /* =====================================
-       KEYBOARD ACCESSIBILITY
-    ===================================== */
+    /* =================================
+         KEYBOARD ACCESSIBILITY
+      ================================= */
 
     function handleKeyDown(event: KeyboardEvent) {
       if (
@@ -889,9 +888,9 @@ export function initializeAboutMotion({
       transitionTo(direction);
     }
 
-    /* =====================================
-       NATIVE SCROLL FALLBACK
-    ===================================== */
+    /* =================================
+         NATIVE SCROLL FALLBACK
+      ================================= */
 
     function scheduleNativeSettle() {
       clearSettleTimer();
@@ -935,7 +934,6 @@ export function initializeAboutMotion({
         }
 
         const currentBounds = getScrollBounds();
-
         const currentStops = getStops();
 
         if (!currentBounds || !currentStops) {
@@ -968,9 +966,9 @@ export function initializeAboutMotion({
       scheduleNativeSettle();
     }
 
-    /* =====================================
-       POINTER INTERACTION
-    ===================================== */
+    /* =================================
+         POINTER INTERACTION
+      ================================= */
 
     function handlePointerDown(event: PointerEvent) {
       if (event.pointerType !== "touch") {
@@ -986,9 +984,9 @@ export function initializeAboutMotion({
       scheduleNativeSettle();
     }
 
-    /* =====================================
-       NAVBAR COMPATIBILITY
-    ===================================== */
+    /* =================================
+         NAVBAR COMPATIBILITY
+      ================================= */
 
     function handleNavigationClick(event: MouseEvent) {
       const target = event.target;
@@ -1006,17 +1004,15 @@ export function initializeAboutMotion({
       }
 
       stopTransition();
-
       resetWheelGesture();
     }
 
-    /* =====================================
-       RESIZE AND VISIBILITY
-    ===================================== */
+    /* =================================
+         RESIZE AND VISIBILITY
+      ================================= */
 
     function handleResize() {
       stopTransition();
-
       resetWheelGesture();
 
       touchGesture = null;
@@ -1032,7 +1028,6 @@ export function initializeAboutMotion({
       touchGesture = null;
 
       resetWheelGesture();
-
       clearSettleTimer();
     }
 
@@ -1041,14 +1036,13 @@ export function initializeAboutMotion({
         handleBlur();
       } else {
         ScrollTrigger.update();
-
         scheduleNativeSettle();
       }
     }
 
-    /* =====================================
-       REGISTER EVENT LISTENERS
-    ===================================== */
+    /* =================================
+         REGISTER EVENT LISTENERS
+      ================================= */
 
     window.addEventListener("wheel", handleWheel, {
       passive: false,
@@ -1092,9 +1086,9 @@ export function initializeAboutMotion({
 
     scheduleNativeSettle();
 
-    /* =====================================
-       COMPLETE CLEANUP
-    ===================================== */
+    /* =================================
+         CLEANUP
+      ================================= */
 
     return () => {
       disposed = true;
@@ -1104,6 +1098,8 @@ export function initializeAboutMotion({
       clearSettleTimer();
 
       touchGesture = null;
+
+      founderMotion.destroy();
 
       window.removeEventListener("wheel", handleWheel, true);
 
