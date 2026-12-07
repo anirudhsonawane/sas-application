@@ -38,9 +38,9 @@ const INTRO_MOTION = {
   },
 
   ink: {
-    duration: 1.8,
+    duration: 2.4,
 
-    stagger: 0.16,
+    stagger: 0.12,
 
     ease: "power2.inOut",
   },
@@ -342,12 +342,57 @@ function initializeIntroMotion(section: HTMLElement, intro: HTMLElement) {
          the browser scroll position.
       ================================= */
 
+    // Independent time-based ink timelines for the two editorial units.
+    // They never move the scroll position or add another snap controller.
+    const chapters = Array.from(
+      section.querySelectorAll<HTMLElement>(".about-editorial-unit"),
+    ).map((panel) => {
+      const lines = Array.from(
+        panel.querySelectorAll<HTMLElement>(".about-ink-line"),
+      );
+      gsap.set(lines, { "--ink-progress": "0%" });
+      const animation = gsap.timeline({ paused: true });
+      const ink = {
+        "--ink-progress": "100%",
+        duration: INTRO_MOTION.ink.duration,
+        stagger: INTRO_MOTION.ink.stagger,
+        ease: INTRO_MOTION.ink.ease,
+      };
+      const titles = panel.querySelectorAll<HTMLElement>("h2 .about-ink-line");
+      const subtitles =
+        panel.querySelectorAll<HTMLElement>("h3 .about-ink-line");
+      const descriptions = panel.querySelectorAll<HTMLElement>(
+        ".about-editorial-description .about-ink-line",
+      );
+      animation.to(titles, ink, 0);
+      if (subtitles.length) animation.to(subtitles, ink, 0);
+      animation.to(descriptions, ink, INTRO_MOTION.ink.stagger * 2);
+      return { animation, played: false };
+    });
+
     function syncProgress(progress: number) {
-      if (progress >= INTRO_MOTION.trigger.startProgress) {
+      const position = progress * (chapters.length + 1);
+      if (position >= INTRO_MOTION.trigger.startProgress && position <= 1.4) {
         playIntro();
-      } else if (progress <= INTRO_MOTION.trigger.resetProgress) {
+      } else if (
+        position <= INTRO_MOTION.trigger.resetProgress ||
+        position >= 1.995
+      ) {
         resetIntro();
       }
+      chapters.forEach((chapter, index) => {
+        const stop = index + 2;
+        const arrived = position >= stop - 0.4 && position <= stop + 0.4;
+        const covered =
+          position <= stop - 1 + 0.005 || position >= stop + 1 - 0.005;
+        if (arrived && !chapter.played) {
+          chapter.played = true;
+          chapter.animation.play();
+        } else if (covered && chapter.played) {
+          chapter.played = false;
+          chapter.animation.pause(0);
+        }
+      });
     }
 
     /* =================================
@@ -373,9 +418,9 @@ function initializeIntroMotion(section: HTMLElement, intro: HTMLElement) {
 
         trigger: track,
 
-        start: "top top",
+        start: () => curtain.start,
 
-        end: "bottom bottom",
+        end: () => curtain.end,
 
         onUpdate: (self) => {
           syncProgress(self.progress);
@@ -411,6 +456,7 @@ function initializeIntroMotion(section: HTMLElement, intro: HTMLElement) {
       if (observer.isActive || observer.progress === 1) {
         playIntro();
       }
+      chapters.forEach(({ animation }) => animation.progress(1).pause());
     }
 
     /* =================================
@@ -421,6 +467,7 @@ function initializeIntroMotion(section: HTMLElement, intro: HTMLElement) {
       observer.kill();
 
       timeline.kill();
+      chapters.forEach(({ animation }) => animation.kill());
     };
   });
 
@@ -506,6 +553,7 @@ export default function AboutUs() {
     const syncVideoPlayback = () => {
       if (
         !isVisible ||
+        stage.hasAttribute("data-about-covered") ||
         document.hidden ||
         reducedMotion.matches ||
         html.classList.contains("is-loading")
@@ -611,6 +659,11 @@ export default function AboutUs() {
     );
 
     visibilityObserver.observe(stage);
+    const coveredObserver = new MutationObserver(syncVideoPlayback);
+    coveredObserver.observe(stage, {
+      attributes: true,
+      attributeFilter: ["data-about-covered"],
+    });
 
     /* =====================================
        ACCESSIBILITY AND VISIBILITY
@@ -630,6 +683,7 @@ export default function AboutUs() {
 
     return () => {
       visibilityObserver.disconnect();
+      coveredObserver.disconnect();
 
       introObserver.disconnect();
 
@@ -767,6 +821,89 @@ export default function AboutUs() {
           </span>
         </aside>
       </div>
+
+      <section
+        className="about-editorial-unit about-unit-two"
+        aria-labelledby="about-unit-two-title"
+      >
+        <div className="about-editorial-chapter">
+          <span>02</span> / ABOUT US
+        </div>
+        <div className="about-unit-two-left">
+          <h2 id="about-unit-two-title" className="about-unit-two-title">
+            {["Science", "meets", "precision."].map((line) => (
+              <span key={line} className="about-ink-line">
+                {line}{" "}
+              </span>
+            ))}
+          </h2>
+          <p className="about-editorial-micro">AYUSH / ESTABLISHED EXPERTISE</p>
+        </div>
+        <div className="about-unit-two-right">
+          <div className="about-editorial-eyebrow">
+            <span className="about-editorial-dot" aria-hidden="true" />
+            OUR APPROACH
+          </div>
+          <h3 className="about-unit-two-statement">
+            <span className="about-ink-line">Purpose in </span>
+            <span className="about-ink-line">every process.</span>
+          </h3>
+          <p className="about-editorial-description">
+            <span className="about-ink-line">
+              We bring technical expertise and a methodical approach to airflow
+              visualisation and aseptic process simulation, supporting the
+              pharmaceutical industry's pursuit of quality.
+            </span>
+          </p>
+          <div className="about-editorial-divider" aria-hidden="true" />
+          <div className="about-editorial-attribution">
+            <span className="about-editorial-dot" aria-hidden="true" />
+            FOCUSED ON QUALITY
+          </div>
+        </div>
+        <footer className="about-editorial-footer">
+          <span>AYUSH PHARMA &amp; ENGINEERING</span>
+          <span>02</span>
+        </footer>
+      </section>
+
+      <section
+        className="about-editorial-unit about-unit-three"
+        aria-labelledby="about-unit-three-title"
+      >
+        <div className="about-editorial-chapter">
+          <span>03</span> / ABOUT US
+        </div>
+        <div className="about-unit-three-heading">
+          <div className="about-editorial-eyebrow">
+            <span className="about-editorial-dot" aria-hidden="true" />
+            OUR COMMITMENT
+          </div>
+          <h2 id="about-unit-three-title" className="about-unit-three-title">
+            <span className="about-ink-line">Quality is </span>
+            <span className="about-ink-line about-editorial-indent">
+              in the details.
+            </span>
+          </h2>
+        </div>
+        <div className="about-unit-three-lower">
+          <div className="about-editorial-tag">
+            <span className="about-editorial-dot" aria-hidden="true" />
+            CONSIDERED. CONSISTENT. PRECISE.
+          </div>
+          <p className="about-editorial-description">
+            <span className="about-ink-line">
+              We approach pharmaceutical validation with technical
+              understanding, practical experience and a commitment to the
+              details that matter.
+            </span>
+          </p>
+        </div>
+        <footer className="about-editorial-footer">
+          <span>AYUSH PHARMA &amp; ENGINEERING</span>
+          <span>OUR COMMITMENT / 03</span>
+        </footer>
+      </section>
     </section>
   );
 }

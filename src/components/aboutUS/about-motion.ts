@@ -56,6 +56,15 @@ const ABOUT_MOTION = {
      ORIGINAL CURVED CURTAIN REVEAL
   ===================================== */
 
+  editorialParallax: {
+    forwardDuration: 2.0,
+    reverseDuration: 2.0,
+    ease: "power2.inOut",
+    outgoingTranslate: 28,
+    outgoingScale: 0.955,
+    incomingTranslate: 100,
+  },
+
   surface: {
     amplitude: 0.22,
 
@@ -153,6 +162,7 @@ function clamp(value: number) {
 
 export function initializeAboutMotion({
   section,
+  stage,
   background,
   headingWords,
   signature,
@@ -181,6 +191,16 @@ export function initializeAboutMotion({
      RESPONSIVE GSAP CONTEXT
   ===================================== */
 
+  const unitTwo = section.querySelector<HTMLElement>(".about-unit-two");
+  const unitThree = section.querySelector<HTMLElement>(".about-unit-three");
+
+  if (!unitTwo || !unitThree) {
+    console.warn("AYUSH: About Us Unit 02 or Unit 03 is missing.");
+    return () => {};
+  }
+
+  const panels = [stage, unitTwo, unitThree];
+  const segmentCount = panels.length;
   const media = gsap.matchMedia();
 
   media.add("(prefers-reduced-motion: no-preference)", () => {
@@ -194,6 +214,7 @@ export function initializeAboutMotion({
 
     const state = {
       progress: 0,
+      editorialProgress: 0,
     };
 
     let disposed = false;
@@ -221,10 +242,66 @@ export function initializeAboutMotion({
     track.style.setProperty(
       "--ayush-scroll-length",
 
-      `${config.distance * 100}svh`,
+      `${config.distance * segmentCount * 100}svh`,
     );
 
+    track.style.setProperty(
+      "--ayush-curtain-length",
+      `${config.distance * 100}svh`,
+    );
     track.classList.add("ayush-cascade-ready");
+
+    /* Render each adjacent pair from the same scroll position.
+       The navbar stays on the original landing layer above this section. */
+    function renderEditorial() {
+      const raw = Math.max(
+        0,
+        Math.min(panels.length - 1, state.editorialProgress),
+      );
+      // Browser scroll offsets are pixel-rounded; treat sub-pixel stop errors
+      // as the exact endpoint to avoid a residual sliver of the next panel.
+      const nearest = Math.round(raw);
+      const segmentPixels = Math.max(1, stage.clientHeight * config.distance);
+      const p =
+        Math.abs(raw - nearest) * segmentPixels <= config.tolerance
+          ? nearest
+          : raw;
+      const lowerIndex = Math.min(panels.length - 2, Math.floor(p));
+      const upperIndex = lowerIndex + 1;
+      const v = clamp(p - lowerIndex);
+      const motion = ABOUT_MOTION.editorialParallax;
+      const scale = 1 + (motion.outgoingScale - 1) * v;
+      const atStart = v <= 0.00001;
+      const atEnd = v >= 0.99999;
+
+      section.style.setProperty(
+        "--about-parallax-backdrop",
+        lowerIndex === 0 ? "#1008bd" : "#f0eff9",
+      );
+      panels.forEach((panel, index) => {
+        const isLower = index === lowerIndex;
+        const isUpper = index === upperIndex;
+        const visible = (isLower && !atEnd) || (isUpper && !atStart);
+        panel.style.visibility = visible ? "visible" : "hidden";
+        panel.style.zIndex = String(index + 1);
+        panel.style.transform =
+          isLower && !atStart && !atEnd
+            ? `translate3d(${-motion.outgoingTranslate * v}%, 0, 0) scale(${scale})`
+            : isUpper && !atEnd
+              ? `translate3d(${motion.incomingTranslate * (1 - v)}%, 0, 0)`
+              : "none";
+        panel.style.boxShadow =
+          isUpper && !atStart && !atEnd
+            ? "-18px 0 45px rgba(16, 27, 69, 0.10)"
+            : "none";
+      });
+      const covered = p >= 0.99999;
+      if (stage.hasAttribute("data-about-covered") !== covered) {
+        stage.toggleAttribute("data-about-covered", covered);
+      }
+    }
+
+    renderEditorial();
 
     /* =================================
          ORIGINAL CURTAIN EASING
@@ -442,6 +519,30 @@ export function initializeAboutMotion({
       ABOUT_MOTION.signature.start,
     );
 
+    /* The curtain occupies the first equal-length scroll segment.
+       The next two segments use identical reversible editorial parallax. */
+    const curtainDuration = timeline.duration();
+    timeline.to(
+      state,
+      {
+        editorialProgress: 1,
+        duration: curtainDuration,
+        ease: "none",
+        onUpdate: renderEditorial,
+      },
+      curtainDuration,
+    );
+    timeline.to(
+      state,
+      {
+        editorialProgress: 2,
+        duration: curtainDuration,
+        ease: "none",
+        onUpdate: renderEditorial,
+      },
+      curtainDuration * 2,
+    );
+
     /* =================================
          SINGLE SCROLL CONTROLLER
       ================================= */
@@ -488,6 +589,34 @@ export function initializeAboutMotion({
 
         distance: end - start,
       };
+    }
+
+    function getStops() {
+      const bounds = getScrollBounds();
+      if (!bounds) return null;
+      return Array.from({ length: segmentCount + 1 }, (_, index) =>
+        Math.round(bounds.start + (bounds.distance * index) / segmentCount),
+      );
+    }
+
+    function getDestination(direction: ScrollDirection) {
+      const stops = getStops();
+      if (!stops) return null;
+      const current = window.scrollY;
+      if (direction === 1) {
+        const index = stops.findIndex(
+          (stop) => stop > current + config.tolerance,
+        );
+        return index < 0
+          ? null
+          : { position: stops[index], segment: index - 1 };
+      }
+      for (let index = stops.length - 1; index >= 0; index--) {
+        if (stops[index] < current - config.tolerance) {
+          return { position: stops[index], segment: index };
+        }
+      }
+      return null;
     }
 
     /* =================================
@@ -624,10 +753,13 @@ export function initializeAboutMotion({
 
       clearSettleTimer();
 
-      const destination = direction === 1 ? bounds.end : bounds.start;
-
+      const next = getDestination(direction);
+      if (!next) return;
+      const destination = next.position;
+      const motion =
+        next.segment === 0 ? config : ABOUT_MOTION.editorialParallax;
       const duration =
-        direction === 1 ? config.forwardDuration : config.reverseDuration;
+        direction === 1 ? motion.forwardDuration : motion.reverseDuration;
 
       /* =================================
            GSAP SINGLE SCROLL ANIMATION
@@ -644,7 +776,7 @@ export function initializeAboutMotion({
 
         duration,
 
-        ease: config.ease,
+        ease: motion.ease,
 
         overwrite: "auto",
 
@@ -1015,14 +1147,14 @@ export function initializeAboutMotion({
 
       const current = window.scrollY;
 
-      /* Only settle intermediate positions */
-
+      const stops = getStops();
       if (
-        current <= bounds.start + config.tolerance ||
-        current >= bounds.end - config.tolerance
-      ) {
+        !stops ||
+        current < bounds.start ||
+        current > bounds.end ||
+        stops.some((stop) => Math.abs(stop - current) <= config.tolerance)
+      )
         return;
-      }
 
       settleTimer = window.setTimeout(
         () => {
@@ -1052,11 +1184,13 @@ export function initializeAboutMotion({
             return;
           }
 
-          const progress = clamp(
-            (position - currentBounds.start) / currentBounds.distance,
+          const stops = getStops();
+          if (!stops) return;
+          const nearest = stops.reduce((best, stop) =>
+            Math.abs(stop - position) < Math.abs(best - position) ? stop : best,
           );
-
-          transitionTo(progress >= 0.5 ? 1 : -1);
+          if (Math.abs(nearest - position) <= config.tolerance) return;
+          transitionTo(nearest > position ? 1 : -1);
         },
 
         config.settleDelay,
@@ -1133,6 +1267,7 @@ export function initializeAboutMotion({
       touchGesture = null;
 
       renderSurface();
+      renderEditorial();
 
       scheduleNativeSettle();
     }
@@ -1273,6 +1408,15 @@ export function initializeAboutMotion({
       track.style.removeProperty("--ayush-home-mask");
 
       track.style.removeProperty("--ayush-scroll-length");
+      track.style.removeProperty("--ayush-curtain-length");
+      section.style.removeProperty("--about-parallax-backdrop");
+      panels.forEach((panel) => {
+        panel.style.removeProperty("visibility");
+        panel.style.removeProperty("transform");
+        panel.style.removeProperty("z-index");
+        panel.style.removeProperty("box-shadow");
+      });
+      stage.removeAttribute("data-about-covered");
     };
   });
 
