@@ -1044,6 +1044,16 @@ html.is-loading .about-page {
   --founder-description-size: clamp(15px, min(1.6vw, 2.7svh), 30px);
   --founder-label-size: clamp(9px, 1.05vw, 16px);
 
+  /* NEW — Founder designation controls */
+
+  --founder-designation-size: clamp(9px, 0.85vw, 14px);
+  --founder-designation-spacing: 0.15em;
+  --founder-designation-color: #a4a4a4;
+
+  --founder-designation-top-gap: 0.6vw;
+  --founder-designation-inline-gap: 0.6vw;
+  --founder-designation-dot-size: 6px;
+
   /* Static profile fallback */
 
   --founder-travel: 1;
@@ -1344,10 +1354,9 @@ html.is-loading .about-page {
 }
 
 /* =========================================
-   NEW — FOUNDER ACCENT PUNCTUATION
+   FOUNDER ACCENT PUNCTUATION
 
    ENGINEERING.
-   PURPOSE.
    BELIEF.
 
    Only the full stops use #FF2D55.
@@ -1358,14 +1367,15 @@ html.is-loading .about-page {
 }
 
 /* =========================================
-   FOUNDER NAME
+   FOUNDER IDENTITY
 
    ANAND UTTAM SONAWANE
+   FOUNDER & MANAGING DIRECTOR
 
    Horizontal position: 4.6%
    Vertical position: 76%
-   Font size: 1.50vw
-   Letter spacing: 0.08em
+   Name font size: 1.50vw
+   Name letter spacing: 0.08em
 
    Existing GSAP reveal retained.
 ========================================= */
@@ -1392,6 +1402,8 @@ html.is-loading .about-page {
   transform: translateY(calc(var(--founder-out) * 15%));
 }
 
+/* Founder name */
+
 .founder-cover-index p {
   font-family: var(--about-description-font);
 
@@ -1402,9 +1414,41 @@ html.is-loading .about-page {
 }
 
 /* =========================================
+   NEW — FOUNDER DESIGNATION
+
+   Smaller editorial subtitle underneath
+   the founder's name.
+========================================= */
+
+.founder-cover-designation {
+  display: flex;
+  align-items: center;
+
+  gap: var(--founder-designation-inline-gap);
+
+  margin-top: var(--founder-designation-top-gap);
+
+  font-family: var(--about-font);
+  font-size: var(--founder-designation-size);
+  font-weight: 400;
+
+  letter-spacing: var(--founder-designation-spacing);
+  line-height: 1.4;
+
+  color: var(--founder-designation-color);
+}
+
+/* Small AYUSH accent dot */
+
+.founder-cover-designation .founder-rose-dot {
+  width: var(--founder-designation-dot-size);
+  height: var(--founder-designation-dot-size);
+}
+
+/* =========================================
    REMOVED DECORATIVE ELEMENTS
 
-   Retain only the founder name.
+   Retain founder name and designation.
 ========================================= */
 
 .founder-cover-index .founder-cover-circles,
@@ -1560,7 +1604,7 @@ html.is-loading .about-page {
 }
 
 /* =========================================
-   FOUNDER DESIGNATION
+   FOUNDER DESIGNATION — PROFILE
 ========================================= */
 
 .founder-profile-role {
@@ -1869,6 +1913,14 @@ html.is-loading .about-page {
     --founder-description-size: clamp(13px, min(3.5vw, 2.5svh), 18px);
 
     --founder-label-size: 9px;
+
+    /* Mobile designation controls */
+
+    --founder-designation-size: 8px;
+    --founder-designation-spacing: 0.1em;
+    --founder-designation-top-gap: 5px;
+    --founder-designation-inline-gap: 5px;
+    --founder-designation-dot-size: 4px;
   }
 
   .founder-cover-header,
@@ -2000,9 +2052,7 @@ html.is-loading .about-page {
     --founder-copy-top: 45%;
 
     --founder-title-size: min(8vw, 5svh);
-
     --founder-statement-size: min(5.1vw, 3.7svh);
-
     --founder-description-size: clamp(12px, 3.3vw, 15px);
   }
 

@@ -72,12 +72,12 @@ const FOUNDER_CONTENT = {
 
   eyebrow: "A MESSAGE FROM THE FOUNDER",
 
-  statement: ["Built with purpose.", "Driven by belief."],
+  statement: ["Built with purpose", "Driven by belief."],
 
   description:
     "I believe that true excellence is built through experience, integrity and an unwavering commitment to quality. AYUSH represents a vision to bring precision and reliability to pharmaceutical engineering.",
 
-  attribution: "FOUNDER & MANAGING DIRECTOR",
+  attribution: "FOUNDER",
 };
 
 /* =========================================
@@ -759,14 +759,15 @@ export default function AboutUs() {
           {/* =================================
               RIGHT GRADIENT BAND
 
-              Both full stops use AYUSH accent.
+              Only the final full stop
+              uses AYUSH accent.
           ================================= */}
 
           <div className="founder-cover-band founder-cover-band-right">
             <span>
               BUILT WITH
               <br />
-              PURPOSE<span className="founder-punctuation">.</span>
+              PURPOSE
               <br />
               DRIVEN BY
               <br />
@@ -775,14 +776,21 @@ export default function AboutUs() {
           </div>
 
           {/* =================================
-              FOUNDER NAME ONLY
+              UPDATED — FOUNDER IDENTITY
 
+              Name + designation.
               Existing wrapper retained for
               GSAP entrance synchronization.
           ================================= */}
 
           <div className="founder-cover-index">
             <p>{FOUNDER_CONTENT.name}</p>
+
+            <div className="founder-cover-designation">
+              <span className="founder-rose-dot" aria-hidden="true" />
+
+              {FOUNDER_CONTENT.attribution}
+            </div>
           </div>
 
           {/* Existing bottom-right decoration.
