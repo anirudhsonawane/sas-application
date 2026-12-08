@@ -57,6 +57,8 @@ const COMPANY_INTRO = {
 
 /* =========================================
    UNIT 02 + 03 — FOUNDER
+
+   Updated profile heading and caption.
 ========================================= */
 
 const FOUNDER_CONTENT = {
@@ -66,9 +68,9 @@ const FOUNDER_CONTENT = {
 
   chapter: "THE FOUNDER",
 
-  headline: ["The", "Founder"],
+  headline: ["Our", "Vision"],
 
-  micro: "VISION. PURPOSE. LEGACY.",
+  micro: "ANAND UTTAM SONAWANE",
 
   eyebrow: "A MESSAGE FROM THE FOUNDER",
 
@@ -140,7 +142,9 @@ function initializeIntroMotion(section: HTMLElement, intro: HTMLElement) {
 
     const time = (fraction: number) => fraction * duration;
 
-    /* INITIAL SIGNATURE REVEAL STATES */
+    /* =================================
+         INITIAL SIGNATURE REVEAL STATES
+      ================================= */
 
     gsap.set(headlineWords, {
       yPercent: 75,
@@ -172,7 +176,9 @@ function initializeIntroMotion(section: HTMLElement, intro: HTMLElement) {
       transformOrigin: "center center",
     });
 
-    /* ORIGINAL SIGNATURE REVEAL */
+    /* =================================
+         ORIGINAL SIGNATURE REVEAL
+      ================================= */
 
     const timeline = gsap.timeline({
       paused: true,
@@ -243,7 +249,9 @@ function initializeIntroMotion(section: HTMLElement, intro: HTMLElement) {
       time(0.72),
     );
 
-    /* UNIT 01 PLAYBACK CONTROLLER */
+    /* =================================
+         UNIT 01 PLAYBACK CONTROLLER
+      ================================= */
 
     let hasPlayed = false;
 
@@ -267,7 +275,9 @@ function initializeIntroMotion(section: HTMLElement, intro: HTMLElement) {
       timeline.pause(0);
     }
 
-    /* UNIT 04 — ORIGINAL INK REVEAL */
+    /* =================================
+         UNIT 04 — ORIGINAL INK REVEAL
+      ================================= */
 
     const commitment = section.querySelector<HTMLElement>(".about-unit-three");
 
@@ -324,15 +334,15 @@ function initializeIntroMotion(section: HTMLElement, intro: HTMLElement) {
       }
     }
 
-    /* =====================================
-       SCROLL SYNCHRONIZATION
+    /* =================================
+         SCROLL SYNCHRONIZATION
 
-       0 = Homepage
-       1 = About Us
-       2 = Founder introduction
-       3 = Founder profile
-       4 = Commitment
-    ===================================== */
+         0 = Homepage
+         1 = About Us
+         2 = Founder introduction
+         3 = Founder profile
+         4 = Commitment
+      ================================= */
 
     function syncProgress(progress: number) {
       const position = progress * ABOUT_SCROLL_SEGMENTS;
@@ -364,7 +374,9 @@ function initializeIntroMotion(section: HTMLElement, intro: HTMLElement) {
       }
     }
 
-    /* MASTER SCROLL OBSERVER */
+    /* =================================
+         MASTER SCROLL OBSERVER
+      ================================= */
 
     const curtain = ScrollTrigger.getById("ayush-curved-surface");
 
@@ -430,14 +442,22 @@ function initializeIntroMotion(section: HTMLElement, intro: HTMLElement) {
 
 export default function AboutUs() {
   const sectionRef = useRef<HTMLElement>(null);
+
   const stageRef = useRef<HTMLDivElement>(null);
+
   const backgroundRef = useRef<HTMLDivElement>(null);
+
   const videoRef = useRef<HTMLVideoElement>(null);
+
   const headingRef = useRef<HTMLHeadingElement>(null);
+
   const signatureRef = useRef<HTMLSpanElement>(null);
+
   const introRef = useRef<HTMLDivElement>(null);
 
-  /* INITIALIZATION */
+  /* =====================================
+     INITIALIZATION
+  ===================================== */
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -471,9 +491,12 @@ export default function AboutUs() {
     let isVisible = false;
 
     let cleanupMotion: (() => void) | undefined;
+
     let cleanupIntro: (() => void) | undefined;
 
-    /* EXISTING BACKGROUND VIDEO */
+    /* ===================================
+       EXISTING BACKGROUND VIDEO
+    =================================== */
 
     video.muted = true;
     video.defaultMuted = true;
@@ -498,7 +521,9 @@ export default function AboutUs() {
       });
     };
 
-    /* START AND STOP ANIMATIONS */
+    /* ===================================
+       START AND STOP ANIMATIONS
+    =================================== */
 
     const startAboutMotion = () => {
       if (cleanupMotion || html.classList.contains("is-loading")) {
@@ -524,7 +549,9 @@ export default function AboutUs() {
       cleanupMotion = undefined;
     };
 
-    /* PRELOADER SYNCHRONIZATION */
+    /* ===================================
+       PRELOADER SYNCHRONIZATION
+    =================================== */
 
     const handleIntroComplete = () => {
       startAboutMotion();
@@ -548,7 +575,9 @@ export default function AboutUs() {
       attributeFilter: ["class"],
     });
 
-    /* SECTION VISIBILITY */
+    /* ===================================
+       SECTION VISIBILITY
+    =================================== */
 
     const visibilityObserver = new IntersectionObserver(
       ([entry]) => {
@@ -582,7 +611,9 @@ export default function AboutUs() {
     startAboutMotion();
     syncVideoPlayback();
 
-    /* CLEANUP */
+    /* ===================================
+       CLEANUP
+    =================================== */
 
     return () => {
       visibilityObserver.disconnect();
@@ -719,16 +750,27 @@ export default function AboutUs() {
 
         <div className="founder-photo-panel" aria-hidden="true" />
 
-        {/* UNIT 02 — FOUNDER COVER */}
+        {/* =================================
+            UNIT 02 — FOUNDER COVER
+        ================================= */}
 
         <div className="founder-cover" aria-hidden="true">
-          <div className="founder-cover-header">
+          {/* Upper-left pink dot remains hidden */}
+
+          <div
+            className="founder-cover-header"
+            hidden
+            style={{ display: "none" }}
+            aria-hidden="true"
+          >
             <span className="founder-cover-chapter">
               <span className="founder-rose-dot" />
             </span>
           </div>
 
-          <h2 className="founder-cover-heading" aria-label="About the Founder">
+          {/* Existing oversized heading */}
+
+          <h2 className="founder-cover-heading" aria-label="Meet the Founder">
             <span className="founder-cover-about">MEET</span>
 
             <span className="founder-cover-title">
@@ -741,7 +783,7 @@ export default function AboutUs() {
           {/* =================================
               LEFT GRADIENT BAND
 
-              Full stop uses AYUSH accent.
+              Pink full stop retained.
           ================================= */}
 
           <div className="founder-cover-band founder-cover-band-left">
@@ -752,15 +794,15 @@ export default function AboutUs() {
               <br />
               AYUSH PHARMA &amp;
               <br />
-              ENGINEERING<span className="founder-punctuation">.</span>
+              ENGINEERING
+              <span className="founder-punctuation">.</span>
             </span>
           </div>
 
           {/* =================================
               RIGHT GRADIENT BAND
 
-              Only the final full stop
-              uses AYUSH accent.
+              Only final full stop retained.
           ================================= */}
 
           <div className="founder-cover-band founder-cover-band-right">
@@ -771,16 +813,16 @@ export default function AboutUs() {
               <br />
               DRIVEN BY
               <br />
-              BELIEF<span className="founder-punctuation">.</span>
+              BELIEF
+              <span className="founder-punctuation">.</span>
             </span>
           </div>
 
           {/* =================================
-              UPDATED — FOUNDER IDENTITY
+              FOUNDER IDENTITY
 
-              Name + designation.
-              Existing wrapper retained for
-              GSAP entrance synchronization.
+              Existing name and designation
+              remain unchanged.
           ================================= */}
 
           <div className="founder-cover-index">
@@ -793,12 +835,13 @@ export default function AboutUs() {
             </div>
           </div>
 
-          {/* Existing bottom-right decoration.
-              Hidden through CSS. */}
+          {/* Decorative circles remain hidden */}
 
           <div
             className="founder-cover-circles founder-cover-circles-right"
             aria-hidden="true"
+            hidden
+            style={{ display: "none" }}
           >
             <span />
             <span />
@@ -806,12 +849,17 @@ export default function AboutUs() {
           </div>
         </div>
 
-        {/* SHARED PORTRAIT — SINGLE IMAGE */}
+        {/* =================================
+            SHARED PORTRAIT — SINGLE IMAGE
+
+            Existing portrait transition
+            remains unchanged.
+        ================================= */}
 
         <div className="founder-shared-portrait">
           <img
             src={FOUNDER_CONTENT.image}
-            alt="Founder of AYUSH Pharma and Engineering"
+            alt="Anand Uttam Sonawane, Founder of AYUSH Pharma and Engineering"
             className="founder-portrait-image"
             loading="eager"
             decoding="async"
@@ -819,10 +867,29 @@ export default function AboutUs() {
           />
         </div>
 
-        {/* UNIT 03 — DETAILED PROFILE */}
+        {/* =================================
+            UNIT 03 — UPDATED FOUNDER PROFILE
+
+            Minimal editorial composition.
+        ================================= */}
 
         <div className="founder-profile">
-          <header className="founder-profile-header">
+          {/* =================================
+              REMOVED PROFILE HEADER
+
+              03 / THE FOUNDER
+              AYUSH PHARMA & ENGINEERING
+
+              Hidden wrappers retained for
+              animation compatibility.
+          ================================= */}
+
+          <header
+            className="founder-profile-header"
+            hidden
+            aria-hidden="true"
+            style={{ display: "none" }}
+          >
             <span>
               <span className="founder-rose-dot" />
               03 / THE FOUNDER
@@ -834,19 +901,40 @@ export default function AboutUs() {
           </header>
 
           <div className="founder-profile-content">
-            <div className="founder-profile-role">
+            {/* =================================
+                REMOVED UPPER DESIGNATION
+
+                Pink dot + FOUNDER
+            ================================= */}
+
+            <div
+              className="founder-profile-role"
+              hidden
+              aria-hidden="true"
+              style={{ display: "none" }}
+            >
               <span className="founder-rose-dot" />
 
               {FOUNDER_CONTENT.attribution}
             </div>
 
+            {/* =================================
+                UPDATED MAIN HEADING
+
+                The Visionary
+            ================================= */}
+
             <h2 id="founder-profile-title" className="founder-profile-title">
               {FOUNDER_CONTENT.headline.join(" ")}
             </h2>
 
+            {/* Existing pink quotation mark */}
+
             <div className="founder-profile-quote" aria-hidden="true">
               “
             </div>
+
+            {/* Existing founder statement */}
 
             <h3 className="founder-profile-statement">
               {FOUNDER_CONTENT.statement.map((line) => (
@@ -854,23 +942,56 @@ export default function AboutUs() {
               ))}
             </h3>
 
+            {/* Existing founder description */}
+
             <p className="founder-profile-description">
               {FOUNDER_CONTENT.description}
             </p>
 
+            {/* Existing horizontal divider */}
+
             <div className="founder-profile-divider" aria-hidden="true" />
 
-            <div className="founder-profile-attribution">
+            {/* =================================
+                REMOVED BOTTOM ATTRIBUTION
+
+                Pink dot
+                AYUSH PHARMA & ENGINEERING
+            ================================= */}
+
+            <div
+              className="founder-profile-attribution"
+              hidden
+              aria-hidden="true"
+              style={{ display: "none" }}
+            >
               <span className="founder-rose-dot" />
               AYUSH PHARMA &amp; ENGINEERING
             </div>
           </div>
 
+          {/* =================================
+              UPDATED PORTRAIT CAPTION
+
+              ANAND UTTAM SONAWANE
+          ================================= */}
+
           <div className="founder-portrait-caption">
             {FOUNDER_CONTENT.micro}
           </div>
 
-          <footer className="founder-profile-footer">
+          {/* =================================
+              REMOVED BOTTOM-RIGHT FOOTER
+
+              A MESSAGE FROM THE FOUNDER
+          ================================= */}
+
+          <footer
+            className="founder-profile-footer"
+            hidden
+            aria-hidden="true"
+            style={{ display: "none" }}
+          >
             {FOUNDER_CONTENT.eyebrow}
           </footer>
         </div>
@@ -879,7 +1000,7 @@ export default function AboutUs() {
       {/* =================================
           UNIT 04 — OUR COMMITMENT
 
-          Original class names retained.
+          Existing design retained.
       ================================= */}
 
       <section
