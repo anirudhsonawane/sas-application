@@ -690,11 +690,8 @@ html.is-loading .about-page {
     --about-intro-right: 7%;
 
     --about-intro-heading-size: 4.4vw;
-
     --about-description-size: clamp(14px, 1.7vw, 21px);
-
     --about-attribution-size: clamp(10px, 1.08vw, 14px);
-
     --about-dot-size: 8px;
   }
 }
@@ -794,9 +791,7 @@ html.is-loading .about-page {
     --about-intro-heading-size: min(4.4vw, 7.5vh);
 
     --about-quote-size: min(9vw, 13vh);
-
     --about-quote-height: min(5.5vw, 7.5vh);
-
     --about-quote-bottom-gap: 1.2vh;
 
     --about-description-size: min(1.7vw, 3vh);
@@ -872,7 +867,6 @@ html.is-loading .about-page {
   --editorial-paper: #f6f4ef;
 
   --editorial-description-size: clamp(15px, 1.8vw, 30px);
-
   --editorial-micro-size: clamp(10px, 1.05vw, 17px);
 
   position: relative;
@@ -1008,9 +1002,7 @@ html.is-loading .about-page {
     Impact, "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
 
   --founder-cover-about-size: min(17.8vw, 30svh);
-
   --founder-cover-the-size: min(9vw, 15svh);
-
   --founder-cover-word-size: min(10.2vw, 18svh);
 
   /* Initial portrait position */
@@ -1048,11 +1040,8 @@ html.is-loading .about-page {
   --founder-copy-top: 18%;
 
   --founder-title-size: clamp(40px, min(8.2vw, 14svh), 155px);
-
   --founder-statement-size: clamp(24px, min(3.6vw, 6.2svh), 66px);
-
   --founder-description-size: clamp(15px, min(1.6vw, 2.7svh), 30px);
-
   --founder-label-size: clamp(9px, 1.05vw, 16px);
 
   /* Static profile fallback */
@@ -1355,12 +1344,23 @@ html.is-loading .about-page {
 }
 
 /* =========================================
-   UPDATED — FOUNDER NAME
+   NEW — FOUNDER ACCENT PUNCTUATION
+
+   ENGINEERING.
+   PURPOSE.
+   BELIEF.
+
+   Only the full stops use #FF2D55.
+========================================= */
+
+.founder-cover-band .founder-punctuation {
+  color: var(--founder-rose);
+}
+
+/* =========================================
+   FOUNDER NAME
 
    ANAND UTTAM SONAWANE
-
-   Editorial placement directly beneath
-   the left gradient panel.
 
    Horizontal position: 4.6%
    Vertical position: 76%
@@ -1775,9 +1775,7 @@ html.is-loading .about-page {
     --founder-copy-top: 20%;
 
     --founder-title-size: clamp(38px, 7.5vw, 76px);
-
     --founder-statement-size: clamp(22px, 3.8vw, 40px);
-
     --founder-description-size: clamp(15px, 2vw, 21px);
   }
 

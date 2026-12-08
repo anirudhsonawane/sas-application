@@ -140,9 +140,7 @@ function initializeIntroMotion(section: HTMLElement, intro: HTMLElement) {
 
     const time = (fraction: number) => fraction * duration;
 
-    /* =================================
-         INITIAL SIGNATURE REVEAL STATES
-      ================================= */
+    /* INITIAL SIGNATURE REVEAL STATES */
 
     gsap.set(headlineWords, {
       yPercent: 75,
@@ -174,9 +172,7 @@ function initializeIntroMotion(section: HTMLElement, intro: HTMLElement) {
       transformOrigin: "center center",
     });
 
-    /* =================================
-         ORIGINAL SIGNATURE REVEAL
-      ================================= */
+    /* ORIGINAL SIGNATURE REVEAL */
 
     const timeline = gsap.timeline({
       paused: true,
@@ -247,9 +243,7 @@ function initializeIntroMotion(section: HTMLElement, intro: HTMLElement) {
       time(0.72),
     );
 
-    /* =================================
-         UNIT 01 PLAYBACK CONTROLLER
-      ================================= */
+    /* UNIT 01 PLAYBACK CONTROLLER */
 
     let hasPlayed = false;
 
@@ -273,9 +267,7 @@ function initializeIntroMotion(section: HTMLElement, intro: HTMLElement) {
       timeline.pause(0);
     }
 
-    /* =================================
-         UNIT 04 — ORIGINAL INK REVEAL
-      ================================= */
+    /* UNIT 04 — ORIGINAL INK REVEAL */
 
     const commitment = section.querySelector<HTMLElement>(".about-unit-three");
 
@@ -332,15 +324,15 @@ function initializeIntroMotion(section: HTMLElement, intro: HTMLElement) {
       }
     }
 
-    /* =================================
-         SCROLL SYNCHRONIZATION
+    /* =====================================
+       SCROLL SYNCHRONIZATION
 
-         0 = Homepage
-         1 = About Us
-         2 = Founder introduction
-         3 = Founder profile
-         4 = Commitment
-      ================================= */
+       0 = Homepage
+       1 = About Us
+       2 = Founder introduction
+       3 = Founder profile
+       4 = Commitment
+    ===================================== */
 
     function syncProgress(progress: number) {
       const position = progress * ABOUT_SCROLL_SEGMENTS;
@@ -372,9 +364,7 @@ function initializeIntroMotion(section: HTMLElement, intro: HTMLElement) {
       }
     }
 
-    /* =================================
-         MASTER SCROLL OBSERVER
-      ================================= */
+    /* MASTER SCROLL OBSERVER */
 
     const curtain = ScrollTrigger.getById("ayush-curved-surface");
 
@@ -440,22 +430,14 @@ function initializeIntroMotion(section: HTMLElement, intro: HTMLElement) {
 
 export default function AboutUs() {
   const sectionRef = useRef<HTMLElement>(null);
-
   const stageRef = useRef<HTMLDivElement>(null);
-
   const backgroundRef = useRef<HTMLDivElement>(null);
-
   const videoRef = useRef<HTMLVideoElement>(null);
-
   const headingRef = useRef<HTMLHeadingElement>(null);
-
   const signatureRef = useRef<HTMLSpanElement>(null);
-
   const introRef = useRef<HTMLDivElement>(null);
 
-  /* =====================================
-     INITIALIZATION
-  ===================================== */
+  /* INITIALIZATION */
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -489,12 +471,9 @@ export default function AboutUs() {
     let isVisible = false;
 
     let cleanupMotion: (() => void) | undefined;
-
     let cleanupIntro: (() => void) | undefined;
 
-    /* ===================================
-       EXISTING BACKGROUND VIDEO
-    =================================== */
+    /* EXISTING BACKGROUND VIDEO */
 
     video.muted = true;
     video.defaultMuted = true;
@@ -519,9 +498,7 @@ export default function AboutUs() {
       });
     };
 
-    /* ===================================
-       START AND STOP ANIMATIONS
-    =================================== */
+    /* START AND STOP ANIMATIONS */
 
     const startAboutMotion = () => {
       if (cleanupMotion || html.classList.contains("is-loading")) {
@@ -547,9 +524,7 @@ export default function AboutUs() {
       cleanupMotion = undefined;
     };
 
-    /* ===================================
-       PRELOADER SYNCHRONIZATION
-    =================================== */
+    /* PRELOADER SYNCHRONIZATION */
 
     const handleIntroComplete = () => {
       startAboutMotion();
@@ -573,9 +548,7 @@ export default function AboutUs() {
       attributeFilter: ["class"],
     });
 
-    /* ===================================
-       SECTION VISIBILITY
-    =================================== */
+    /* SECTION VISIBILITY */
 
     const visibilityObserver = new IntersectionObserver(
       ([entry]) => {
@@ -609,9 +582,7 @@ export default function AboutUs() {
     startAboutMotion();
     syncVideoPlayback();
 
-    /* ===================================
-       CLEANUP
-    =================================== */
+    /* CLEANUP */
 
     return () => {
       visibilityObserver.disconnect();
@@ -767,6 +738,12 @@ export default function AboutUs() {
             </span>
           </h2>
 
+          {/* =================================
+              LEFT GRADIENT BAND
+
+              Full stop uses AYUSH accent.
+          ================================= */}
+
           <div className="founder-cover-band founder-cover-band-left">
             <span>
               THE VISION
@@ -775,29 +752,30 @@ export default function AboutUs() {
               <br />
               AYUSH PHARMA &amp;
               <br />
-              ENGINEERING.
+              ENGINEERING<span className="founder-punctuation">.</span>
             </span>
           </div>
+
+          {/* =================================
+              RIGHT GRADIENT BAND
+
+              Both full stops use AYUSH accent.
+          ================================= */}
 
           <div className="founder-cover-band founder-cover-band-right">
             <span>
               BUILT WITH
               <br />
-              PURPOSE.
+              PURPOSE<span className="founder-punctuation">.</span>
               <br />
               DRIVEN BY
               <br />
-              BELIEF.
+              BELIEF<span className="founder-punctuation">.</span>
             </span>
           </div>
 
           {/* =================================
               FOUNDER NAME ONLY
-
-              Removed:
-              - Three circles
-              - White horizontal line
-              - Number 02
 
               Existing wrapper retained for
               GSAP entrance synchronization.
@@ -807,7 +785,8 @@ export default function AboutUs() {
             <p>{FOUNDER_CONTENT.name}</p>
           </div>
 
-          {/* Existing bottom-right decoration */}
+          {/* Existing bottom-right decoration.
+              Hidden through CSS. */}
 
           <div
             className="founder-cover-circles founder-cover-circles-right"
