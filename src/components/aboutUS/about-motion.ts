@@ -8,11 +8,6 @@ import {
   initializeFounderEntrance,
 } from "./aboutFOUNDER/founder-motion";
 
-import {
-  COMPANY_MOTION,
-  initializeCompanyMotion,
-} from "../companyOverview/company-motion";
-
 gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
 
 /* =========================================
@@ -23,29 +18,30 @@ gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
 ========================================= */
 
 /* =========================================
-   SCROLL STRUCTURE
+   UPDATED SCROLL STRUCTURE
 
    0 = Homepage
    1 = About Us
-   2 = Company Review 01
-   3 = Founder Introduction
-   4 = Founder Profile
-   5 = Our Commitment
+   2 = Founder Introduction
+   3 = Founder Profile
+   4 = Our Commitment
+
+   Certification page removed.
 ========================================= */
 
-export const ABOUT_SCROLL_SEGMENTS = 5;
+export const ABOUT_SCROLL_SEGMENTS = 4;
 
 /* =========================================
    MASTER ANIMATION CONTROLS
-
-   Existing timings preserved.
 ========================================= */
 
 const ABOUT_MOTION = {
   scroll: {
     distance: 0.85,
+
     forwardDuration: 2.4,
     reverseDuration: 2.3,
+
     ease: "power2.inOut",
 
     wheelThreshold: 8,
@@ -61,34 +57,43 @@ const ABOUT_MOTION = {
   verticalReveal: {
     forwardDuration: 2.0,
     reverseDuration: 2.0,
+
     ease: "power2.inOut",
   },
 
   surface: {
     amplitude: 0.22,
     mobileAmplitude: 0.12,
+
     segments: 64,
+
     duration: 0.85,
+
     ease: "power1.inOut",
   },
 
   background: {
     initialScale: 1.1,
     initialY: 3,
+
     duration: 0.95,
+
     ease: "power2.out",
   },
 
   heading: {
     start: 0.48,
     duration: 0.435,
+
     ease: "power4.out",
   },
 
   signature: {
     start: 0.65,
     duration: 0.35,
+
     distance: 18,
+
     ease: "power3.out",
   },
 };
@@ -142,22 +147,21 @@ export function initializeAboutMotion({
 
   const homeContent = homepage?.querySelector<HTMLElement>(".landing-content");
 
-  const companyElement = section.querySelector<HTMLElement>(".company-review");
-
   const unitTwo = section.querySelector<HTMLElement>(".about-unit-two");
 
   const unitThree = section.querySelector<HTMLElement>(".about-unit-three");
 
   const heading = headingWords[0]?.closest<HTMLElement>(".about-heading");
 
-  /* VALIDATE REQUIRED ELEMENTS */
+  /* =====================================
+     VALIDATE REQUIRED ELEMENTS
+  ===================================== */
 
   if (
     !trackElement ||
     !homepage ||
     !homeBackground ||
     !homeContent ||
-    !companyElement ||
     !unitTwo ||
     !unitThree ||
     !heading
@@ -168,11 +172,15 @@ export function initializeAboutMotion({
   }
 
   const track: HTMLElement = trackElement;
-  const companyPanel: HTMLElement = companyElement;
 
-  /* PHYSICAL PANELS */
+  /* =====================================
+     PHYSICAL PANELS
 
-  const panels: HTMLElement[] = [stage, companyPanel, unitTwo, unitThree];
+     Founder introduction and profile
+     share the same physical panel.
+  ===================================== */
+
+  const panels: HTMLElement[] = [stage, unitTwo, unitThree];
 
   const segmentCount = ABOUT_SCROLL_SEGMENTS;
 
@@ -180,6 +188,7 @@ export function initializeAboutMotion({
 
   media.add("(prefers-reduced-motion: no-preference)", () => {
     const config = ABOUT_MOTION.scroll;
+
     const html = document.documentElement;
 
     /* =====================================
@@ -251,18 +260,19 @@ export function initializeAboutMotion({
     track.classList.add("ayush-cascade-ready");
 
     /* =====================================
-         EXISTING COMPANY REVIEW CONTROLLER
-      ===================================== */
-
-    const companyMotion = initializeCompanyMotion(companyPanel, stage);
-
-    /* =====================================
          EXISTING FOUNDER CONTROLLERS
       ===================================== */
 
     const founderMotion = initializeFounderMotion(unitTwo);
 
-    const founderEntrance = initializeFounderEntrance(unitTwo, companyPanel);
+    /*
+        Founder entrance now originates
+        directly from the About Us stage.
+
+        Company Review is no longer involved.
+      */
+
+    const founderEntrance = initializeFounderEntrance(unitTwo, stage);
 
     /* =====================================
          PHYSICAL PANEL RENDERER
@@ -270,31 +280,41 @@ export function initializeAboutMotion({
          Logical vertical progress:
 
          0 = About Us
-         1 = Company Review
-         2 = Founder Introduction
-         3 = Founder Profile
-         4 = Commitment
+         1 = Founder Introduction
+         2 = Founder Profile
+         3 = Our Commitment
       ===================================== */
 
-    function renderVerticalReveal(progress: number) {
-      /* SHARED FOUNDER PANEL MAPPING */
+    function renderVerticalReveal(value: number) {
+      const progress = Math.max(0, Math.min(segmentCount - 1, value));
+
+      /* ===================================
+           SHARED FOUNDER PANEL MAPPING
+
+           Founder remains on the same panel
+           during its cover-to-profile motion.
+        =================================== */
 
       const panelProgress =
-        progress <= 2 ? progress : progress <= 3 ? 2 : progress - 1;
+        progress <= 1 ? progress : progress <= 2 ? 1 : progress - 1;
 
-      /* FLOATING DOCUMENT REVEAL */
+      /* ===================================
+           SHARED PORTRAIT TRANSITION
+        =================================== */
 
-      const companyMask = companyMotion.render(clamp(progress));
+      founderMotion.render(clamp(progress - 1));
 
-      /* SHARED PORTRAIT TRANSITION */
+      /* ===================================
+           CINEMATIC PORTRAIT APERTURE
 
-      founderMotion.render(clamp(progress - 2));
+           About Us -> Meet the Founder
+        =================================== */
 
-      /* CINEMATIC PORTRAIT APERTURE */
+      const entranceMask = founderEntrance.render(clamp(progress));
 
-      const entranceMask = founderEntrance.render(clamp(progress - 1));
-
-      /* PHYSICAL PANEL MANAGEMENT */
+      /* ===================================
+           PHYSICAL PANEL MANAGEMENT
+        =================================== */
 
       const lowerIndex = Math.min(panels.length - 2, Math.floor(panelProgress));
 
@@ -329,14 +349,24 @@ export function initializeAboutMotion({
 
         const isRevealing = isUpper && !atStart && !atEnd;
 
+        /* SELECT EXISTING REVEAL TYPE */
+
         let mask = "none";
 
         if (isRevealing) {
           if (index === 1) {
-            mask = companyMask;
-          } else if (index === 2) {
+            /*
+                Founder entrance:
+                Cinematic Portrait Aperture.
+              */
+
             mask = entranceMask;
           } else {
+            /*
+                Commitment:
+                Original vertical mask.
+              */
+
             mask = `inset(${maskTop.toFixed(4)}% 0% 0% 0%)`;
           }
         }
@@ -350,7 +380,9 @@ export function initializeAboutMotion({
         panel.style.pointerEvents = isVisible ? "" : "none";
       });
 
-      /* ABOUT US VIDEO SYNCHRONIZATION */
+      /* ===================================
+           ABOUT US VIDEO SYNCHRONIZATION
+        =================================== */
 
       const covered = panelProgress >= 0.99999;
 
@@ -362,8 +394,8 @@ export function initializeAboutMotion({
     /* =====================================
          HOMEPAGE BUBBLE SWIPE
 
-         Updated with explicit visibility
-         and Safari layer protection.
+         Explicit visibility and Safari
+         layer protection retained.
       ===================================== */
 
     const surfaceEase = gsap.parseEase(ABOUT_MOTION.surface.ease);
@@ -409,11 +441,7 @@ export function initializeAboutMotion({
       track.style.setProperty("--ayush-home-mask", mask);
 
       /* ===================================
-           IMPORTANT BUG FIX
-
-           Do not depend exclusively on
-           clip-path after the homepage
-           has been completely covered.
+           HOMEPAGE GLITCH PROTECTION
         =================================== */
 
       homeLayers.forEach((layer) => {
@@ -458,10 +486,6 @@ export function initializeAboutMotion({
 
     /* =====================================
          PAUSED VISUAL TIMELINE
-
-         Unlike the previous scrubbed master
-         timeline, this timeline receives
-         progress directly from scrollY.
       ===================================== */
 
     const homeTimeline = gsap.timeline({
@@ -472,7 +496,9 @@ export function initializeAboutMotion({
       },
     });
 
-    /* ORIGINAL BACKGROUND REVEAL */
+    /* =====================================
+         ORIGINAL BACKGROUND REVEAL
+      ===================================== */
 
     homeTimeline.to(
       background,
@@ -480,7 +506,6 @@ export function initializeAboutMotion({
         scale: 1,
 
         y: 0,
-
         yPercent: 0,
 
         duration: ABOUT_MOTION.background.duration,
@@ -490,7 +515,9 @@ export function initializeAboutMotion({
       0,
     );
 
-    /* ORIGINAL ABOUT US HEADING */
+    /* =====================================
+         ORIGINAL ABOUT US HEADING
+      ===================================== */
 
     homeTimeline.to(
       heading,
@@ -504,7 +531,9 @@ export function initializeAboutMotion({
       ABOUT_MOTION.heading.start,
     );
 
-    /* ORIGINAL COMPANY SIGNATURE */
+    /* =====================================
+         ORIGINAL COMPANY SIGNATURE
+      ===================================== */
 
     homeTimeline.to(
       signature,
@@ -523,7 +552,7 @@ export function initializeAboutMotion({
     /* =====================================
          SCROLL STATE SYNCHRONIZATION
 
-         window.scrollY is the single
+         window.scrollY remains the single
          source of truth.
       ===================================== */
 
@@ -560,7 +589,7 @@ export function initializeAboutMotion({
 
       lastLogicalPosition = logical;
 
-      /* HOMEPAGE → ABOUT US */
+      /* HOMEPAGE -> ABOUT US */
 
       const firstSegment = clamp(logical);
 
@@ -568,7 +597,7 @@ export function initializeAboutMotion({
 
       renderSurface(clamp(firstSegment / ABOUT_MOTION.surface.duration));
 
-      /* ABOUT US → REMAINING SECTIONS */
+      /* ABOUT US -> FOUNDER -> COMMITMENT */
 
       renderVerticalReveal(Math.max(0, logical - 1));
     }
@@ -576,8 +605,8 @@ export function initializeAboutMotion({
     /* =====================================
          MASTER SCROLLTRIGGER
 
-         Original ID retained for
-         existing progressive ink animation.
+         Original ID retained for progressive
+         ink and signature synchronization.
       ===================================== */
 
     master = ScrollTrigger.create({
@@ -804,18 +833,30 @@ export function initializeAboutMotion({
 
       const destination = next.position;
 
-      /* ORIGINAL INDEPENDENT TIMINGS */
+      /* ===================================
+           UPDATED ANIMATION SEGMENTS
+
+           Segment 0:
+           Homepage -> About Us
+
+           Segment 1:
+           About Us -> Founder Introduction
+
+           Segment 2:
+           Founder Introduction -> Profile
+
+           Segment 3:
+           Founder Profile -> Commitment
+        =================================== */
 
       const motion =
         next.segment === 0
           ? ABOUT_MOTION.scroll
           : next.segment === 1
-            ? COMPANY_MOTION
+            ? FOUNDER_MOTION.entrance
             : next.segment === 2
-              ? FOUNDER_MOTION.entrance
-              : next.segment === 3
-                ? FOUNDER_MOTION
-                : ABOUT_MOTION.verticalReveal;
+              ? FOUNDER_MOTION
+              : ABOUT_MOTION.verticalReveal;
 
       const duration =
         direction === 1 ? motion.forwardDuration : motion.reverseDuration;
@@ -833,7 +874,7 @@ export function initializeAboutMotion({
 
         overwrite: "auto",
 
-        /* SYNCHRONIZE EVERY ANIMATION FRAME */
+        /* SYNCHRONIZE EVERY FRAME */
 
         onUpdate: () => {
           ScrollTrigger.update();
@@ -1113,11 +1154,13 @@ export function initializeAboutMotion({
         case "ArrowDown":
         case "PageDown":
           direction = 1;
+
           break;
 
         case "ArrowUp":
         case "PageUp":
           direction = -1;
+
           break;
 
         case " ":
@@ -1232,9 +1275,6 @@ export function initializeAboutMotion({
 
     /* =====================================
          NATIVE SCROLL SYNCHRONIZATION
-
-         Always synchronize actual scrollY,
-         including scrollbar dragging.
       ===================================== */
 
     function handleNativeScroll() {
@@ -1292,7 +1332,7 @@ export function initializeAboutMotion({
     }
 
     /* =====================================
-         NEW — SCROLL STATE RECOVERY SYSTEM
+         SCROLL STATE RECOVERY SYSTEM
       ===================================== */
 
     function cancelRecovery() {
@@ -1305,8 +1345,6 @@ export function initializeAboutMotion({
 
     /* =====================================
          SAFELY SUSPEND THE CONTROLLER
-
-         Clear stale tweens and gesture locks.
       ===================================== */
 
     function suspendController() {
@@ -1328,8 +1366,8 @@ export function initializeAboutMotion({
          - Browser tab inactivity
          - Returning to the website
          - Safari page restoration
-         - Window resize
-         - Interrupted scroll transitions
+         - Window resizing
+         - Interrupted transitions
       ===================================== */
 
     function recoverController() {
@@ -1346,7 +1384,7 @@ export function initializeAboutMotion({
           return;
         }
 
-        /* RECALCULATE SCROLL BOUNDARIES */
+        /* RECALCULATE BOUNDARIES */
 
         ScrollTrigger.refresh();
 
@@ -1354,7 +1392,7 @@ export function initializeAboutMotion({
 
         ScrollTrigger.update();
 
-        /* FORCE CORRECT VISUAL STATE */
+        /* RESTORE CORRECT VISUAL STATE */
 
         syncFromScroll(true);
 
@@ -1390,7 +1428,6 @@ export function initializeAboutMotion({
 
     window.addEventListener("wheel", handleWheel, {
       passive: false,
-
       capture: true,
     });
 
@@ -1400,7 +1437,6 @@ export function initializeAboutMotion({
 
     window.addEventListener("touchmove", handleTouchMove, {
       passive: false,
-
       capture: true,
     });
 
@@ -1433,7 +1469,7 @@ export function initializeAboutMotion({
     window.addEventListener("click", handleNavigationClick, true);
 
     /* =====================================
-         NEW RECOVERY EVENT LISTENERS
+         RECOVERY EVENT LISTENERS
       ===================================== */
 
     window.addEventListener("resize", recoverController, {
@@ -1464,9 +1500,6 @@ export function initializeAboutMotion({
 
     /* =====================================
          COMPLETE CONTROLLER CLEANUP
-
-         Prevent duplicate listeners,
-         stale tweens and orphaned styles.
       ===================================== */
 
     return () => {
@@ -1480,13 +1513,11 @@ export function initializeAboutMotion({
 
       homeTimeline.kill();
 
-      /* CLEANUP EXISTING MODULES */
+      /* CLEANUP FOUNDER MODULES */
 
       founderEntrance.destroy();
 
       founderMotion.destroy();
-
-      companyMotion.destroy();
 
       /* REMOVE EVENT LISTENERS */
 
@@ -1524,7 +1555,9 @@ export function initializeAboutMotion({
 
       document.removeEventListener("visibilitychange", handleVisibility);
 
-      /* RESTORE ORIGINAL PAGE STRUCTURE */
+      /* ===================================
+           RESTORE ORIGINAL PAGE STRUCTURE
+        =================================== */
 
       track.classList.remove("ayush-cascade-ready");
 
@@ -1536,7 +1569,9 @@ export function initializeAboutMotion({
 
       section.style.removeProperty("--about-parallax-backdrop");
 
-      /* RESTORE EDITORIAL PANELS */
+      /* ===================================
+           RESTORE EDITORIAL PANELS
+        =================================== */
 
       panels.forEach((panel) => {
         panel.style.removeProperty("visibility");
@@ -1556,7 +1591,9 @@ export function initializeAboutMotion({
         panel.style.removeProperty("pointer-events");
       });
 
-      /* RESTORE ORIGINAL HOMEPAGE STYLES */
+      /* ===================================
+           RESTORE ORIGINAL HOMEPAGE STYLES
+        =================================== */
 
       homeLayers.forEach((layer, index) => {
         originalHomeStyles[index].forEach(({ property, value, priority }) => {

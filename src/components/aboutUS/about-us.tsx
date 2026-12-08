@@ -1,12 +1,7 @@
 import { useEffect, useRef } from "react";
-
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-
 import { ABOUT_SCROLL_SEGMENTS, initializeAboutMotion } from "./about-motion";
-
-import CompanyOverview from "../companyOverview/company-overview";
-
 import "./aboutUS.css";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -760,8 +755,6 @@ export default function AboutUs() {
           NEW CERTIFICATION GALLERY
           FLOATING DOCUMENT REVEAL
       ================================= */}
-
-      <CompanyOverview />
 
       {/* =================================
           UNIT 03 + 04 — SHARED FOUNDER
