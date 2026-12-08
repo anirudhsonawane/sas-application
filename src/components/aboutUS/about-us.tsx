@@ -62,6 +62,8 @@ const COMPANY_INTRO = {
 const FOUNDER_CONTENT = {
   image: "/assets/images/founder.png",
 
+  name: "ANAND UTTAM SONAWANE",
+
   chapter: "THE FOUNDER",
 
   headline: ["The", "Founder"],
@@ -178,6 +180,7 @@ function initializeIntroMotion(section: HTMLElement, intro: HTMLElement) {
 
     const timeline = gsap.timeline({
       paused: true,
+
       defaults: {
         ease,
         overwrite: "auto",
@@ -280,6 +283,7 @@ function initializeIntroMotion(section: HTMLElement, intro: HTMLElement) {
 
     const commitmentAnimation = gsap.timeline({
       paused: true,
+
       defaults: {
         overwrite: "auto",
       },
@@ -594,6 +598,7 @@ export default function AboutUs() {
 
     coveredObserver.observe(stage, {
       attributes: true,
+
       attributeFilter: ["data-about-covered"],
     });
 
@@ -749,16 +754,11 @@ export default function AboutUs() {
           <div className="founder-cover-header">
             <span className="founder-cover-chapter">
               <span className="founder-rose-dot" />
-              02 / LEADERSHIP
-            </span>
-
-            <span className="founder-cover-company">
-              AYUSH PHARMA &amp; ENGINEERING
             </span>
           </div>
 
           <h2 className="founder-cover-heading" aria-label="About the Founder">
-            <span className="founder-cover-about">ABOUT</span>
+            <span className="founder-cover-about">MEET</span>
 
             <span className="founder-cover-title">
               <span className="founder-cover-the">THE</span>
@@ -773,7 +773,9 @@ export default function AboutUs() {
               <br />
               BEHIND
               <br />
-              AYUSH
+              AYUSH PHARMA &amp;
+              <br />
+              ENGINEERING.
             </span>
           </div>
 
@@ -789,25 +791,23 @@ export default function AboutUs() {
             </span>
           </div>
 
+          {/* =================================
+              FOUNDER NAME ONLY
+
+              Removed:
+              - Three circles
+              - White horizontal line
+              - Number 02
+
+              Existing wrapper retained for
+              GSAP entrance synchronization.
+          ================================= */}
+
           <div className="founder-cover-index">
-            <div className="founder-cover-circles" aria-hidden="true">
-              <span />
-              <span />
-              <span />
-            </div>
-
-            <span className="founder-cover-index-line" />
-
-            <strong>02</strong>
-
-            <p>
-              OUR
-              <br />
-              LEADERSHIP
-              <br />
-              STORY
-            </p>
+            <p>{FOUNDER_CONTENT.name}</p>
           </div>
+
+          {/* Existing bottom-right decoration */}
 
           <div
             className="founder-cover-circles founder-cover-circles-right"

@@ -1018,7 +1018,7 @@ html.is-loading .about-page {
   /* Initial portrait position */
 
   --founder-cover-x: 50%;
-  --founder-cover-top: 3%;
+  --founder-cover-top: 3.5%;
   --founder-cover-width: 58%;
   --founder-cover-height: 97%;
 
@@ -1034,7 +1034,12 @@ html.is-loading .about-page {
   --founder-image-brightness: 1;
   --founder-image-contrast: 1;
 
-  --founder-panel-color: #e7e7ee;
+  --founder-panel-color: radial-gradient(
+    ellipse at 45% 20%,
+    #faf9f5 0%,
+    #e4e0d9 55%,
+    #bcb8b0 100%
+  );
 
   /* Profile content position */
 
@@ -1350,7 +1355,15 @@ html.is-loading .about-page {
 }
 
 /* =========================================
-   COVER MICRO DETAILS
+   FOUNDER NAME
+
+   ANAND UTTAM SONAWANE
+
+   The original wrapper is retained
+   for the existing GSAP animation.
+
+   Number 02, horizontal line and
+   bottom-left circles are removed.
 ========================================= */
 
 .founder-cover-index {
@@ -1374,17 +1387,6 @@ html.is-loading .about-page {
   transform: translateY(calc(var(--founder-out) * 15%));
 }
 
-.founder-cover-index strong {
-  font-family: var(--about-font);
-  font-size: clamp(28px, 4vw, 70px);
-  font-weight: 400;
-
-  line-height: 1;
-  letter-spacing: -0.05em;
-
-  margin-bottom: 0.65vw;
-}
-
 .founder-cover-index p {
   font-family: var(--about-description-font);
   font-size: var(--founder-label-size);
@@ -1392,18 +1394,9 @@ html.is-loading .about-page {
   line-height: 1.4;
 }
 
-.founder-cover-index-line {
-  display: block;
-
-  width: 3.5vw;
-  height: 0.6vw;
-
-  min-height: 3px;
-
-  margin: 2vw 0 1.2vw;
-
-  background: #ffffff;
-}
+/* =========================================
+   EXISTING BOTTOM-RIGHT DECORATION
+========================================= */
 
 .founder-cover-circles {
   display: flex;
@@ -1548,6 +1541,8 @@ html.is-loading .about-page {
 
 /* =========================================
    PROFILE CONTENT
+
+   Internal scrolling remains disabled.
 ========================================= */
 
 .founder-profile-content {
@@ -1564,10 +1559,7 @@ html.is-loading .about-page {
 
   min-width: 0;
 
-  overflow-x: hidden;
-  overflow-y: auto;
-
-  scrollbar-width: thin;
+  overflow: clip;
 
   pointer-events: auto;
 }
@@ -1935,24 +1927,18 @@ html.is-loading .about-page {
     min-height: 16%;
   }
 
+  /* Founder name */
+
   .founder-cover-index {
     left: 5%;
     bottom: 5%;
   }
 
-  .founder-cover-index strong {
-    font-size: 7vw;
-  }
-
-  .founder-cover-index-line {
-    width: 8vw;
-
-    margin: 4vw 0 2vw;
-  }
-
   .founder-cover-index p {
     font-size: 9px;
   }
+
+  /* Existing right-side circles */
 
   .founder-cover-circles {
     gap: 1.5vw;
