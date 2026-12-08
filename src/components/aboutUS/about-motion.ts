@@ -8,13 +8,29 @@ import {
   initializeFounderEntrance,
 } from "./aboutFOUNDER/founder-motion";
 
+import {
+  COMPANY_MOTION,
+  initializeCompanyMotion,
+} from "../companyOverview/company-motion";
+
 gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
 
 /* =========================================
-   MASTER ANIMATION CONTROLS
+   MASTER SCROLL STRUCTURE
+
+   0 = Homepage
+   1 = About Us
+   2 = Company Review 01
+   3 = Founder Introduction
+   4 = Founder Profile
+   5 = Our Commitment
 ========================================= */
 
-export const ABOUT_SCROLL_SEGMENTS = 4;
+export const ABOUT_SCROLL_SEGMENTS = 5;
+
+/* =========================================
+   ORIGINAL ANIMATION CONTROLS
+========================================= */
 
 const ABOUT_MOTION = {
   scroll: {
@@ -110,21 +126,22 @@ export function initializeAboutMotion({
 
   const homeContent = homepage?.querySelector<HTMLElement>(".landing-content");
 
+  const companyElement = section.querySelector<HTMLElement>(".company-review");
+
   const unitTwo = section.querySelector<HTMLElement>(".about-unit-two");
 
   const unitThree = section.querySelector<HTMLElement>(".about-unit-three");
 
   const heading = headingWords[0]?.closest<HTMLElement>(".about-heading");
 
-  /* =====================================
-     VALIDATE REQUIRED ELEMENTS
-  ===================================== */
+  /* VALIDATE REQUIRED ELEMENTS */
 
   if (
     !trackElement ||
     !homepage ||
     !homeBackground ||
     !homeContent ||
+    !companyElement ||
     !unitTwo ||
     !unitThree ||
     !heading
@@ -134,9 +151,18 @@ export function initializeAboutMotion({
     return () => {};
   }
 
-  const track = trackElement;
+  const track: HTMLElement = trackElement;
 
-  const panels: HTMLElement[] = [stage, unitTwo, unitThree];
+  const companyPanel: HTMLElement = companyElement;
+
+  /* =====================================
+     UPDATED PHYSICAL PANELS
+
+     Founder Introduction and Profile
+     continue sharing one physical panel.
+  ===================================== */
+
+  const panels: HTMLElement[] = [stage, companyPanel, unitTwo, unitThree];
 
   const segmentCount = ABOUT_SCROLL_SEGMENTS;
 
@@ -185,27 +211,35 @@ export function initializeAboutMotion({
     track.classList.add("ayush-cascade-ready");
 
     /* =================================
-         FOUNDER ANIMATION CONTROLLERS
+         COMPANY REVIEW ANIMATION
+      ================================= */
+
+    const companyMotion = initializeCompanyMotion(companyPanel, stage);
+
+    /* =================================
+         EXISTING FOUNDER CONTROLLERS
       ================================= */
 
     const founderMotion = initializeFounderMotion(unitTwo);
 
-    const founderEntrance = initializeFounderEntrance(unitTwo, stage);
+    /*
+        The original founder aperture
+        now transitions from Company Review
+        instead of directly from About Us.
+      */
+
+    const founderEntrance = initializeFounderEntrance(unitTwo, companyPanel);
 
     /* =================================
          MASTER PANEL REVEAL
 
-         Progress 0:
-         About Us
+         Vertical progress:
 
-         Progress 1:
-         Founder Introduction
-
-         Progress 2:
-         Founder Profile
-
-         Progress 3:
-         Commitment
+         0 = About Us
+         1 = Company Review
+         2 = Founder Introduction
+         3 = Founder Profile
+         4 = Commitment
       ================================= */
 
     function renderVerticalReveal() {
@@ -223,34 +257,37 @@ export function initializeAboutMotion({
           ? nearest
           : raw;
 
-      /* ===============================
-           PIN THE SHARED FOUNDER PANEL
-        =============================== */
+      /* =================================
+           SHARED FOUNDER PANEL MAPPING
+
+           The founder remains pinned during
+           its cover-to-profile transition.
+        ================================= */
 
       const panelProgress =
-        progress <= 1 ? progress : progress <= 2 ? 1 : progress - 1;
+        progress <= 2 ? progress : progress <= 3 ? 2 : progress - 1;
 
-      /* ===============================
-           EXISTING SHARED PORTRAIT
+      /* =================================
+           NEW COMPANY REVIEW REVEAL
+        ================================= */
 
-           Only active between the
-           founder cover and profile.
-        =============================== */
+      const companyMask = companyMotion.render(clamp(progress));
 
-      founderMotion.render(clamp(progress - 1));
+      /* =================================
+           ORIGINAL SHARED PORTRAIT
+        ================================= */
 
-      /* ===============================
-           NEW CINEMATIC APERTURE
+      founderMotion.render(clamp(progress - 2));
 
-           Only active between
-           About Us and Founder.
-        =============================== */
+      /* =================================
+           ORIGINAL CINEMATIC APERTURE
+        ================================= */
 
-      const entranceMask = founderEntrance.render(clamp(progress));
+      const entranceMask = founderEntrance.render(clamp(progress - 1));
 
-      /* ===============================
+      /* =================================
            PHYSICAL PANEL MANAGEMENT
-        =============================== */
+        ================================= */
 
       const lowerIndex = Math.min(panels.length - 2, Math.floor(panelProgress));
 
@@ -281,21 +318,30 @@ export function initializeAboutMotion({
 
         const isRevealing = isUpper && !atStart && !atEnd;
 
-        /* =============================
-             SELECT REVEAL TYPE
+        /* =================================
+             SELECT INDEPENDENT REVEAL TYPE
+
+             Company:
+             Floating Document Reveal
 
              Founder:
-             Horizontal center aperture.
+             Cinematic Portrait Aperture
 
              Commitment:
-             Original vertical mask.
-          ============================= */
+             Original Vertical Mask
+          ================================= */
 
-        const mask = isRevealing
-          ? index === 1
-            ? entranceMask
-            : `inset(${maskTop.toFixed(4)}% 0% 0% 0%)`
-          : "none";
+        let mask = "none";
+
+        if (isRevealing) {
+          if (index === 1) {
+            mask = companyMask;
+          } else if (index === 2) {
+            mask = entranceMask;
+          } else {
+            mask = `inset(${maskTop.toFixed(4)}% 0% 0% 0%)`;
+          }
+        }
 
         panel.style.clipPath = mask;
 
@@ -306,9 +352,9 @@ export function initializeAboutMotion({
         panel.style.pointerEvents = isVisible ? "" : "none";
       });
 
-      /* ===============================
+      /* =================================
            EXISTING VIDEO SYNCHRONIZATION
-        =============================== */
+        ================================= */
 
       const covered = panelProgress >= 0.99999;
 
@@ -377,13 +423,9 @@ export function initializeAboutMotion({
 
     gsap.set(background, {
       scale: ABOUT_MOTION.background.initialScale,
-
       y: 0,
-
       yPercent: ABOUT_MOTION.background.initialY,
-
       transformOrigin: "center center",
-
       force3D: true,
     });
 
@@ -407,110 +449,84 @@ export function initializeAboutMotion({
 
       scrollTrigger: {
         id: "ayush-curved-surface",
-
         trigger: track,
-
         start: "top top",
-
         end: "clamp(bottom bottom)",
-
         scrub: true,
-
         invalidateOnRefresh: true,
-
         markers: config.markers,
       },
     });
 
-    /* =================================
-         ORIGINAL HOMEPAGE CURTAIN
-      ================================= */
+    /* ORIGINAL HOMEPAGE CURTAIN */
 
     timeline.to(
       state,
       {
         progress: 1,
-
         duration: ABOUT_MOTION.surface.duration,
-
         ease: "none",
-
         onUpdate: renderSurface,
       },
       0,
     );
 
-    /* =================================
-         ORIGINAL BACKGROUND REVEAL
-      ================================= */
+    /* ORIGINAL BACKGROUND REVEAL */
 
     timeline.to(
       background,
       {
         scale: 1,
-
         y: 0,
-
         yPercent: 0,
-
         duration: ABOUT_MOTION.background.duration,
-
         ease: ABOUT_MOTION.background.ease,
       },
       0,
     );
 
-    /* =================================
-         ORIGINAL SIGNATURE REVEAL
-      ================================= */
+    /* ORIGINAL ABOUT US HEADING */
 
     timeline.to(
       heading,
       {
         clipPath: "inset(0% 0% 0% 0%)",
-
         duration: ABOUT_MOTION.heading.duration,
-
         ease: ABOUT_MOTION.heading.ease,
       },
       ABOUT_MOTION.heading.start,
     );
 
-    /* =================================
-         ORIGINAL COMPANY SIGNATURE
-      ================================= */
+    /* ORIGINAL COMPANY SIGNATURE */
 
     timeline.to(
       signature,
       {
         y: 0,
-
         autoAlpha: 1,
-
         duration: ABOUT_MOTION.signature.duration,
-
         ease: ABOUT_MOTION.signature.ease,
       },
       ABOUT_MOTION.signature.start,
     );
 
     /* =================================
-         FOUR LOGICAL SCROLL SEGMENTS
+         FIVE LOGICAL SCROLL SEGMENTS
 
          Segment 0:
          Homepage -> About Us
 
          Segment 1:
-         About Us -> Founder
-         Cinematic Portrait Aperture
+         About Us -> Company Review
 
          Segment 2:
-         Founder -> Profile
-         Shared Portrait Transition
+         Company Review -> Founder
 
          Segment 3:
-         Profile -> Commitment
-         Original Vertical Reveal
+         Founder -> Founder Profile
+
+         Segment 4:
+         Founder Profile -> Commitment
       ================================= */
 
     const curtainDuration = timeline.duration();
@@ -520,11 +536,8 @@ export function initializeAboutMotion({
         state,
         {
           verticalProgress: index,
-
           duration: curtainDuration,
-
           ease: "none",
-
           onUpdate: renderVerticalReveal,
         },
         curtainDuration * index,
@@ -586,7 +599,7 @@ export function initializeAboutMotion({
     }
 
     /* =================================
-         FIND NEXT SCROLL DESTINATION
+         NEXT SCROLL DESTINATION
       ================================= */
 
     function getDestination(direction: ScrollDirection) {
@@ -659,7 +672,7 @@ export function initializeAboutMotion({
     }
 
     /* =================================
-         SCROLL BUFFER MANAGEMENT
+         ORIGINAL SCROLL BUFFER
       ================================= */
 
     function clearSettleTimer() {
@@ -725,30 +738,20 @@ export function initializeAboutMotion({
 
       const destination = next.position;
 
-      /* ===============================
+      /* =================================
            INDEPENDENT ANIMATION TIMINGS
-
-           Segment 0:
-           Original Bubble Swipe
-
-           Segment 1:
-           New Cinematic Aperture
-
-           Segment 2:
-           Shared Portrait Transition
-
-           Segment 3:
-           Original Vertical Mask
-        =============================== */
+        ================================= */
 
       const motion =
         next.segment === 0
           ? ABOUT_MOTION.scroll
           : next.segment === 1
-            ? FOUNDER_MOTION.entrance
+            ? COMPANY_MOTION
             : next.segment === 2
-              ? FOUNDER_MOTION
-              : ABOUT_MOTION.verticalReveal;
+              ? FOUNDER_MOTION.entrance
+              : next.segment === 3
+                ? FOUNDER_MOTION
+                : ABOUT_MOTION.verticalReveal;
 
       const duration =
         direction === 1 ? motion.forwardDuration : motion.reverseDuration;
@@ -837,7 +840,7 @@ export function initializeAboutMotion({
     }
 
     /* =================================
-         MOUSE AND TRACKPAD
+         ORIGINAL MOUSE + TRACKPAD SUPPORT
       ================================= */
 
     function handleWheel(event: WheelEvent) {
@@ -919,7 +922,7 @@ export function initializeAboutMotion({
     }
 
     /* =================================
-         MOBILE TOUCH SUPPORT
+         ORIGINAL MOBILE TOUCH SUPPORT
       ================================= */
 
     function handleTouchStart(event: TouchEvent) {
@@ -997,7 +1000,7 @@ export function initializeAboutMotion({
     }
 
     /* =================================
-         KEYBOARD ACCESSIBILITY
+         ORIGINAL KEYBOARD ACCESSIBILITY
       ================================= */
 
     function handleKeyDown(event: KeyboardEvent) {
@@ -1059,7 +1062,7 @@ export function initializeAboutMotion({
     }
 
     /* =================================
-         NATIVE SCROLL FALLBACK
+         ORIGINAL NATIVE SCROLL FALLBACK
       ================================= */
 
     function scheduleNativeSettle() {
@@ -1295,13 +1298,15 @@ export function initializeAboutMotion({
 
       touchGesture = null;
 
-      /* Clean up both founder effects. */
+      /* CLEANUP ALL MODULES */
 
       founderEntrance.destroy();
 
       founderMotion.destroy();
 
-      /* Remove event listeners. */
+      companyMotion.destroy();
+
+      /* REMOVE EVENT LISTENERS */
 
       window.removeEventListener("wheel", handleWheel, true);
 
@@ -1331,7 +1336,7 @@ export function initializeAboutMotion({
 
       document.removeEventListener("visibilitychange", handleVisibility);
 
-      /* Restore original page structure. */
+      /* RESTORE ORIGINAL PAGE STRUCTURE */
 
       track.classList.remove("ayush-cascade-ready");
 

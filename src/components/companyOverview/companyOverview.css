@@ -1,0 +1,842 @@
+/* =========================================
+   AYUSH PHARMA & ENGINEERING
+
+   COMPANY REVIEW 01
+   THE CERTIFICATION GALLERY
+========================================= */
+
+/* =========================================
+   MASTER DESIGN CONTROLS
+========================================= */
+
+.about-editorial-unit.company-review {
+  /* Brand palette */
+
+  --company-paper: #f7f6f2;
+  --company-navy: #101b45;
+  --company-rose: #ff2d55;
+  --company-muted: #62697d;
+
+  /* Left content positioning */
+
+  --company-copy-left: 5%;
+  --company-copy-top: 24%;
+  --company-copy-width: 45%;
+
+  /* Typography */
+
+  --company-title-size: clamp(38px, min(7.8vw, 13svh), 150px);
+
+  --company-title-spacing: -0.065em;
+
+  --company-description-size: clamp(15px, min(1.6vw, 2.8svh), 27px);
+
+  --company-label-size: clamp(9px, 0.95vw, 15px);
+
+  /* Gallery positioning */
+
+  --company-gallery-left: 54%;
+  --company-gallery-right: 5%;
+  --company-gallery-top: 14%;
+  --company-gallery-bottom: 10%;
+
+  /* Certificate frame */
+
+  --company-document-height: 85%;
+  --company-document-ratio: 210 / 297;
+  --company-frame-width: clamp(5px, 0.55vw, 11px);
+
+  --company-frame-color: #282b34;
+
+  --company-gallery-background: radial-gradient(
+    ellipse at 40% 20%,
+    #f0eee8 0%,
+    #e3e0d8 48%,
+    #d3d2ca 100%
+  );
+
+  /* Floating animation controls */
+
+  --company-float-distance: 60%;
+  --company-float-rotation: -14deg;
+  --company-float-perspective: -15deg;
+  --company-float-start-scale: 0.8;
+
+  /* Static fallback states */
+
+  --company-gallery: 1;
+  --company-document: 1;
+  --company-heading: 1;
+  --company-detail: 1;
+  --company-footer: 1;
+
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+  min-height: 100svh;
+  height: 100svh;
+
+  overflow: hidden;
+
+  background: var(--company-paper);
+  color: var(--company-navy);
+
+  font-family: var(--about-font, "Surgena", Arial, sans-serif);
+
+  font-weight: 400;
+  font-synthesis: none;
+
+  -webkit-font-smoothing: antialiased;
+}
+
+/* =========================================
+   OFF-WHITE CANVAS
+========================================= */
+
+.company-review-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+
+  background: var(--company-paper);
+
+  pointer-events: none;
+}
+
+/* =========================================
+   MAIN CONTENT LAYER
+
+   Compatible with existing founder entrance.
+========================================= */
+
+.company-review .company-review-content {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+
+  color: var(--company-navy);
+
+  transform-origin: center center;
+
+  pointer-events: none;
+}
+
+/* =========================================
+   CHAPTER LABEL
+========================================= */
+
+.company-review-header {
+  position: absolute;
+
+  top: 5%;
+  left: 5%;
+
+  display: flex;
+  align-items: center;
+
+  gap: 0.7vw;
+
+  font-size: var(--company-label-size);
+
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+
+  opacity: var(--company-detail);
+
+  transform: translateY(calc((1 - var(--company-detail)) * 12px));
+}
+
+.company-review-dot {
+  display: block;
+  flex-shrink: 0;
+
+  width: clamp(6px, 0.65vw, 10px);
+  height: clamp(6px, 0.65vw, 10px);
+
+  border-radius: 50%;
+
+  background: var(--company-rose);
+}
+
+/* =========================================
+   LEFT — EDITORIAL COPY
+========================================= */
+
+.company-review-copy {
+  position: absolute;
+
+  left: var(--company-copy-left);
+  top: var(--company-copy-top);
+
+  width: var(--company-copy-width);
+}
+
+.company-review-eyebrow {
+  margin-bottom: 2.1vw;
+
+  font-size: var(--company-label-size);
+
+  letter-spacing: 0.15em;
+  line-height: 1.4;
+
+  opacity: var(--company-heading);
+
+  transform: translateY(calc((1 - var(--company-heading)) * 18px));
+}
+
+/* =========================================
+   OVERSIZED HEADLINE
+========================================= */
+
+.company-review .company-review-title {
+  margin: 0;
+  padding: 0;
+
+  font-family: var(--about-font);
+  font-size: var(--company-title-size);
+  font-weight: 400;
+
+  letter-spacing: var(--company-title-spacing);
+  line-height: 0.98;
+
+  color: var(--company-navy);
+}
+
+.company-review-title-mask {
+  display: block;
+
+  overflow: hidden;
+
+  padding-right: 0.06em;
+  padding-bottom: 0.08em;
+}
+
+.company-review-title-line {
+  display: block;
+
+  transform: translate3d(0, calc((1 - var(--company-heading)) * 110%), 0);
+
+  opacity: var(--company-heading);
+
+  will-change: transform, opacity;
+
+  backface-visibility: hidden;
+}
+
+.company-review-punctuation {
+  color: var(--company-rose);
+}
+
+/* =========================================
+   SUPPORTING DESCRIPTION
+========================================= */
+
+.company-review .company-review-description {
+  width: 100%;
+  max-width: 32vw;
+
+  margin: 2.4vw 0 0;
+
+  font-family: var(--about-description-font, "Soiren", Arial, sans-serif);
+
+  font-size: var(--company-description-size);
+  font-weight: 400;
+
+  line-height: 1.5;
+  letter-spacing: -0.015em;
+
+  color: var(--company-navy);
+
+  opacity: var(--company-detail);
+
+  transform: translateY(calc((1 - var(--company-detail)) * 24px));
+}
+
+/* =========================================
+   STANDARD + VALIDITY
+========================================= */
+
+.company-review-details {
+  position: absolute;
+
+  left: 5%;
+  bottom: 10%;
+
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 2.5vw;
+
+  width: 38%;
+
+  margin: 0;
+  padding: 1.4vw 0 0;
+
+  border-top: 1px solid rgba(16, 27, 69, 0.23);
+
+  opacity: var(--company-detail);
+
+  transform: translateY(calc((1 - var(--company-detail)) * 15px));
+}
+
+.company-review-detail {
+  min-width: 0;
+}
+
+.company-review-detail dt {
+  margin: 0 0 0.6vw;
+
+  font-size: var(--company-label-size);
+
+  letter-spacing: 0.12em;
+
+  color: var(--company-muted);
+}
+
+.company-review-detail dd {
+  margin: 0;
+
+  font-family: var(--about-description-font);
+
+  font-size: clamp(12px, 1.15vw, 19px);
+  line-height: 1.4;
+
+  overflow-wrap: anywhere;
+
+  color: var(--company-navy);
+}
+
+/* =========================================
+   RIGHT — GALLERY BACKGROUND
+========================================= */
+
+.company-review-gallery {
+  position: absolute;
+
+  left: var(--company-gallery-left);
+  right: var(--company-gallery-right);
+  top: var(--company-gallery-top);
+  bottom: var(--company-gallery-bottom);
+
+  display: grid;
+  place-items: center;
+
+  margin: 0;
+
+  overflow: hidden;
+  isolation: isolate;
+
+  background: var(--company-gallery-background);
+
+  border: 1px solid rgba(16, 27, 69, 0.07);
+
+  perspective: 1200px;
+
+  opacity: var(--company-gallery);
+
+  clip-path: inset(calc((1 - var(--company-gallery)) * 18%) 0 0 0);
+
+  -webkit-clip-path: inset(calc((1 - var(--company-gallery)) * 18%) 0 0 0);
+
+  will-change: opacity, clip-path;
+}
+
+/* =========================================
+   SUBTLE GALLERY LIGHTING
+========================================= */
+
+.company-review-gallery-light {
+  position: absolute;
+  inset: 0;
+
+  z-index: -1;
+
+  background: radial-gradient(
+    ellipse at 35% 10%,
+    rgba(255, 255, 255, 0.55),
+    transparent 70%
+  );
+
+  pointer-events: none;
+}
+
+/* =========================================
+   FLOATING DOCUMENT
+
+   Controlled by company-motion.ts
+========================================= */
+
+.company-review-document {
+  position: relative;
+
+  height: var(--company-document-height);
+
+  max-width: 85%;
+
+  aspect-ratio: var(--company-document-ratio);
+
+  transform-origin: center center;
+
+  transform: translate3d(
+      0,
+      calc((1 - var(--company-document)) * var(--company-float-distance)),
+      0
+    )
+    rotateZ(calc((1 - var(--company-document)) * var(--company-float-rotation)))
+    rotateY(
+      calc((1 - var(--company-document)) * var(--company-float-perspective))
+    )
+    scale(
+      calc(
+        var(--company-float-start-scale) +
+          (1 - var(--company-float-start-scale)) * var(--company-document)
+      )
+    );
+
+  opacity: var(--company-document);
+
+  will-change: transform, opacity;
+
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* =========================================
+   PREMIUM CERTIFICATE FRAME
+========================================= */
+
+.company-review-frame {
+  width: 100%;
+  height: 100%;
+
+  padding: var(--company-frame-width);
+
+  background: var(--company-frame-color);
+
+  box-shadow:
+    1.5vw 2.2vw 3.5vw rgba(0, 0, 0, 0.22),
+    0 0 0 1px rgba(0, 0, 0, 0.12);
+}
+
+.company-review-paper {
+  position: relative;
+
+  width: 100%;
+  height: 100%;
+
+  padding: 0.7vw;
+
+  background: #fffdf8;
+
+  overflow: hidden;
+}
+
+/* =========================================
+   ACTUAL CERTIFICATE IMAGE
+========================================= */
+
+.company-review-certificate {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+  object-position: center;
+
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* =========================================
+   TEMPORARY DOCUMENT PLACEHOLDER
+
+   Does not represent a valid certificate.
+========================================= */
+
+.company-review-placeholder {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+
+  width: 100%;
+  height: 100%;
+
+  padding: 8% 6%;
+
+  border: 1px solid #a0accb;
+
+  text-align: center;
+
+  background: #fffdf8;
+  color: var(--company-navy);
+}
+
+.company-review-placeholder-top {
+  font-family: Arial, sans-serif;
+
+  font-size: clamp(7px, 0.65vw, 12px);
+
+  letter-spacing: 0.14em;
+
+  color: #62697d;
+}
+
+.company-review-placeholder-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.company-review-placeholder-center > span {
+  font-family: var(--about-font);
+
+  font-size: clamp(26px, min(5vw, 8svh), 85px);
+
+  letter-spacing: -0.07em;
+  line-height: 1;
+}
+
+.company-review-placeholder-center strong {
+  margin-top: 0.6vw;
+
+  font-family: Georgia, serif;
+
+  font-size: clamp(12px, min(2.2vw, 3.8svh), 35px);
+
+  font-weight: 400;
+}
+
+.company-review-placeholder-center p {
+  margin-top: 2vw;
+
+  font-family: Arial, sans-serif;
+
+  font-size: clamp(8px, 0.95vw, 16px);
+
+  font-weight: 600;
+
+  letter-spacing: 0.05em;
+  line-height: 1.5;
+}
+
+.company-review-placeholder-lines {
+  display: grid;
+
+  width: 70%;
+
+  gap: 0.6vw;
+}
+
+.company-review-placeholder-lines span {
+  display: block;
+
+  width: 100%;
+  height: 1px;
+
+  background: #b0b6c4;
+}
+
+.company-review-placeholder-lines span:nth-child(2) {
+  width: 85%;
+  margin-inline: auto;
+}
+
+.company-review-placeholder-notice {
+  padding: 0.6vw;
+
+  border: 1px solid #d4a0a7;
+
+  font-family: Arial, sans-serif;
+
+  font-size: clamp(6px, 0.62vw, 11px);
+
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+
+  color: #a83a4c;
+}
+
+/* =========================================
+   GALLERY CAPTION
+========================================= */
+
+.company-review-gallery-caption {
+  position: absolute;
+
+  left: 0;
+  right: 0;
+  bottom: 2.3%;
+
+  text-align: center;
+
+  font-size: clamp(8px, 0.8vw, 13px);
+
+  letter-spacing: 0.14em;
+
+  color: var(--company-muted);
+
+  opacity: var(--company-footer);
+}
+
+/* =========================================
+   BOTTOM FOOTER
+========================================= */
+
+.company-review-footer {
+  position: absolute;
+
+  left: 5%;
+  right: 5%;
+  bottom: 3.5%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+
+  font-size: var(--company-label-size);
+
+  letter-spacing: 0.12em;
+
+  color: var(--company-muted);
+
+  opacity: var(--company-footer);
+
+  transform: translateY(calc((1 - var(--company-footer)) * 10px));
+}
+
+/* =========================================
+   ABOUT US EXIT ANIMATION
+
+   Only active during the transition into
+   the certification gallery.
+
+   Original background remains full-screen.
+========================================= */
+
+.ayush-cascade-ready .about-stage {
+  --company-about-exit: 0;
+}
+
+.ayush-cascade-ready .about-stage .about-content {
+  transform: scale(calc(1 - var(--company-about-exit) * 0.05));
+
+  transform-origin: center center;
+
+  opacity: calc(1 - var(--company-about-exit) * 0.25);
+}
+
+.ayush-cascade-ready .about-stage .about-company-signature {
+  opacity: calc(1 - var(--company-about-exit) * 0.25);
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (min-width: 601px) and (max-width: 900px) {
+  .about-editorial-unit.company-review {
+    --company-copy-top: 25%;
+
+    --company-title-size: min(7.7vw, 11svh);
+
+    --company-description-size: clamp(14px, 1.85vw, 20px);
+
+    --company-gallery-left: 53%;
+    --company-gallery-right: 4%;
+    --company-gallery-top: 17%;
+    --company-gallery-bottom: 14%;
+  }
+
+  .company-review .company-review-description {
+    max-width: 39vw;
+  }
+
+  .company-review-details {
+    bottom: 14%;
+    width: 42%;
+  }
+}
+
+/* =========================================
+   SHORT DESKTOP
+========================================= */
+
+@media (min-width: 601px) and (max-height: 650px) {
+  .about-editorial-unit.company-review {
+    --company-copy-top: 20%;
+
+    --company-title-size: min(7.4vw, 12svh);
+
+    --company-description-size: clamp(13px, min(1.55vw, 2.8svh), 21px);
+
+    --company-gallery-top: 14%;
+    --company-gallery-bottom: 11%;
+  }
+
+  .company-review-eyebrow {
+    margin-bottom: 2svh;
+  }
+
+  .company-review .company-review-description {
+    margin-top: 2.5svh;
+  }
+
+  .company-review-details {
+    padding-top: 2svh;
+    bottom: 11%;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .about-editorial-unit.company-review {
+    --company-copy-left: 7%;
+    --company-copy-top: 14%;
+    --company-copy-width: 86%;
+
+    --company-title-size: min(12vw, 6svh);
+
+    --company-description-size: clamp(12px, min(3.5vw, 2svh), 16px);
+
+    --company-label-size: 9px;
+
+    --company-gallery-left: 7%;
+    --company-gallery-right: 7%;
+    --company-gallery-top: 46%;
+    --company-gallery-bottom: 15%;
+
+    --company-document-height: 84%;
+    --company-frame-width: 5px;
+
+    --company-float-distance: 40%;
+    --company-float-rotation: -9deg;
+  }
+
+  .company-review-header {
+    top: 5%;
+    left: 7%;
+
+    gap: 7px;
+  }
+
+  .company-review-eyebrow {
+    margin-bottom: 2.5vw;
+  }
+
+  .company-review .company-review-description {
+    max-width: 100%;
+
+    margin-top: 3vw;
+
+    line-height: 1.45;
+  }
+
+  .company-review-details {
+    left: 7%;
+    right: 7%;
+    bottom: 6%;
+
+    width: auto;
+
+    padding-top: 2vw;
+
+    gap: 4vw;
+  }
+
+  .company-review-detail dt {
+    margin-bottom: 5px;
+  }
+
+  .company-review-detail dd {
+    font-size: 11px;
+  }
+
+  .company-review-paper {
+    padding: 4px;
+  }
+
+  .company-review-placeholder-center p {
+    margin-top: 2vw;
+  }
+
+  .company-review-placeholder-lines {
+    gap: 4px;
+  }
+
+  .company-review-placeholder-notice {
+    padding: 3px;
+  }
+
+  .company-review-footer {
+    left: 7%;
+    right: 7%;
+    bottom: 2%;
+
+    font-size: 8px;
+  }
+}
+
+@media (max-width: 600px) and (max-height: 650px) {
+  .about-editorial-unit.company-review {
+    --company-copy-top: 12%;
+    --company-title-size: min(10vw, 5.4svh);
+    --company-gallery-top: 44%;
+    --company-gallery-bottom: 17%;
+  }
+
+  .company-review-eyebrow {
+    margin-bottom: 1.5vw;
+  }
+
+  .company-review .company-review-description {
+    margin-top: 2vw;
+  }
+
+  .company-review-details {
+    bottom: 6.5%;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .about-editorial-unit.company-review {
+    --company-gallery: 1 !important;
+    --company-document: 1 !important;
+    --company-heading: 1 !important;
+    --company-detail: 1 !important;
+    --company-footer: 1 !important;
+  }
+
+  .company-review-document,
+  .company-review-title-line,
+  .company-review-description,
+  .company-review-details,
+  .company-review-header,
+  .company-review-footer,
+  .company-review-eyebrow {
+    transform: none !important;
+
+    opacity: 1 !important;
+
+    will-change: auto;
+  }
+
+  .company-review-gallery {
+    clip-path: none !important;
+    -webkit-clip-path: none !important;
+
+    opacity: 1 !important;
+  }
+}

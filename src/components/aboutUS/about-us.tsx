@@ -5,6 +5,8 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 import { ABOUT_SCROLL_SEGMENTS, initializeAboutMotion } from "./about-motion";
 
+import CompanyOverview from "../companyOverview/company-overview";
+
 import "./aboutUS.css";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -40,7 +42,7 @@ const SIGNATURE_REVEAL = {
 };
 
 /* =========================================
-   UNIT 01 — COMPANY INTRODUCTION
+   UNIT 01 — ABOUT US
 ========================================= */
 
 const COMPANY_INTRO = {
@@ -56,9 +58,7 @@ const COMPANY_INTRO = {
 };
 
 /* =========================================
-   UNIT 02 + 03 — FOUNDER
-
-   Updated profile heading and caption.
+   UNIT 03 + 04 — EXISTING FOUNDER
 ========================================= */
 
 const FOUNDER_CONTENT = {
@@ -83,7 +83,7 @@ const FOUNDER_CONTENT = {
 };
 
 /* =========================================
-   UNIT 04 — OUR COMMITMENT
+   UNIT 05 — OUR COMMITMENT
 ========================================= */
 
 const COMMITMENT_CONTENT = {
@@ -250,7 +250,7 @@ function initializeIntroMotion(section: HTMLElement, intro: HTMLElement) {
     );
 
     /* =================================
-         UNIT 01 PLAYBACK CONTROLLER
+         ABOUT US PLAYBACK CONTROLLER
       ================================= */
 
     let hasPlayed = false;
@@ -276,7 +276,7 @@ function initializeIntroMotion(section: HTMLElement, intro: HTMLElement) {
     }
 
     /* =================================
-         UNIT 04 — ORIGINAL INK REVEAL
+         ORIGINAL COMMITMENT INK REVEAL
       ================================= */
 
     const commitment = section.querySelector<HTMLElement>(".about-unit-three");
@@ -335,13 +335,14 @@ function initializeIntroMotion(section: HTMLElement, intro: HTMLElement) {
     }
 
     /* =================================
-         SCROLL SYNCHRONIZATION
+         UPDATED SCROLL SYNCHRONIZATION
 
          0 = Homepage
          1 = About Us
-         2 = Founder introduction
-         3 = Founder profile
-         4 = Commitment
+         2 = Company Review 01
+         3 = Founder Introduction
+         4 = Founder Profile
+         5 = Commitment
       ================================= */
 
     function syncProgress(progress: number) {
@@ -391,6 +392,7 @@ function initializeIntroMotion(section: HTMLElement, intro: HTMLElement) {
         trigger: track,
 
         start: () => curtain.start,
+
         end: () => curtain.end,
 
         onUpdate: (self) => {
@@ -410,10 +412,13 @@ function initializeIntroMotion(section: HTMLElement, intro: HTMLElement) {
         trigger: intro,
 
         start: "top 85%",
+
         end: "bottom top",
 
         onEnter: playIntro,
+
         onEnterBack: playIntro,
+
         onLeaveBack: resetIntro,
       });
 
@@ -426,7 +431,9 @@ function initializeIntroMotion(section: HTMLElement, intro: HTMLElement) {
 
     return () => {
       observer.kill();
+
       timeline.kill();
+
       commitmentAnimation.kill();
     };
   });
@@ -461,11 +468,17 @@ export default function AboutUs() {
 
   useEffect(() => {
     const section = sectionRef.current;
+
     const stage = stageRef.current;
+
     const background = backgroundRef.current;
+
     const video = videoRef.current;
+
     const heading = headingRef.current;
+
     const signature = signatureRef.current;
+
     const intro = introRef.current;
 
     if (
@@ -499,6 +512,7 @@ export default function AboutUs() {
     =================================== */
 
     video.muted = true;
+
     video.defaultMuted = true;
 
     video.playbackRate = BACKGROUND_VIDEO.playbackSpeed;
@@ -543,9 +557,11 @@ export default function AboutUs() {
 
     const stopAboutMotion = () => {
       cleanupIntro?.();
+
       cleanupIntro = undefined;
 
       cleanupMotion?.();
+
       cleanupMotion = undefined;
     };
 
@@ -555,6 +571,7 @@ export default function AboutUs() {
 
     const handleIntroComplete = () => {
       startAboutMotion();
+
       syncVideoPlayback();
     };
 
@@ -572,6 +589,7 @@ export default function AboutUs() {
 
     introObserver.observe(html, {
       attributes: true,
+
       attributeFilter: ["class"],
     });
 
@@ -609,6 +627,7 @@ export default function AboutUs() {
     reducedMotion.addEventListener("change", syncVideoPlayback);
 
     startAboutMotion();
+
     syncVideoPlayback();
 
     /* ===================================
@@ -617,7 +636,9 @@ export default function AboutUs() {
 
     return () => {
       visibilityObserver.disconnect();
+
       coveredObserver.disconnect();
+
       introObserver.disconnect();
 
       stopAboutMotion();
@@ -639,7 +660,7 @@ export default function AboutUs() {
       aria-labelledby="about-heading"
     >
       {/* =================================
-          UNIT 01 — ABOUT US
+          UNIT 01 — ORIGINAL ABOUT US
       ================================= */}
 
       <div ref={stageRef} className="about-stage">
@@ -734,7 +755,16 @@ export default function AboutUs() {
       </div>
 
       {/* =================================
-          UNIT 02 + 03 — SHARED FOUNDER
+          UNIT 02 — COMPANY REVIEW 01
+
+          NEW CERTIFICATION GALLERY
+          FLOATING DOCUMENT REVEAL
+      ================================= */}
+
+      <CompanyOverview />
+
+      {/* =================================
+          UNIT 03 + 04 — SHARED FOUNDER
 
           One physical panel.
           Two logical scroll positions.
@@ -751,11 +781,11 @@ export default function AboutUs() {
         <div className="founder-photo-panel" aria-hidden="true" />
 
         {/* =================================
-            UNIT 02 — FOUNDER COVER
+            UNIT 03 — FOUNDER COVER
         ================================= */}
 
         <div className="founder-cover" aria-hidden="true">
-          {/* Upper-left pink dot remains hidden */}
+          {/* Upper-left dot remains hidden. */}
 
           <div
             className="founder-cover-header"
@@ -780,11 +810,7 @@ export default function AboutUs() {
             </span>
           </h2>
 
-          {/* =================================
-              LEFT GRADIENT BAND
-
-              Pink full stop retained.
-          ================================= */}
+          {/* LEFT GRADIENT BAND */}
 
           <div className="founder-cover-band founder-cover-band-left">
             <span>
@@ -799,11 +825,7 @@ export default function AboutUs() {
             </span>
           </div>
 
-          {/* =================================
-              RIGHT GRADIENT BAND
-
-              Only final full stop retained.
-          ================================= */}
+          {/* RIGHT GRADIENT BAND */}
 
           <div className="founder-cover-band founder-cover-band-right">
             <span>
@@ -818,12 +840,7 @@ export default function AboutUs() {
             </span>
           </div>
 
-          {/* =================================
-              FOUNDER IDENTITY
-
-              Existing name and designation
-              remain unchanged.
-          ================================= */}
+          {/* EXISTING FOUNDER IDENTITY */}
 
           <div className="founder-cover-index">
             <p>{FOUNDER_CONTENT.name}</p>
@@ -850,10 +867,7 @@ export default function AboutUs() {
         </div>
 
         {/* =================================
-            SHARED PORTRAIT — SINGLE IMAGE
-
-            Existing portrait transition
-            remains unchanged.
+            SHARED FOUNDER PORTRAIT
         ================================= */}
 
         <div className="founder-shared-portrait">
@@ -868,21 +882,11 @@ export default function AboutUs() {
         </div>
 
         {/* =================================
-            UNIT 03 — UPDATED FOUNDER PROFILE
-
-            Minimal editorial composition.
+            UNIT 04 — FOUNDER PROFILE
         ================================= */}
 
         <div className="founder-profile">
-          {/* =================================
-              REMOVED PROFILE HEADER
-
-              03 / THE FOUNDER
-              AYUSH PHARMA & ENGINEERING
-
-              Hidden wrappers retained for
-              animation compatibility.
-          ================================= */}
+          {/* Existing hidden profile header */}
 
           <header
             className="founder-profile-header"
@@ -892,7 +896,7 @@ export default function AboutUs() {
           >
             <span>
               <span className="founder-rose-dot" />
-              03 / THE FOUNDER
+              04 / THE FOUNDER
             </span>
 
             <span className="founder-profile-header-company">
@@ -901,11 +905,7 @@ export default function AboutUs() {
           </header>
 
           <div className="founder-profile-content">
-            {/* =================================
-                REMOVED UPPER DESIGNATION
-
-                Pink dot + FOUNDER
-            ================================= */}
+            {/* Existing hidden designation */}
 
             <div
               className="founder-profile-role"
@@ -918,23 +918,19 @@ export default function AboutUs() {
               {FOUNDER_CONTENT.attribution}
             </div>
 
-            {/* =================================
-                UPDATED MAIN HEADING
-
-                The Visionary
-            ================================= */}
+            {/* EXISTING OUR VISION HEADING */}
 
             <h2 id="founder-profile-title" className="founder-profile-title">
               {FOUNDER_CONTENT.headline.join(" ")}
             </h2>
 
-            {/* Existing pink quotation mark */}
+            {/* Pink quotation mark */}
 
             <div className="founder-profile-quote" aria-hidden="true">
               “
             </div>
 
-            {/* Existing founder statement */}
+            {/* Founder statement */}
 
             <h3 className="founder-profile-statement">
               {FOUNDER_CONTENT.statement.map((line) => (
@@ -942,7 +938,7 @@ export default function AboutUs() {
               ))}
             </h3>
 
-            {/* Existing founder description */}
+            {/* Founder description */}
 
             <p className="founder-profile-description">
               {FOUNDER_CONTENT.description}
@@ -952,12 +948,7 @@ export default function AboutUs() {
 
             <div className="founder-profile-divider" aria-hidden="true" />
 
-            {/* =================================
-                REMOVED BOTTOM ATTRIBUTION
-
-                Pink dot
-                AYUSH PHARMA & ENGINEERING
-            ================================= */}
+            {/* Existing hidden attribution */}
 
             <div
               className="founder-profile-attribution"
@@ -970,21 +961,13 @@ export default function AboutUs() {
             </div>
           </div>
 
-          {/* =================================
-              UPDATED PORTRAIT CAPTION
-
-              ANAND UTTAM SONAWANE
-          ================================= */}
+          {/* Existing portrait caption */}
 
           <div className="founder-portrait-caption">
             {FOUNDER_CONTENT.micro}
           </div>
 
-          {/* =================================
-              REMOVED BOTTOM-RIGHT FOOTER
-
-              A MESSAGE FROM THE FOUNDER
-          ================================= */}
+          {/* Existing hidden footer */}
 
           <footer
             className="founder-profile-footer"
@@ -998,9 +981,9 @@ export default function AboutUs() {
       </section>
 
       {/* =================================
-          UNIT 04 — OUR COMMITMENT
+          UNIT 05 — OUR COMMITMENT
 
-          Existing design retained.
+          Original class names retained.
       ================================= */}
 
       <section
@@ -1008,7 +991,7 @@ export default function AboutUs() {
         aria-labelledby="about-unit-three-title"
       >
         <div className="about-editorial-chapter">
-          <span>04</span>
+          <span>05</span>
           {" / ABOUT US"}
         </div>
 
@@ -1047,7 +1030,7 @@ export default function AboutUs() {
         <footer className="about-editorial-footer">
           <span>AYUSH PHARMA &amp; ENGINEERING</span>
 
-          <span>OUR COMMITMENT / 04</span>
+          <span>OUR COMMITMENT / 05</span>
         </footer>
       </section>
     </section>
