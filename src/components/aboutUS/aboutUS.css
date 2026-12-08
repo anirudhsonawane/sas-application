@@ -194,7 +194,6 @@ html:not(.is-loading) body:has(.ayush-cascade-ready) {
   --about-attribution-spacing: 0.09em;
   --about-attribution-top-gap: 2.6vw;
   --about-attribution-inline-gap: 0.9vw;
-
   --about-dot-size: 0.8vw;
 
   /* Background video */
@@ -245,7 +244,7 @@ html:not(.is-loading) body:has(.ayush-cascade-ready) {
 }
 
 /* =========================================
-   BACKGROUND
+   ABOUT US BACKGROUND
 ========================================= */
 
 .about-background {
@@ -644,7 +643,6 @@ html:not(.is-loading) body:has(.ayush-cascade-ready) {
   font-weight: 400;
 
   line-height: 1;
-
   white-space: nowrap;
 
   color: #ffffff;
@@ -1034,6 +1032,8 @@ html.is-loading .about-page {
   --founder-image-brightness: 1;
   --founder-image-contrast: 1;
 
+  /* Quiet Luxury portrait background */
+
   --founder-panel-color: radial-gradient(
     ellipse at 45% 20%,
     #faf9f5 0%,
@@ -1355,22 +1355,27 @@ html.is-loading .about-page {
 }
 
 /* =========================================
-   FOUNDER NAME
+   UPDATED — FOUNDER NAME
 
    ANAND UTTAM SONAWANE
 
-   The original wrapper is retained
-   for the existing GSAP animation.
+   Editorial placement directly beneath
+   the left gradient panel.
 
-   Number 02, horizontal line and
-   bottom-left circles are removed.
+   Horizontal position: 4.6%
+   Vertical position: 76%
+   Font size: 1.50vw
+   Letter spacing: 0.08em
+
+   Existing GSAP reveal retained.
 ========================================= */
 
 .founder-cover-index {
   position: absolute;
 
-  left: 4.8%;
-  bottom: 7%;
+  left: 4.6%;
+  top: 76%;
+  bottom: auto;
 
   display: flex;
   flex-direction: column;
@@ -1389,39 +1394,24 @@ html.is-loading .about-page {
 
 .founder-cover-index p {
   font-family: var(--about-description-font);
-  font-size: var(--founder-label-size);
+
+  font-size: 1.5vw;
+  letter-spacing: 0.08em;
 
   line-height: 1.4;
 }
 
 /* =========================================
-   EXISTING BOTTOM-RIGHT DECORATION
+   REMOVED DECORATIVE ELEMENTS
+
+   Retain only the founder name.
 ========================================= */
 
-.founder-cover-circles {
-  display: flex;
-  align-items: center;
-
-  gap: 0.6vw;
-}
-
-.founder-cover-circles > span {
-  display: block;
-
-  width: clamp(10px, 1.5vw, 26px);
-  height: clamp(10px, 1.5vw, 26px);
-
-  border: 1px solid #ffffff;
-  border-radius: 50%;
-}
-
+.founder-cover-index .founder-cover-circles,
+.founder-cover-index-line,
+.founder-cover-index strong,
 .founder-cover-circles-right {
-  position: absolute;
-
-  right: 4.8%;
-  bottom: 7%;
-
-  opacity: calc(1 - var(--founder-out));
+  display: none;
 }
 
 /* =========================================
@@ -1927,26 +1917,17 @@ html.is-loading .about-page {
     min-height: 16%;
   }
 
-  /* Founder name */
+  /* Preserve mobile founder name positioning */
 
   .founder-cover-index {
     left: 5%;
+    top: auto;
     bottom: 5%;
   }
 
   .founder-cover-index p {
     font-size: 9px;
-  }
-
-  /* Existing right-side circles */
-
-  .founder-cover-circles {
-    gap: 1.5vw;
-  }
-
-  .founder-cover-circles-right {
-    right: 5%;
-    bottom: 5%;
+    letter-spacing: 0.08em;
   }
 
   .founder-profile-content {
@@ -2094,6 +2075,7 @@ html.is-loading .about-page {
   bottom: 15%;
 
   display: grid;
+
   grid-template-columns: 1fr 1fr;
 
   gap: 12vw;
@@ -2261,6 +2243,7 @@ html.is-loading .about-page {
     transform: none !important;
 
     opacity: 1 !important;
+
     visibility: visible !important;
 
     transition: none !important;
@@ -2290,6 +2273,7 @@ html.is-loading .about-page {
     transform: none !important;
 
     opacity: 1 !important;
+
     visibility: visible !important;
 
     will-change: auto;
