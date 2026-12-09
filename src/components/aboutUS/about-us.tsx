@@ -9,6 +9,8 @@ import Services from "../services/services";
 
 import CompanyOverview from "../companyOverview/company-overview";
 
+import Methodology from "../methodology/methodology";
+
 import "./aboutUS.css";
 import "./about-content.css";
 
@@ -173,6 +175,7 @@ function initializeIntroMotion(section: HTMLElement, intro: HTMLElement) {
 
     gsap.set(headlineWords, {
       yPercent: 75,
+
       autoAlpha: 0,
     });
 
@@ -182,11 +185,13 @@ function initializeIntroMotion(section: HTMLElement, intro: HTMLElement) {
 
     gsap.set(quote, {
       autoAlpha: 0,
+
       yPercent: 12,
     });
 
     gsap.set(divider, {
       scaleX: 0,
+
       opacity: 0,
 
       transformOrigin: "left center",
@@ -194,6 +199,7 @@ function initializeIntroMotion(section: HTMLElement, intro: HTMLElement) {
 
     gsap.set(attribution, {
       autoAlpha: 0,
+
       yPercent: 10,
     });
 
@@ -220,7 +226,6 @@ function initializeIntroMotion(section: HTMLElement, intro: HTMLElement) {
       quote,
       {
         autoAlpha: 1,
-
         yPercent: 0,
 
         duration: time(0.4),
@@ -232,7 +237,6 @@ function initializeIntroMotion(section: HTMLElement, intro: HTMLElement) {
       headlineWords,
       {
         autoAlpha: 1,
-
         yPercent: 0,
 
         duration: time(0.45),
@@ -270,7 +274,6 @@ function initializeIntroMotion(section: HTMLElement, intro: HTMLElement) {
       attribution,
       {
         autoAlpha: 1,
-
         yPercent: 0,
 
         duration: time(0.33),
@@ -311,7 +314,7 @@ function initializeIntroMotion(section: HTMLElement, intro: HTMLElement) {
     }
 
     /* =================================
-         UPDATED SCROLL SYNCHRONIZATION
+         MASTER SCROLL SYNCHRONIZATION
 
          0 = Home
          1 = About Us 01
@@ -320,6 +323,7 @@ function initializeIntroMotion(section: HTMLElement, intro: HTMLElement) {
          4 = Why Choose Us
          5 = Founder Introduction
          6 = Founder Profile
+         7 = Our Methodology
       ================================= */
 
     function syncProgress(progress: number) {
@@ -419,20 +423,16 @@ export default function AboutUs() {
   const introRef = useRef<HTMLDivElement>(null);
 
   /* =====================================
-     INITIALIZATION
+     INITIALIZE ANIMATIONS
   ===================================== */
 
   useEffect(() => {
     const section = sectionRef.current;
-
     const stage = stageRef.current;
-
     const background = backgroundRef.current;
 
     const video = videoRef.current;
-
     const heading = headingRef.current;
-
     const signature = signatureRef.current;
 
     const intro = introRef.current;
@@ -616,7 +616,7 @@ export default function AboutUs() {
       {/* =================================
           ABOUT US 01 + ABOUT US 02
 
-          BOTH SHARE THE SAME STAGE
+          SHARED ABOUT US STAGE
       ================================= */}
 
       <div ref={stageRef} className="about-stage">
@@ -647,7 +647,7 @@ export default function AboutUs() {
           />
         </div>
 
-        {/* OFF-WHITE CANVAS FOR ABOUT US 02 */}
+        {/* OFF-WHITE ABOUT US 02 CANVAS */}
 
         <div className="about-expansion-paper" aria-hidden="true" />
 
@@ -806,10 +806,7 @@ export default function AboutUs() {
       {/* =================================
           OUR SERVICES
 
-          NEW ARCHITECTURAL MOSAIC
-
-          Revealed using the same Bubble
-          Swipe geometry as the homepage.
+          EXISTING ARCHITECTURAL MOSAIC
       ================================= */}
 
       <Services />
@@ -1013,9 +1010,21 @@ export default function AboutUs() {
       </section>
 
       {/* =================================
+          NEW — OUR METHODOLOGY
+
+          ASYMMETRIC SIX-STAGE EDITORIAL
+
+          Founder Profile -> Methodology
+
+          Sequential Ink Reveal:
+          1.8 seconds in both directions.
+      ================================= */}
+
+      <Methodology />
+
+      {/* =================================
           CONTACT US + FOOTER
 
-          Both will share one final panel.
           Reserved for future implementation.
       ================================= */}
     </section>

@@ -1,0 +1,851 @@
+/* =========================================
+   AYUSH PHARMA & ENGINEERING
+
+   OUR METHODOLOGY
+   SWISS EDITORIAL COMPOSITION
+========================================= */
+
+/* =========================================
+   MASTER DESIGN CONTROLS
+========================================= */
+
+.about-editorial-unit.methodology-stage {
+  /* Colour palette */
+
+  --methodology-background: #f5f4ef;
+  --methodology-navy: #101b45;
+  --methodology-accent: #ff2d55;
+  --methodology-muted: #62697d;
+
+  /* Fonts */
+
+  --methodology-font: var(--about-font, "Surgena", Arial, sans-serif);
+
+  --methodology-description-font: var(
+    --about-description-font,
+    "Soiren",
+    Arial,
+    sans-serif
+  );
+
+  /* Typography */
+
+  --methodology-heading-size: clamp(38px, min(7.2vw, 12svh), 135px);
+
+  --methodology-number-size: clamp(62px, min(10.5vw, 16svh), 190px);
+
+  --methodology-step-title-size: clamp(13px, min(1.6vw, 2.8svh), 28px);
+
+  --methodology-description-size: clamp(11px, min(1.15vw, 2.1svh), 20px);
+
+  --methodology-micro-size: clamp(9px, 0.9vw, 15px);
+
+  --methodology-heading-spacing: -0.065em;
+  --methodology-number-spacing: -0.085em;
+
+  --methodology-description-leading: 1.45;
+
+  /* Main layout */
+
+  --methodology-page-padding: 3.5%;
+  --methodology-content-top: 12%;
+  --methodology-content-bottom: 5%;
+
+  --methodology-header-gap: 3svh;
+
+  --methodology-image-width: 17%;
+  --methodology-image-gap: 2%;
+
+  --methodology-column-gap: 1.4vw;
+  --methodology-row-gap: 2svh;
+
+  /* Number and description spacing */
+
+  --methodology-number-gap: 1.4svh;
+  --methodology-copy-gap: 0.9svh;
+
+  /* Image styling */
+
+  --methodology-image-grayscale: 1;
+  --methodology-image-brightness: 1.03;
+  --methodology-image-contrast: 0.95;
+  --methodology-image-position: center;
+
+  /* Animation distances */
+
+  --methodology-heading-distance: 35px;
+  --methodology-copy-distance: 16px;
+
+  --methodology-image-start-scale: 1.08;
+
+  /* Animation progress */
+
+  --methodology-heading-reveal: 1;
+  --methodology-signature-reveal: 1;
+  --methodology-image-reveal: 1;
+
+  --methodology-number-reveal: 1;
+  --methodology-copy-reveal: 1;
+
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+  min-height: 100svh;
+
+  background: var(--methodology-background);
+  color: var(--methodology-navy);
+
+  font-family: var(--methodology-font);
+  font-weight: 400;
+
+  overflow: hidden;
+
+  -webkit-font-smoothing: antialiased;
+}
+
+/* =========================================
+   MAIN CONTENT CONTAINER
+========================================= */
+
+.methodology-stage .methodology-content {
+  position: absolute;
+
+  top: var(--methodology-content-top);
+  bottom: var(--methodology-content-bottom);
+
+  left: var(--methodology-page-padding);
+  right: var(--methodology-page-padding);
+
+  display: grid;
+
+  grid-template-rows:
+    auto
+    minmax(0, 1fr);
+
+  gap: var(--methodology-header-gap);
+
+  min-width: 0;
+  min-height: 0;
+
+  box-sizing: border-box;
+}
+
+/* =========================================
+   SECTION HEADER
+========================================= */
+
+.methodology-header {
+  min-width: 0;
+
+  opacity: var(--methodology-heading-reveal);
+}
+
+.methodology-eyebrow {
+  margin-bottom: 1.7svh;
+
+  font-family: var(--methodology-font);
+  font-size: var(--methodology-micro-size);
+  font-weight: 400;
+
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+
+  color: var(--methodology-muted);
+
+  transform: translate3d(
+    0,
+    calc((1 - var(--methodology-heading-reveal)) * 12px),
+    0
+  );
+}
+
+/* =========================================
+   MASKED HEADING REVEAL
+========================================= */
+
+.methodology-heading-mask {
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+.methodology-stage .methodology-heading {
+  margin: 0;
+
+  font-family: var(--methodology-font);
+  font-size: var(--methodology-heading-size);
+  font-weight: 400;
+
+  line-height: 1.02;
+  letter-spacing: var(--methodology-heading-spacing);
+
+  color: var(--methodology-navy);
+
+  transform: translate3d(
+    0,
+    calc(
+      (1 - var(--methodology-heading-reveal)) *
+        var(--methodology-heading-distance)
+    ),
+    0
+  );
+
+  backface-visibility: hidden;
+}
+
+.methodology-punctuation {
+  color: var(--methodology-accent);
+}
+
+/* =========================================
+   EDITORIAL LAYOUT
+
+   ┌───────┬───────┬───────┬───────┬────────┐
+   │       │   1   │   2   │   3   │        │
+   │ NOTE  │       │       │       │ PHOTO  │
+   ├───────┼───────┼───────┼───────┤        │
+   │   4   │   5   │   6   │       │        │
+   └───────┴───────┴───────┴───────┴────────┘
+========================================= */
+
+.methodology-layout {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    var(--methodology-image-width);
+
+  gap: var(--methodology-image-gap);
+
+  min-width: 0;
+  min-height: 0;
+}
+
+/* =========================================
+   WORKFLOW CONTAINER
+========================================= */
+
+.methodology-workflow {
+  position: relative;
+
+  min-width: 0;
+  min-height: 0;
+}
+
+/* =========================================
+   SIX-STAGE ASYMMETRIC GRID
+========================================= */
+
+.methodology-steps {
+  display: grid;
+
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+
+  column-gap: var(--methodology-column-gap);
+  row-gap: var(--methodology-row-gap);
+
+  width: 100%;
+  height: 100%;
+
+  min-width: 0;
+  min-height: 0;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+/* Upper row starts from column 2 */
+
+.methodology-step:nth-child(1) {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.methodology-step:nth-child(2) {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+.methodology-step:nth-child(3) {
+  grid-column: 4;
+  grid-row: 1;
+}
+
+/* Lower row starts from column 1 */
+
+.methodology-step:nth-child(4) {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.methodology-step:nth-child(5) {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.methodology-step:nth-child(6) {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+/* =========================================
+   INDIVIDUAL STEP
+========================================= */
+
+.methodology-step {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: flex-start;
+
+  min-width: 0;
+  min-height: 0;
+}
+
+/* =========================================
+   OVERSIZED NUMBER MASK
+========================================= */
+
+.methodology-number-mask {
+  display: block;
+
+  width: 100%;
+
+  margin-bottom: var(--methodology-number-gap);
+
+  padding-bottom: 0.035em;
+
+  overflow: hidden;
+
+  flex-shrink: 0;
+}
+
+/* =========================================
+   SEQUENTIAL NUMBER REVEAL
+========================================= */
+
+.methodology-number {
+  display: inline-block;
+
+  font-family: var(--methodology-font);
+  font-size: var(--methodology-number-size);
+  font-weight: 400;
+
+  line-height: 0.98;
+
+  letter-spacing: var(--methodology-number-spacing);
+
+  color: var(--methodology-navy);
+
+  white-space: nowrap;
+
+  transform: translate3d(
+    0,
+    calc((1 - var(--methodology-number-reveal)) * 112%),
+    0
+  );
+
+  backface-visibility: hidden;
+
+  user-select: none;
+}
+
+/* Small signature punctuation */
+
+.methodology-number-dot {
+  display: inline-block;
+
+  margin-left: 0.12em;
+
+  font-size: 0.25em;
+  letter-spacing: 0;
+
+  color: var(--methodology-accent);
+}
+
+/* =========================================
+   STEP CONTENT REVEAL
+========================================= */
+
+.methodology-step-copy {
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--methodology-copy-gap);
+
+  width: 100%;
+  min-width: 0;
+
+  opacity: var(--methodology-copy-reveal);
+
+  transform: translate3d(
+    0,
+    calc(
+      (1 - var(--methodology-copy-reveal)) * var(--methodology-copy-distance)
+    ),
+    0
+  );
+
+  backface-visibility: hidden;
+}
+
+/* =========================================
+   STEP TITLE
+========================================= */
+
+.methodology-stage .methodology-step-title {
+  margin: 0;
+
+  font-family: var(--methodology-font);
+  font-size: var(--methodology-step-title-size);
+  font-weight: 400;
+
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+
+  color: var(--methodology-navy);
+
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   STEP DESCRIPTION
+========================================= */
+
+.methodology-stage .methodology-step-description {
+  margin: 0;
+
+  font-family: var(--methodology-description-font);
+
+  font-size: var(--methodology-description-size);
+
+  font-weight: 400;
+
+  line-height: var(--methodology-description-leading);
+
+  letter-spacing: -0.01em;
+
+  color: var(--methodology-muted);
+
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   EDITORIAL SIGNATURE
+
+   Occupies the otherwise empty first
+   column in the upper row.
+========================================= */
+
+.methodology-signature {
+  position: absolute;
+
+  left: 0;
+  top: 29%;
+
+  width: 21%;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 0.45em;
+
+  font-family: var(--methodology-font);
+  font-size: var(--methodology-micro-size);
+
+  font-weight: 400;
+
+  line-height: 1.5;
+  letter-spacing: 0.11em;
+
+  color: var(--methodology-muted);
+
+  opacity: var(--methodology-signature-reveal);
+
+  pointer-events: none;
+}
+
+.methodology-signature-line {
+  display: block;
+
+  width: 45%;
+  height: 2px;
+
+  margin-top: 0.6em;
+
+  background: var(--methodology-accent);
+
+  transform: scaleX(var(--methodology-signature-reveal));
+
+  transform-origin: left center;
+}
+
+/* =========================================
+   VERTICAL PHOTOGRAPH
+========================================= */
+
+.methodology-visual {
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+  height: 100%;
+
+  min-width: 0;
+  min-height: 0;
+
+  margin: 0;
+
+  overflow: hidden;
+
+  background: #d7d8d6;
+
+  clip-path: inset(calc((1 - var(--methodology-image-reveal)) * 100%) 0 0 0);
+
+  -webkit-clip-path: inset(
+    calc((1 - var(--methodology-image-reveal)) * 100%) 0 0 0
+  );
+
+  backface-visibility: hidden;
+}
+
+/* =========================================
+   IMAGE PRESENTATION
+========================================= */
+
+.methodology-image {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  object-position: var(--methodology-image-position);
+
+  filter: grayscale(var(--methodology-image-grayscale))
+    brightness(var(--methodology-image-brightness))
+    contrast(var(--methodology-image-contrast));
+
+  transform: scale(
+    calc(
+      1 + (var(--methodology-image-start-scale) - 1) *
+        (1 - var(--methodology-image-reveal))
+    )
+  );
+
+  transform-origin: center center;
+
+  pointer-events: none;
+
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* =========================================
+   IMAGE FALLBACK
+
+   Avoid broken image icons before
+   the actual photograph is added.
+========================================= */
+
+.methodology-image-fallback {
+  position: absolute;
+  inset: 0;
+
+  display: grid;
+  place-items: center;
+
+  background: linear-gradient(145deg, #e9e9e5, #c9ccd0 48%, #949ba8);
+
+  color: rgba(16, 27, 69, 0.16);
+
+  overflow: hidden;
+}
+
+.methodology-image-fallback > span {
+  font-family: var(--methodology-font);
+
+  font-size: clamp(38px, 7vw, 120px);
+
+  letter-spacing: -0.08em;
+}
+
+/* =========================================
+   IMAGE CAPTION
+========================================= */
+
+.methodology-image-caption {
+  position: absolute;
+
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  z-index: 2;
+
+  padding: 1.2vw 0.9vw;
+
+  background: rgba(16, 27, 69, 0.8);
+
+  color: #ffffff;
+
+  font-family: var(--methodology-font);
+  font-size: clamp(8px, 0.72vw, 13px);
+
+  font-weight: 400;
+
+  letter-spacing: 0.11em;
+  line-height: 1.4;
+}
+
+/* =========================================
+   FOUNDER PROFILE EXIT
+
+   Active ONLY during Founder Profile
+   -> Our Methodology.
+
+   Original portrait geometry remains
+   controlled by founder-motion.ts.
+========================================= */
+
+.ayush-cascade-ready
+  .founder-stage[data-methodology-exit]
+  .founder-shared-portrait {
+  clip-path: inset(0 0 calc(var(--methodology-founder-exit, 0) * 100%) 0);
+
+  -webkit-clip-path: inset(
+    0 0 calc(var(--methodology-founder-exit, 0) * 100%) 0
+  );
+}
+
+.ayush-cascade-ready
+  .founder-stage[data-methodology-exit]
+  .founder-profile-content {
+  opacity: calc(1 - var(--methodology-founder-exit, 0));
+
+  transform: translate3d(0, calc(var(--methodology-founder-exit, 0) * -6%), 0);
+}
+
+.ayush-cascade-ready
+  .founder-stage[data-methodology-exit]
+  .founder-portrait-caption {
+  opacity: calc(1 - var(--methodology-founder-exit, 0));
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (min-width: 701px) and (max-width: 1050px) {
+  .about-editorial-unit.methodology-stage {
+    --methodology-page-padding: 4%;
+
+    --methodology-heading-size: clamp(36px, min(7.7vw, 12svh), 82px);
+
+    --methodology-number-size: clamp(54px, min(11vw, 14svh), 125px);
+
+    --methodology-step-title-size: clamp(12px, 1.8vw, 19px);
+
+    --methodology-description-size: clamp(11px, min(1.45vw, 2svh), 16px);
+
+    --methodology-image-width: 16%;
+
+    --methodology-column-gap: 1.3vw;
+  }
+}
+
+/* =========================================
+   SHORT DESKTOP VIEWPORTS
+========================================= */
+
+@media (min-width: 701px) and (max-height: 650px) {
+  .about-editorial-unit.methodology-stage {
+    --methodology-content-top: 12%;
+    --methodology-content-bottom: 4%;
+
+    --methodology-header-gap: 2svh;
+
+    --methodology-heading-size: min(7vw, 11svh);
+
+    --methodology-number-size: min(10vw, 14svh);
+
+    --methodology-number-gap: 1svh;
+    --methodology-copy-gap: 0.65svh;
+    --methodology-row-gap: 1.5svh;
+  }
+
+  .methodology-stage .methodology-content {
+    overflow-y: auto;
+  }
+
+  .methodology-layout {
+    min-height: 280px;
+  }
+}
+
+/* =========================================
+   MOBILE
+
+   Six steps become two columns.
+
+   ┌──────────┬──────────┐
+   │    1     │    2     │
+   ├──────────┼──────────┤
+   │    3     │    4     │
+   ├──────────┼──────────┤
+   │    5     │    6     │
+   └──────────┴──────────┘
+========================================= */
+
+@media (max-width: 700px) {
+  .about-editorial-unit.methodology-stage {
+    --methodology-content-top: 13%;
+    --methodology-content-bottom: 5%;
+
+    --methodology-page-padding: 5%;
+
+    --methodology-heading-size: clamp(30px, 9vw, 58px);
+
+    --methodology-number-size: clamp(42px, min(13vw, 9.5svh), 75px);
+
+    --methodology-step-title-size: clamp(13px, 3.7vw, 20px);
+
+    --methodology-description-size: clamp(11px, 3.1vw, 15px);
+
+    --methodology-description-leading: 1.35;
+
+    --methodology-micro-size: 9px;
+
+    --methodology-header-gap: 2.2svh;
+
+    --methodology-column-gap: 4vw;
+    --methodology-row-gap: 2svh;
+
+    --methodology-number-gap: 0.7svh;
+    --methodology-copy-gap: 0.65svh;
+
+    --methodology-heading-distance: 20px;
+    --methodology-copy-distance: 8px;
+  }
+
+  .methodology-layout {
+    display: block;
+
+    overflow-y: auto;
+
+    overscroll-behavior-y: auto;
+  }
+
+  .methodology-workflow {
+    min-height: 100%;
+  }
+
+  .methodology-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    grid-template-rows: repeat(3, minmax(0, auto));
+
+    height: auto;
+    min-height: 100%;
+  }
+
+  .methodology-steps .methodology-step {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .methodology-signature,
+  .methodology-visual {
+    display: none;
+  }
+}
+
+/* =========================================
+   SHORT MOBILE VIEWPORTS
+========================================= */
+
+@media (max-width: 700px) and (max-height: 650px) {
+  .about-editorial-unit.methodology-stage {
+    --methodology-content-top: 12%;
+    --methodology-content-bottom: 4%;
+
+    --methodology-heading-size: clamp(27px, 8vw, 48px);
+
+    --methodology-number-size: clamp(36px, min(11vw, 8svh), 58px);
+
+    --methodology-row-gap: 1.2svh;
+
+    --methodology-header-gap: 1.5svh;
+  }
+}
+
+/* =========================================
+   NORMAL FLOW FALLBACK
+
+   When the shared animation controller
+   is disabled, the complete section
+   remains readable in normal flow.
+========================================= */
+
+.ayush-cascade-track:not(.ayush-cascade-ready)
+  .methodology-stage
+  .methodology-content {
+  position: relative;
+
+  inset: auto;
+
+  min-height: 100svh;
+
+  padding: 12svh var(--methodology-page-padding) 5svh;
+
+  grid-template-rows:
+    auto
+    minmax(55svh, auto);
+}
+
+@media (max-width: 700px) {
+  .ayush-cascade-track:not(.ayush-cascade-ready)
+    .methodology-stage
+    .methodology-content {
+    grid-template-rows: auto auto;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .about-editorial-unit.methodology-stage {
+    --methodology-heading-reveal: 1 !important;
+    --methodology-signature-reveal: 1 !important;
+    --methodology-image-reveal: 1 !important;
+
+    --methodology-number-reveal: 1 !important;
+    --methodology-copy-reveal: 1 !important;
+  }
+
+  .methodology-header,
+  .methodology-eyebrow,
+  .methodology-heading,
+  .methodology-number,
+  .methodology-step-copy,
+  .methodology-signature,
+  .methodology-signature-line,
+  .methodology-image {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .methodology-visual {
+    clip-path: none !important;
+    -webkit-clip-path: none !important;
+  }
+}

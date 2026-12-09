@@ -21,10 +21,17 @@ import {
   createBubbleMask,
 } from "../services/services-motion";
 
+import {
+  METHODOLOGY_MOTION,
+  initializeMethodologyMotion,
+} from "../methodology/methodology-motion";
+
 gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
 
 /* =========================================
    AYUSH — MASTER SCROLL CONTROLLER
+
+   LOGICAL SCROLL STOPS
 
    0 = Homepage
    1 = About Us 01
@@ -33,9 +40,10 @@ gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
    4 = Why Choose Us
    5 = Founder Introduction
    6 = Founder Profile
+   7 = Our Methodology
 ========================================= */
 
-export const ABOUT_SCROLL_SEGMENTS = 6;
+export const ABOUT_SCROLL_SEGMENTS = 7;
 
 /* =========================================
    EXISTING ANIMATION CONTROLS
@@ -96,29 +104,16 @@ const ABOUT_MOTION = {
 };
 
 /* =========================================
-   NEW — STAGGERED CONTENT EXCHANGE
+   EXISTING — STAGGERED CONTENT EXCHANGE
 
    Our Services -> Why Choose Us
-
-   All animation phases are normalized
-   between 0 and 1.
-
-   Only this transition uses these controls.
 ========================================= */
 
 export const CONTENT_EXCHANGE_MOTION = {
   forwardDuration: 1.2,
   reverseDuration: 1.2,
 
-  /*
-    The scroll tween uses linear progress.
-    Individual animation phases apply
-    their own smooth easing.
-  */
-
   ease: "none",
-
-  /* Services heading retracts upwards */
 
   heading: {
     start: 0,
@@ -126,8 +121,6 @@ export const CONTENT_EXCHANGE_MOTION = {
 
     travel: 15,
   },
-
-  /* Five services retract sequentially */
 
   cards: {
     start: 0,
@@ -138,19 +131,10 @@ export const CONTENT_EXCHANGE_MOTION = {
     travel: 12,
   },
 
-  /* Why Choose Us canvas crossfade */
-
   canvas: {
     start: 0.25,
     end: 0.78,
   },
-
-  /*
-    Remap the original company reveal.
-
-    Preserves its sidebar, introduction,
-    statistics stagger and number counters.
-  */
 
   company: {
     start: 0.2,
@@ -192,27 +176,19 @@ function clamp(value: number) {
   return Math.max(0, Math.min(1, value));
 }
 
-/* Smoothstep easing */
-
 function smooth(value: number) {
   const progress = clamp(value);
 
   return progress * progress * (3 - 2 * progress);
 }
 
-/* Individual animation phase */
-
 function phase(progress: number, start: number, end: number) {
   return smooth((progress - start) / Math.max(0.00001, end - start));
 }
 
-/* Linear progress remapping */
-
 function remap(progress: number, start: number, end: number) {
   return clamp((progress - start) / Math.max(0.00001, end - start));
 }
-
-/* Save existing inline CSS */
 
 function saveProperties(
   element: HTMLElement,
@@ -226,8 +202,6 @@ function saveProperties(
     priority: element.style.getPropertyPriority(property),
   }));
 }
-
-/* Restore existing inline CSS */
 
 function restoreProperties(element: HTMLElement, properties: SavedProperty[]) {
   properties.forEach(({ property, value, priority }) => {
@@ -269,6 +243,9 @@ export function initializeAboutMotion({
     ".about-unit-two.founder-stage",
   );
 
+  const methodologyElement =
+    section.querySelector<HTMLElement>(".methodology-stage");
+
   const headingElement =
     headingWords[0]?.closest<HTMLElement>(".about-heading");
 
@@ -286,6 +263,7 @@ export function initializeAboutMotion({
     !servicesElement ||
     !companyElement ||
     !founderElement ||
+    !methodologyElement ||
     !headingElement ||
     !expansion
   ) {
@@ -294,18 +272,21 @@ export function initializeAboutMotion({
     return () => {};
   }
 
+  /* Explicit non-null references */
+
   const track: HTMLElement = trackElement;
-
   const services: HTMLElement = servicesElement;
-
   const company: HTMLElement = companyElement;
-
   const founder: HTMLElement = founderElement;
+
+  const methodology: HTMLElement = methodologyElement;
 
   const heading: HTMLElement = headingElement;
 
+  const homeLayers: HTMLElement[] = [homeBackground, homeContent];
+
   /* =====================================
-     SERVICES EXCHANGE ELEMENTS
+     EXISTING SERVICES EXCHANGE ELEMENTS
   ===================================== */
 
   const servicesHeader =
@@ -317,18 +298,28 @@ export function initializeAboutMotion({
 
   const exchangeElements: HTMLElement[] = [
     ...(servicesHeader ? [servicesHeader] : []),
-
     ...servicesTiles,
   ];
 
   /* =====================================
      PHYSICAL PANELS
 
-     About Us 01 and 02 share a panel.
-     Founder and Profile share a panel.
+     About Us 01 and 02 share one panel.
+
+     Founder Introduction and Profile
+     share one panel.
+
+     Five physical panels.
+     Seven logical scroll transitions.
   ===================================== */
 
-  const panels: HTMLElement[] = [stage, services, company, founder];
+  const panels: HTMLElement[] = [
+    stage,
+    services,
+    company,
+    founder,
+    methodology,
+  ];
 
   const segmentCount = ABOUT_SCROLL_SEGMENTS;
 
@@ -344,7 +335,6 @@ export function initializeAboutMotion({
     let disposed = false;
 
     let master: ScrollTrigger | null = null;
-
     let recoveryFrame: number | null = null;
 
     let lastLogicalPosition = -1;
@@ -353,7 +343,6 @@ export function initializeAboutMotion({
 
     let wheelLocked = false;
     let wheelTravel = 0;
-
     let wheelDirection: ScrollDirection = 1;
 
     let wheelTimer: number | undefined;
@@ -364,16 +353,14 @@ export function initializeAboutMotion({
     let touchGesture: TouchGesture | null = null;
 
     let parallaxBackdropActive = false;
-
     let contentExchangeActive = false;
+    let methodologyRevealActive = false;
 
     const events = new AbortController();
 
     /* ===================================
          SAVE ORIGINAL HOMEPAGE STYLES
       =================================== */
-
-    const homeLayers: HTMLElement[] = [homeBackground, homeContent];
 
     const originalHomeStyles = homeLayers.map((layer) =>
       saveProperties(layer, [
@@ -416,28 +403,24 @@ export function initializeAboutMotion({
       "background-image",
     ]);
 
-    /* ===================================
-         SAVE CONTENT EXCHANGE STYLES
-
-         The existing Services parallax
-         module also controls transforms.
-
-         These styles are restored before
-         handing control back to that module.
-      =================================== */
-
     const originalExchangeStyles = exchangeElements.map((element) =>
       saveProperties(element, ["opacity", "transform", "will-change"]),
     );
 
     const originalCompanyOpacity = saveProperties(company, ["opacity"]);
 
+    const originalMethodologyOpacity = saveProperties(methodology, ["opacity"]);
+
     const originalServicesInert = services.inert;
+
+    const originalMethodologyInert = methodology.inert;
 
     const originalCovered = stage.hasAttribute("data-about-covered");
 
     /* ===================================
          SHARED STICKY SCROLL STRUCTURE
+
+         0.85 × 7 × 100 = 595svh
       =================================== */
 
     track.style.setProperty(
@@ -453,10 +436,7 @@ export function initializeAboutMotion({
     track.classList.add("ayush-cascade-ready");
 
     /* ===================================
-         EXISTING VISUAL MODULES
-
-         No new ScrollTrigger or
-         independent wheel controller.
+         INITIALIZE ALL VISUAL MODULES
       =================================== */
 
     const aboutContentMotion = initializeAboutContentMotion(stage, heading);
@@ -469,11 +449,10 @@ export function initializeAboutMotion({
 
     const founderEntrance = initializeFounderEntrance(founder, company);
 
-    /* ===================================
-         EDITORIAL PARALLAX BACKDROP
+    const methodologyMotion = initializeMethodologyMotion(methodology, founder);
 
-         Existing About Us -> Services
-         transition remains unchanged.
+    /* ===================================
+         EXISTING EDITORIAL PARALLAX BACKDROP
       =================================== */
 
     function setParallaxBackdrop(active: boolean) {
@@ -495,18 +474,11 @@ export function initializeAboutMotion({
     }
 
     /* ===================================
-         RESTORE EXCHANGE ELEMENTS
-
-         Important for reverse scrolling.
-
-         Prevents hidden cards, residual
-         translations and incorrect opacity.
+         RESTORE CONTENT EXCHANGE STYLES
       =================================== */
 
     function restoreContentExchange() {
-      if (!contentExchangeActive) {
-        return;
-      }
+      if (!contentExchangeActive) return;
 
       contentExchangeActive = false;
 
@@ -518,16 +490,7 @@ export function initializeAboutMotion({
     }
 
     /* ===================================
-         NEW — STAGGERED CONTENT EXCHANGE
-
-         0 = Our Services
-         1 = Why Choose Us
-
-         This renderer is deterministic.
-
-         The same progress produces the
-         same visual state in both scroll
-         directions.
+         EXISTING STAGGERED CONTENT EXCHANGE
       =================================== */
 
     function renderContentExchange(value: number) {
@@ -535,9 +498,7 @@ export function initializeAboutMotion({
 
       contentExchangeActive = true;
 
-      /* =================================
-           01 — RETRACT SERVICES HEADING
-        ================================= */
+      /* Heading retraction */
 
       const headingProgress = phase(
         progress,
@@ -555,15 +516,7 @@ export function initializeAboutMotion({
         servicesHeader.style.willChange = "transform, opacity";
       }
 
-      /* =================================
-           02 — STAGGERED TILE RETRACTION
-
-           Each tile moves upwards from
-           its existing mosaic position.
-
-           No changes to tile dimensions,
-           colours or hover layers.
-        ================================= */
+      /* Staggered card retraction */
 
       servicesTiles.forEach((tile, index) => {
         const start =
@@ -582,14 +535,7 @@ export function initializeAboutMotion({
         tile.style.willChange = "transform, opacity";
       });
 
-      /* =================================
-           03 — INCOMING COMPANY CANVAS
-
-           No curtain mask.
-
-           The Why Choose Us background
-           gradually replaces Services.
-        ================================= */
+      /* Incoming company canvas */
 
       const canvasProgress = phase(
         progress,
@@ -601,31 +547,57 @@ export function initializeAboutMotion({
     }
 
     /* ===================================
+         RESTORE METHODOLOGY CANVAS
+
+         Prevent residual opacity when
+         reversing into the founder page.
+      =================================== */
+
+    function restoreMethodologyReveal() {
+      if (!methodologyRevealActive) return;
+
+      methodologyRevealActive = false;
+
+      restoreProperties(methodology, originalMethodologyOpacity);
+    }
+
+    /* ===================================
          MASTER PHYSICAL PANEL RENDERER
 
-         Internal progress:
+         Internal logical progress:
 
          0 = About Us 01
          1 = About Us 02
-         2 = Our Services
+         2 = Services
          3 = Why Choose Us
          4 = Founder Introduction
          5 = Founder Profile
+         6 = Methodology
       =================================== */
 
     function renderVerticalReveal(value: number) {
       const progress = Math.max(0, Math.min(segmentCount - 1, value));
 
       /* =================================
-           CALCULATE PHYSICAL PANEL POSITION
+           PHYSICAL PANEL PROGRESS
 
            0 = About Us
            1 = Our Services
            2 = Why Choose Us
            3 = Founder
+           4 = Methodology
+
+           Hold physical panel 3 while
+           Founder Introduction changes
+           into Founder Profile.
         ================================= */
 
-      const panelProgress = Math.max(0, Math.min(3, progress - 1));
+      const panelProgress =
+        progress <= 4
+          ? Math.max(0, progress - 1)
+          : progress <= 5
+            ? 3
+            : Math.min(4, progress - 2);
 
       const lowerIndex = Math.min(panels.length - 2, Math.floor(panelProgress));
 
@@ -650,32 +622,31 @@ export function initializeAboutMotion({
       const isFounderEntrance =
         lowerIndex === 2 && upperIndex === 3 && !atStart && !atEnd;
 
+      const isMethodologyReveal =
+        lowerIndex === 3 && upperIndex === 4 && !atStart && !atEnd;
+
       /* =================================
-           CLEAN UP PREVIOUS EXCHANGE
-
-           Restore before Services motion
-           renders the next frame.
-
-           This avoids transform conflicts
-           with Editorial Parallax.
+           RESTORE PREVIOUS TRANSITION STATE
         ================================= */
 
-      if (!isContentExchange && contentExchangeActive) {
+      if (!isContentExchange) {
         restoreContentExchange();
       }
 
+      if (!isMethodologyReveal) {
+        restoreMethodologyReveal();
+      }
+
       /* =================================
-           EXISTING ABOUT US TYPOGRAPHY
+           01 — EXISTING ABOUT US TYPOGRAPHY
         ================================= */
 
       aboutContentMotion.render(clamp(progress));
 
       /* =================================
-           EXISTING SERVICES PARALLAX
+           02 — EXISTING EDITORIAL PARALLAX
 
            About Us 02 -> Our Services
-
-           Uses the original 2.0s animation.
         ================================= */
 
       const servicesProgress = clamp(progress - 1);
@@ -683,21 +654,12 @@ export function initializeAboutMotion({
       const servicesParallax = servicesMotion.render(servicesProgress);
 
       /* =================================
-           NEW CONTENT EXCHANGE PROGRESS
+           03 — EXISTING CONTENT EXCHANGE
 
-           Services -> Why Choose Us
+           Our Services -> Why Choose Us
         ================================= */
 
       const exchangeProgress = clamp(progress - 2);
-
-      /*
-          Keep the original company motion,
-          but delay its starting point so
-          the Services cards have time
-          to retract first.
-
-          Do not apply its old curtain mask.
-        */
 
       const companyProgress = remap(
         exchangeProgress,
@@ -708,25 +670,38 @@ export function initializeAboutMotion({
       companyMotion.render(companyProgress);
 
       /* =================================
-           EXISTING FOUNDER ENTRANCE
+           04 — EXISTING FOUNDER ENTRANCE
         ================================= */
 
       const founderMask = founderEntrance.render(clamp(progress - 3));
 
       /* =================================
-           EXISTING SHARED FOUNDER PORTRAIT
+           05 — EXISTING SHARED PORTRAIT
+
+           Founder Introduction -> Profile
+
+           Keep at progress 1 when
+           entering Our Methodology.
         ================================= */
 
       founderMotion.render(clamp(progress - 4));
 
       /* =================================
-           EXISTING PARALLAX BACKDROP
+           06 — NEW SEQUENTIAL INK REVEAL
+
+           Founder Profile -> Methodology
         ================================= */
+
+      const methodologyProgress = clamp(progress - 5);
+
+      const methodologyOpacity = methodologyMotion.render(methodologyProgress);
+
+      /* Preserve original parallax backdrop */
 
       setParallaxBackdrop(isServicesParallax);
 
       /* =================================
-           PANEL VISIBILITY AND MOVEMENT
+           PHYSICAL PANEL RENDERING
         ================================= */
 
       panels.forEach((panel, index) => {
@@ -739,18 +714,17 @@ export function initializeAboutMotion({
         let zIndex = index + 1;
 
         let mask = "none";
-
         let transform = "none";
 
         let transformOrigin = "center center";
 
         let willChange = "auto";
 
-        /* =============================
-               ABOUT US 02 -> SERVICES
+        /* ===============================
+             ABOUT US 02 -> SERVICES
 
-               ORIGINAL EDITORIAL PARALLAX
-            ============================= */
+             Existing Editorial Parallax.
+          =============================== */
 
         if (isServicesParallax) {
           if (index === 0) {
@@ -772,51 +746,55 @@ export function initializeAboutMotion({
           }
         } else if (isContentExchange) {
 
-        /* =============================
-               SERVICES -> WHY CHOOSE US
+        /* ===============================
+             SERVICES -> WHY CHOOSE US
 
-               NEW STAGGERED CONTENT EXCHANGE
-
-               Both panels remain stationary.
-
-               Only their content moves.
-               Incoming canvas crossfades.
-
-               No curtain, bubble or sudden
-               physical panel replacement.
-            ============================= */
+             Existing Content Exchange.
+          =============================== */
           if (index === 1) {
             zIndex = 2;
-
-            mask = "none";
-
-            transform = "none";
           }
 
           if (index === 2) {
             zIndex = 3;
 
-            mask = "none";
-
-            transform = "none";
-
             willChange = "opacity";
           }
         } else if (isFounderEntrance && index === 3) {
 
-        /* =============================
-               WHY CHOOSE US -> FOUNDER
+        /* ===============================
+             WHY CHOOSE US -> FOUNDER
 
-               ORIGINAL CINEMATIC APERTURE
-            ============================= */
+             Existing Cinematic Aperture.
+          =============================== */
           mask = founderMask;
 
           willChange = "clip-path";
+        } else if (isMethodologyReveal) {
+
+        /* ===============================
+             FOUNDER PROFILE -> METHODOLOGY
+
+             New Sequential Ink Reveal.
+
+             Both canvases remain stationary.
+             The founder portrait retracts
+             while methodology fades above it.
+          =============================== */
+          if (index === 3) {
+            zIndex = 4;
+          }
+
+          if (index === 4) {
+            zIndex = 5;
+
+            willChange = "opacity";
+          }
         }
 
-        /* =============================
-               APPLY CURRENT PANEL FRAME
-            ============================= */
+        /* ===============================
+             APPLY PANEL STATE
+          =============================== */
 
         panel.style.zIndex = String(zIndex);
 
@@ -840,11 +818,8 @@ export function initializeAboutMotion({
       /* =================================
            APPLY CONTENT EXCHANGE LAST
 
-           Services parallax has finished
-           rendering its transforms.
-
-           The exchange renderer may now
-           safely control the outgoing tiles.
+           Prevent conflicts with the
+           existing Services motion module.
         ================================= */
 
       if (isContentExchange) {
@@ -854,11 +829,21 @@ export function initializeAboutMotion({
       }
 
       /* =================================
-           SERVICES INTERACTION PROTECTION
+           APPLY METHODOLOGY CANVAS OPACITY
+        ================================= */
 
-           Enable colour hover and keyboard
-           input only at the completed
-           Services scroll stop.
+      if (isMethodologyReveal) {
+        methodologyRevealActive = true;
+
+        methodology.style.opacity = String(methodologyOpacity);
+
+        founder.style.pointerEvents = "none";
+
+        methodology.style.pointerEvents = "none";
+      }
+
+      /* =================================
+           SERVICES INTERACTION PROTECTION
         ================================= */
 
       const servicesInteractive = Math.abs(progress - 2) <= 0.00001;
@@ -868,7 +853,23 @@ export function initializeAboutMotion({
       services.style.pointerEvents = servicesInteractive ? "auto" : "none";
 
       /* =================================
-           ORIGINAL ABOUT US VIDEO CONTROL
+           METHODOLOGY INTERACTION PROTECTION
+
+           Allow native internal scrolling
+           on smaller viewports only when
+           the section is fully revealed.
+        ================================= */
+
+      const methodologyInteractive = Math.abs(progress - 6) <= 0.00001;
+
+      methodology.inert = !methodologyInteractive;
+
+      methodology.style.pointerEvents = methodologyInteractive
+        ? "auto"
+        : "none";
+
+      /* =================================
+           ORIGINAL BACKGROUND VIDEO CONTROL
         ================================= */
 
       const covered = panelProgress >= 0.99999;
@@ -880,8 +881,6 @@ export function initializeAboutMotion({
 
     /* ===================================
          ORIGINAL HOMEPAGE BUBBLE SWIPE
-
-         Same geometry and timing.
       =================================== */
 
     function renderSurface(value: number) {
@@ -958,7 +957,6 @@ export function initializeAboutMotion({
         scale: 1,
 
         y: 0,
-
         yPercent: 0,
 
         duration: ABOUT_MOTION.background.duration,
@@ -1009,9 +1007,7 @@ export function initializeAboutMotion({
       =================================== */
 
     function getScrollBounds(trigger = master) {
-      if (!trigger) {
-        return null;
-      }
+      if (!trigger) return null;
 
       const maxScroll = ScrollTrigger.maxScroll(window);
 
@@ -1026,6 +1022,7 @@ export function initializeAboutMotion({
       return {
         start,
         end,
+
         distance: end - start,
       };
     }
@@ -1033,8 +1030,8 @@ export function initializeAboutMotion({
     /* ===================================
          SINGLE SOURCE OF TRUTH
 
-         Window scroll position determines
-         every visual frame.
+         Actual window scroll determines
+         the entire visual state.
       =================================== */
 
     function syncFromScroll(force = false, trigger = master) {
@@ -1044,9 +1041,7 @@ export function initializeAboutMotion({
 
       const bounds = getScrollBounds(trigger);
 
-      if (!bounds) {
-        return;
-      }
+      if (!bounds) return;
 
       const raw =
         clamp((window.scrollY - bounds.start) / bounds.distance) * segmentCount;
@@ -1071,11 +1066,6 @@ export function initializeAboutMotion({
       renderSurface(clamp(firstSegment / ABOUT_MOTION.surface.duration));
 
       renderVerticalReveal(Math.max(0, logical - 1));
-
-      /*
-          Cache only after all visual
-          modules finish rendering.
-        */
 
       lastLogicalPosition = logical;
     }
@@ -1111,14 +1101,11 @@ export function initializeAboutMotion({
     function getStops() {
       const bounds = getScrollBounds();
 
-      if (!bounds) {
-        return null;
-      }
+      if (!bounds) return null;
 
       return Array.from(
-        {
-          length: segmentCount + 1,
-        },
+        { length: segmentCount + 1 },
+
         (_, index) =>
           Math.round(bounds.start + (bounds.distance * index) / segmentCount),
       );
@@ -1127,9 +1114,7 @@ export function initializeAboutMotion({
     function getDestination(direction: ScrollDirection) {
       const stops = getStops();
 
-      if (!stops) {
-        return null;
-      }
+      if (!stops) return null;
 
       const current = window.scrollY;
 
@@ -1138,9 +1123,7 @@ export function initializeAboutMotion({
           (stop) => stop > current + config.tolerance,
         );
 
-        if (index < 0) {
-          return null;
-        }
+        if (index < 0) return null;
 
         return {
           position: stops[index],
@@ -1169,12 +1152,9 @@ export function initializeAboutMotion({
 
       const bounds = getScrollBounds();
 
-      if (!bounds) {
-        return false;
-      }
+      if (!bounds) return false;
 
       const current = window.scrollY;
-
       const tolerance = config.tolerance;
 
       if (
@@ -1209,7 +1189,6 @@ export function initializeAboutMotion({
       }
 
       wheelTravel = 0;
-
       wheelLocked = false;
     }
 
@@ -1222,7 +1201,6 @@ export function initializeAboutMotion({
         wheelTimer = undefined;
 
         wheelLocked = false;
-
         wheelTravel = 0;
       }, config.gestureIdleDelay);
     }
@@ -1248,9 +1226,7 @@ export function initializeAboutMotion({
 
       const next = getDestination(direction);
 
-      if (!next) {
-        return;
-      }
+      if (!next) return;
 
       clearSettleTimer();
 
@@ -1259,14 +1235,13 @@ export function initializeAboutMotion({
       /* =================================
            INDEPENDENT TRANSITION TIMINGS
 
-           0: Home -> About Us 01
-           1: About Us 01 -> About Us 02
-           2: About Us 02 -> Services
-           3: Services -> Why Choose Us
-           4: Why Choose Us -> Founder
-           5: Founder -> Founder Profile
-
-           Only segment 3 has changed.
+           0 = Home -> About Us 01
+           1 = About Us 01 -> About Us 02
+           2 = About Us 02 -> Services
+           3 = Services -> Why Choose Us
+           4 = Why Choose Us -> Founder
+           5 = Founder -> Founder Profile
+           6 = Founder Profile -> Methodology
         ================================= */
 
       const motion =
@@ -1280,7 +1255,9 @@ export function initializeAboutMotion({
                 ? CONTENT_EXCHANGE_MOTION
                 : next.segment === 4
                   ? FOUNDER_MOTION.entrance
-                  : FOUNDER_MOTION;
+                  : next.segment === 5
+                    ? FOUNDER_MOTION
+                    : METHODOLOGY_MOTION;
 
       const duration =
         direction === 1 ? motion.forwardDuration : motion.reverseDuration;
@@ -1315,13 +1292,6 @@ export function initializeAboutMotion({
 
           ScrollTrigger.update();
 
-          /*
-                Synchronize the exact endpoint.
-
-                Restores all temporary content
-                exchange styles automatically.
-              */
-
           syncFromScroll(true);
 
           scheduleNativeSettle();
@@ -1345,6 +1315,9 @@ export function initializeAboutMotion({
 
     /* ===================================
          NESTED SCROLL COMPATIBILITY
+
+         Allow scrolling inside forms,
+         menus and smaller viewport layouts.
       =================================== */
 
     function shouldIgnoreInput(event: Event, direction: ScrollDirection) {
@@ -1370,9 +1343,7 @@ export function initializeAboutMotion({
 
         const scrollable = /auto|scroll|overlay/.test(style.overflowY);
 
-        if (!scrollable) {
-          continue;
-        }
+        if (!scrollable) continue;
 
         if (node.scrollHeight <= node.clientHeight + 1) {
           continue;
@@ -1435,7 +1406,7 @@ export function initializeAboutMotion({
         return;
       }
 
-      /* PREVENT INTERRUPTED TRANSITIONS */
+      /* Preserve existing scroll buffer */
 
       if (scrollTween || wheelLocked) {
         if (event.cancelable) {
@@ -1472,7 +1443,6 @@ export function initializeAboutMotion({
       }
 
       wheelLocked = true;
-
       wheelTravel = 0;
 
       transitionTo(direction);
@@ -1493,7 +1463,6 @@ export function initializeAboutMotion({
 
       touchGesture = {
         startX: touch.clientX,
-
         startY: touch.clientY,
 
         consumed: false,
@@ -1622,6 +1591,9 @@ export function initializeAboutMotion({
 
     /* ===================================
          NATIVE SCROLL SETTLEMENT
+
+         Recover if native scrolling
+         leaves a page between stops.
       =================================== */
 
     function scheduleNativeSettle() {
@@ -1637,12 +1609,9 @@ export function initializeAboutMotion({
       }
 
       const bounds = getScrollBounds();
-
       const stops = getStops();
 
-      if (!bounds || !stops) {
-        return;
-      }
+      if (!bounds || !stops) return;
 
       const current = window.scrollY;
 
@@ -1723,9 +1692,13 @@ export function initializeAboutMotion({
     }
 
     /* ===================================
-         EXISTING NAVBAR COMPATIBILITY
+         NAVBAR COMPATIBILITY
 
-         Services targets logical stop 3.
+         Preserve existing Home, About Us
+         and Services navigation.
+
+         Methodology supports logical stop 7
+         if a navbar link is added later.
       =================================== */
 
     function handleNavigationClick(event: MouseEvent) {
@@ -1747,40 +1720,43 @@ export function initializeAboutMotion({
       }
 
       const link = target.closest<HTMLAnchorElement>(
-        'a[href="#home"], a[href="#about"], a[href="#services"]',
+        'a[href="#home"], a[href="#about"], a[href="#services"], a[href="#methodology"]',
       );
 
-      if (!link) {
-        return;
-      }
+      if (!link) return;
 
       stopTransition();
 
       resetWheelGesture();
 
-      if (link.hash === "#services") {
-        const stops = getStops();
+      const logicalStop =
+        link.hash === "#services" ? 3 : link.hash === "#methodology" ? 7 : null;
 
-        if (!stops || !isControllerAvailable()) {
-          return;
-        }
-
-        event.preventDefault();
-
-        window.scrollTo(0, stops[3]);
-
-        ScrollTrigger.update();
-
-        syncFromScroll(true);
+      if (logicalStop === null) {
+        return;
       }
+
+      const stops = getStops();
+
+      if (!stops || !isControllerAvailable()) {
+        return;
+      }
+
+      event.preventDefault();
+
+      window.scrollTo(0, stops[logicalStop]);
+
+      ScrollTrigger.update();
+
+      syncFromScroll(true);
     }
 
     /* ===================================
          EXISTING SCROLL STATE RECOVERY
 
-         Browser focus changes,
-         hidden tabs, resize and
-         Safari page restoration.
+         Browser focus, hidden tabs,
+         viewport changes and Safari
+         page restoration.
       =================================== */
 
     function cancelRecovery() {
@@ -1799,7 +1775,6 @@ export function initializeAboutMotion({
       resetWheelGesture();
 
       pointerHeld = false;
-
       touchGesture = null;
     }
 
@@ -1840,7 +1815,10 @@ export function initializeAboutMotion({
     }
 
     /* ===================================
-         REGISTER EVENT LISTENERS
+         EVENT LISTENERS
+
+         AbortController handles removal
+         during cleanup.
       =================================== */
 
     const signal = events.signal;
@@ -1872,9 +1850,7 @@ export function initializeAboutMotion({
       signal,
     });
 
-    window.addEventListener("keydown", handleKeyDown, {
-      signal,
-    });
+    window.addEventListener("keydown", handleKeyDown, { signal });
 
     window.addEventListener("scroll", handleNativeScroll, {
       passive: true,
@@ -1906,25 +1882,15 @@ export function initializeAboutMotion({
       signal,
     });
 
-    window.addEventListener("blur", suspendController, {
-      signal,
-    });
+    window.addEventListener("blur", suspendController, { signal });
 
-    window.addEventListener("focus", recoverController, {
-      signal,
-    });
+    window.addEventListener("focus", recoverController, { signal });
 
-    window.addEventListener("pagehide", suspendController, {
-      signal,
-    });
+    window.addEventListener("pagehide", suspendController, { signal });
 
-    window.addEventListener("pageshow", recoverController, {
-      signal,
-    });
+    window.addEventListener("pageshow", recoverController, { signal });
 
-    document.addEventListener("visibilitychange", handleVisibility, {
-      signal,
-    });
+    document.addEventListener("visibilitychange", handleVisibility, { signal });
 
     ScrollTrigger.addEventListener("refresh", handleRefresh);
 
@@ -1938,9 +1904,7 @@ export function initializeAboutMotion({
 
     scheduleNativeSettle();
 
-    /* ===================================
-         CUSTOM FONT SYNCHRONIZATION
-      =================================== */
+    /* Custom font synchronization */
 
     void document.fonts.ready.then(() => {
       if (!disposed) {
@@ -1965,15 +1929,15 @@ export function initializeAboutMotion({
 
       homeTimeline.kill();
 
-      /* =================================
-           RESTORE CONTENT EXCHANGE FIRST
-        ================================= */
+      /* Restore temporary transition styles */
 
       restoreContentExchange();
 
-      /* =================================
-           DESTROY EXISTING MOTION MODULES
-        ================================= */
+      restoreMethodologyReveal();
+
+      /* Destroy all visual modules */
+
+      methodologyMotion.destroy();
 
       founderEntrance.destroy();
 
@@ -1985,9 +1949,7 @@ export function initializeAboutMotion({
 
       aboutContentMotion.destroy();
 
-      /* =================================
-           RESTORE EXCHANGE ELEMENT STYLES
-        ================================= */
+      /* Restore exchange element styles */
 
       exchangeElements.forEach((element, index) => {
         restoreProperties(element, originalExchangeStyles[index]);
@@ -1995,49 +1957,42 @@ export function initializeAboutMotion({
 
       restoreProperties(company, originalCompanyOpacity);
 
-      contentExchangeActive = false;
+      restoreProperties(methodology, originalMethodologyOpacity);
 
-      /* =================================
-           RESTORE TRACK
-        ================================= */
+      contentExchangeActive = false;
+      methodologyRevealActive = false;
+
+      /* Restore original track */
 
       track.classList.remove("ayush-cascade-ready");
 
       restoreProperties(track, originalTrackStyles);
 
-      /* =================================
-           RESTORE BACKDROP
-        ================================= */
+      /* Restore backdrop */
 
       restoreProperties(section, originalSectionStyles);
 
       parallaxBackdropActive = false;
 
-      /* =================================
-           RESTORE PHYSICAL PANELS
-        ================================= */
+      /* Restore physical panels */
 
       panels.forEach((panel, index) => {
         restoreProperties(panel, originalPanelStyles[index]);
       });
 
-      /* =================================
-           RESTORE HOMEPAGE LAYERS
-        ================================= */
+      /* Restore homepage layers */
 
       homeLayers.forEach((layer, index) => {
         restoreProperties(layer, originalHomeStyles[index]);
       });
 
-      /* =================================
-           RESTORE SERVICES INTERACTION
-        ================================= */
+      /* Restore interaction states */
 
       services.inert = originalServicesInert;
 
-      /* =================================
-           RESTORE VIDEO STATE
-        ================================= */
+      methodology.inert = originalMethodologyInert;
+
+      /* Restore background video state */
 
       stage.toggleAttribute("data-about-covered", originalCovered);
     };
