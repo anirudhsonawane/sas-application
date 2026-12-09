@@ -1,8 +1,16 @@
 import { useEffect, useRef } from "react";
+
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+
 import { ABOUT_SCROLL_SEGMENTS, initializeAboutMotion } from "./about-motion";
+
+import Services from "../services/services";
+
+import CompanyOverview from "../companyOverview/company-overview";
+
 import "./aboutUS.css";
+import "./about-content.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -15,19 +23,13 @@ const BACKGROUND_VIDEO = {
 };
 
 /* =========================================
-   ORIGINAL ANIMATION CONTROLS
+   ORIGINAL SIGNATURE REVEAL
 ========================================= */
 
 const INTRO_MOTION = {
   trigger: {
     startProgress: 0.6,
     resetProgress: 0.15,
-  },
-
-  ink: {
-    duration: 2.4,
-    stagger: 0.12,
-    ease: "power2.inOut",
   },
 };
 
@@ -37,7 +39,7 @@ const SIGNATURE_REVEAL = {
 };
 
 /* =========================================
-   UNIT 01 — ABOUT US
+   ABOUT US 01
 ========================================= */
 
 const COMPANY_INTRO = {
@@ -53,7 +55,50 @@ const COMPANY_INTRO = {
 };
 
 /* =========================================
-   UNIT 03 + 04 — EXISTING FOUNDER
+   ABOUT US 02
+
+   EDITORIAL ASYMMETRY
+========================================= */
+
+const COMPANY_DETAILS = {
+  manifesto: [
+    {
+      text: "BUILT ON",
+      blue: false,
+      punctuation: false,
+    },
+    {
+      text: "EXPERIENCE",
+      blue: false,
+      punctuation: true,
+    },
+    {
+      text: "DRIVEN BY",
+      blue: true,
+      punctuation: false,
+    },
+    {
+      text: "PRECISION",
+      blue: true,
+      punctuation: true,
+    },
+  ],
+
+  eyebrow: "OUR APPROACH",
+
+  subtitle: "Supporting critical pharmaceutical environments",
+
+  description:
+    "We combine technical expertise and practical experience in pharmaceutical validation, specialising in airflow visualisation and aseptic process simulation.",
+
+  additionalDescription:
+    "Our approach is defined by quality, consistency and attention to detail in every assignment.",
+
+  caption: "QUALITY IN EVERY PROCESS.",
+};
+
+/* =========================================
+   EXISTING FOUNDER CONTENT
 ========================================= */
 
 const FOUNDER_CONTENT = {
@@ -78,22 +123,7 @@ const FOUNDER_CONTENT = {
 };
 
 /* =========================================
-   UNIT 05 — OUR COMMITMENT
-========================================= */
-
-const COMMITMENT_CONTENT = {
-  eyebrow: "OUR COMMITMENT",
-
-  headline: ["Quality is", "in the details."],
-
-  tag: "CONSIDERED. CONSISTENT. PRECISE.",
-
-  description:
-    "We approach pharmaceutical validation with technical understanding, practical experience and a commitment to the details that matter.",
-};
-
-/* =========================================
-   SIGNATURE REVEAL + PROGRESSIVE INK
+   ORIGINAL ABOUT US SIGNATURE REVEAL
 ========================================= */
 
 function initializeIntroMotion(section: HTMLElement, intro: HTMLElement) {
@@ -138,7 +168,7 @@ function initializeIntroMotion(section: HTMLElement, intro: HTMLElement) {
     const time = (fraction: number) => fraction * duration;
 
     /* =================================
-         INITIAL SIGNATURE REVEAL STATES
+         INITIAL ANIMATION STATES
       ================================= */
 
     gsap.set(headlineWords, {
@@ -158,6 +188,7 @@ function initializeIntroMotion(section: HTMLElement, intro: HTMLElement) {
     gsap.set(divider, {
       scaleX: 0,
       opacity: 0,
+
       transformOrigin: "left center",
     });
 
@@ -168,11 +199,12 @@ function initializeIntroMotion(section: HTMLElement, intro: HTMLElement) {
 
     gsap.set(dot, {
       scale: 0,
+
       transformOrigin: "center center",
     });
 
     /* =================================
-         ORIGINAL SIGNATURE REVEAL
+         SIGNATURE REVEAL TIMELINE
       ================================= */
 
     const timeline = gsap.timeline({
@@ -188,7 +220,9 @@ function initializeIntroMotion(section: HTMLElement, intro: HTMLElement) {
       quote,
       {
         autoAlpha: 1,
+
         yPercent: 0,
+
         duration: time(0.4),
       },
       time(0.02),
@@ -198,8 +232,11 @@ function initializeIntroMotion(section: HTMLElement, intro: HTMLElement) {
       headlineWords,
       {
         autoAlpha: 1,
+
         yPercent: 0,
+
         duration: time(0.45),
+
         stagger: time(0.095),
       },
       time(0.15),
@@ -209,7 +246,9 @@ function initializeIntroMotion(section: HTMLElement, intro: HTMLElement) {
       divider,
       {
         scaleX: 1,
+
         opacity: 0.55,
+
         duration: time(0.42),
       },
       time(0.32),
@@ -219,7 +258,9 @@ function initializeIntroMotion(section: HTMLElement, intro: HTMLElement) {
       descriptionLines,
       {
         "--ink-progress": "100%",
+
         duration: time(0.43),
+
         stagger: time(0.065),
       },
       time(0.44),
@@ -229,7 +270,9 @@ function initializeIntroMotion(section: HTMLElement, intro: HTMLElement) {
       attribution,
       {
         autoAlpha: 1,
+
         yPercent: 0,
+
         duration: time(0.33),
       },
       time(0.67),
@@ -239,21 +282,20 @@ function initializeIntroMotion(section: HTMLElement, intro: HTMLElement) {
       dot,
       {
         scale: 1,
+
         duration: time(0.25),
       },
       time(0.72),
     );
 
     /* =================================
-         ABOUT US PLAYBACK CONTROLLER
+         PLAYBACK CONTROLLER
       ================================= */
 
     let hasPlayed = false;
 
     function playIntro() {
-      if (hasPlayed) {
-        return;
-      }
+      if (hasPlayed) return;
 
       hasPlayed = true;
 
@@ -261,9 +303,7 @@ function initializeIntroMotion(section: HTMLElement, intro: HTMLElement) {
     }
 
     function resetIntro() {
-      if (!hasPlayed) {
-        return;
-      }
+      if (!hasPlayed) return;
 
       hasPlayed = false;
 
@@ -271,73 +311,15 @@ function initializeIntroMotion(section: HTMLElement, intro: HTMLElement) {
     }
 
     /* =================================
-         ORIGINAL COMMITMENT INK REVEAL
-      ================================= */
-
-    const commitment = section.querySelector<HTMLElement>(".about-unit-three");
-
-    let commitmentPlayed = false;
-
-    const commitmentAnimation = gsap.timeline({
-      paused: true,
-
-      defaults: {
-        overwrite: "auto",
-      },
-    });
-
-    if (commitment) {
-      const lines = Array.from(
-        commitment.querySelectorAll<HTMLElement>(".about-ink-line"),
-      );
-
-      gsap.set(lines, {
-        "--ink-progress": "0%",
-      });
-
-      const ink = {
-        "--ink-progress": "100%",
-        duration: INTRO_MOTION.ink.duration,
-        stagger: INTRO_MOTION.ink.stagger,
-        ease: INTRO_MOTION.ink.ease,
-      };
-
-      const titles = Array.from(
-        commitment.querySelectorAll<HTMLElement>("h2 .about-ink-line"),
-      );
-
-      const subtitles = Array.from(
-        commitment.querySelectorAll<HTMLElement>("h3 .about-ink-line"),
-      );
-
-      const descriptions = Array.from(
-        commitment.querySelectorAll<HTMLElement>(
-          ".about-editorial-description .about-ink-line",
-        ),
-      );
-
-      if (titles.length) {
-        commitmentAnimation.to(titles, ink, 0);
-      }
-
-      if (subtitles.length) {
-        commitmentAnimation.to(subtitles, ink, 0);
-      }
-
-      if (descriptions.length) {
-        commitmentAnimation.to(descriptions, ink, INTRO_MOTION.ink.stagger * 2);
-      }
-    }
-
-    /* =================================
          UPDATED SCROLL SYNCHRONIZATION
 
-         0 = Homepage
-         1 = About Us
-         2 = Company Review 01
-         3 = Founder Introduction
-         4 = Founder Profile
-         5 = Commitment
+         0 = Home
+         1 = About Us 01
+         2 = About Us 02
+         3 = Our Services
+         4 = Why Choose Us
+         5 = Founder Introduction
+         6 = Founder Profile
       ================================= */
 
     function syncProgress(progress: number) {
@@ -350,23 +332,6 @@ function initializeIntroMotion(section: HTMLElement, intro: HTMLElement) {
         position >= 1.995
       ) {
         resetIntro();
-      }
-
-      const stop = ABOUT_SCROLL_SEGMENTS;
-
-      const arrived = position >= stop - 0.4 && position <= stop + 0.4;
-
-      const covered =
-        position <= stop - 1 + 0.005 || position >= stop + 1 - 0.005;
-
-      if (arrived && !commitmentPlayed) {
-        commitmentPlayed = true;
-
-        commitmentAnimation.play();
-      } else if (covered && commitmentPlayed) {
-        commitmentPlayed = false;
-
-        commitmentAnimation.pause(0);
       }
     }
 
@@ -420,16 +385,12 @@ function initializeIntroMotion(section: HTMLElement, intro: HTMLElement) {
       if (observer.isActive || observer.progress === 1) {
         playIntro();
       }
-
-      commitmentAnimation.progress(1).pause();
     }
 
     return () => {
       observer.kill();
 
       timeline.kill();
-
-      commitmentAnimation.kill();
     };
   });
 
@@ -531,7 +492,7 @@ export default function AboutUs() {
     };
 
     /* ===================================
-       START AND STOP ANIMATIONS
+       START / STOP ANIMATIONS
     =================================== */
 
     const startAboutMotion = () => {
@@ -594,9 +555,7 @@ export default function AboutUs() {
 
     const visibilityObserver = new IntersectionObserver(
       ([entry]) => {
-        if (!entry) {
-          return;
-        }
+        if (!entry) return;
 
         isVisible = entry.isIntersecting;
 
@@ -626,7 +585,7 @@ export default function AboutUs() {
     syncVideoPlayback();
 
     /* ===================================
-       CLEANUP
+       COMPLETE CLEANUP
     =================================== */
 
     return () => {
@@ -655,10 +614,14 @@ export default function AboutUs() {
       aria-labelledby="about-heading"
     >
       {/* =================================
-          UNIT 01 — ORIGINAL ABOUT US
+          ABOUT US 01 + ABOUT US 02
+
+          BOTH SHARE THE SAME STAGE
       ================================= */}
 
       <div ref={stageRef} className="about-stage">
+        {/* ORIGINAL ANIMATED BACKGROUND */}
+
         <div
           ref={backgroundRef}
           className="about-background"
@@ -684,7 +647,15 @@ export default function AboutUs() {
           />
         </div>
 
+        {/* OFF-WHITE CANVAS FOR ABOUT US 02 */}
+
+        <div className="about-expansion-paper" aria-hidden="true" />
+
+        {/* SHARED ABOUT US CONTENT */}
+
         <div className="about-content">
+          {/* SHARED HEADING */}
+
           <h2
             ref={headingRef}
             id="about-heading"
@@ -699,6 +670,10 @@ export default function AboutUs() {
               <span className="about-heading-word">Us</span>
             </span>
           </h2>
+
+          {/* =================================
+              ABOUT US 01
+          ================================= */}
 
           <div ref={introRef} className="about-intro">
             <span className="about-intro-quote" aria-hidden="true">
@@ -737,7 +712,86 @@ export default function AboutUs() {
               </span>
             </div>
           </div>
+
+          {/* =================================
+              ABOUT US 02
+
+              EDITORIAL ASYMMETRY
+          ================================= */}
+
+          <div
+            className="about-expansion"
+            role="region"
+            aria-label="Company information"
+          >
+            {/* STATIC FALLBACK HEADING */}
+
+            <div className="about-expansion-static-title" aria-hidden="true">
+              About Us
+            </div>
+
+            <div className="about-expansion-layout">
+              {/* LEFT — MANIFESTO */}
+
+              <h3
+                className="about-expansion-manifesto"
+                aria-label="Built on experience. Driven by precision."
+              >
+                {COMPANY_DETAILS.manifesto.map((line) => (
+                  <span
+                    key={line.text}
+                    aria-hidden="true"
+                    className={[
+                      "about-expansion-line",
+
+                      line.blue ? "about-expansion-line-blue" : "",
+                    ]
+                      .filter(Boolean)
+                      .join(" ")}
+                  >
+                    {line.text}
+
+                    {line.punctuation && (
+                      <span className="about-expansion-punctuation">.</span>
+                    )}
+                  </span>
+                ))}
+              </h3>
+
+              {/* RIGHT — COMPANY INFORMATION */}
+
+              <div className="about-expansion-information">
+                <div className="about-expansion-copy">
+                  <span className="about-expansion-eyebrow">
+                    {COMPANY_DETAILS.eyebrow}
+                  </span>
+
+                  <h3 className="about-expansion-subtitle">
+                    {COMPANY_DETAILS.subtitle}
+
+                    <span className="about-expansion-punctuation">.</span>
+                  </h3>
+
+                  <div className="about-expansion-divider" aria-hidden="true" />
+
+                  <p className="about-expansion-description">
+                    {COMPANY_DETAILS.description}
+                  </p>
+
+                  <p className="about-expansion-description">
+                    {COMPANY_DETAILS.additionalDescription}
+                  </p>
+
+                  <div className="about-expansion-caption">
+                    {COMPANY_DETAILS.caption}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
+
+        {/* ORIGINAL COMPANY AFFILIATION */}
 
         <aside
           className="about-company-signature"
@@ -750,17 +804,28 @@ export default function AboutUs() {
       </div>
 
       {/* =================================
-          UNIT 02 — COMPANY REVIEW 01
+          OUR SERVICES
 
-          NEW CERTIFICATION GALLERY
-          FLOATING DOCUMENT REVEAL
+          NEW ARCHITECTURAL MOSAIC
+
+          Revealed using the same Bubble
+          Swipe geometry as the homepage.
       ================================= */}
 
-      {/* =================================
-          UNIT 03 + 04 — SHARED FOUNDER
+      <Services />
 
-          One physical panel.
-          Two logical scroll positions.
+      {/* =================================
+          WHY CHOOSE US
+
+          EXISTING COMPANY STATISTICS
+      ================================= */}
+
+      <CompanyOverview />
+
+      {/* =================================
+          OUR FOUNDER + FOUNDER PROFILE
+
+          EXISTING SHARED PORTRAIT
       ================================= */}
 
       <section
@@ -774,12 +839,10 @@ export default function AboutUs() {
         <div className="founder-photo-panel" aria-hidden="true" />
 
         {/* =================================
-            UNIT 03 — FOUNDER COVER
+            FOUNDER INTRODUCTION
         ================================= */}
 
         <div className="founder-cover" aria-hidden="true">
-          {/* Upper-left dot remains hidden. */}
-
           <div
             className="founder-cover-header"
             hidden
@@ -790,8 +853,6 @@ export default function AboutUs() {
               <span className="founder-rose-dot" />
             </span>
           </div>
-
-          {/* Existing oversized heading */}
 
           <h2 className="founder-cover-heading" aria-label="Meet the Founder">
             <span className="founder-cover-about">MEET</span>
@@ -833,7 +894,7 @@ export default function AboutUs() {
             </span>
           </div>
 
-          {/* EXISTING FOUNDER IDENTITY */}
+          {/* FOUNDER IDENTITY */}
 
           <div className="founder-cover-index">
             <p>{FOUNDER_CONTENT.name}</p>
@@ -844,8 +905,6 @@ export default function AboutUs() {
               {FOUNDER_CONTENT.attribution}
             </div>
           </div>
-
-          {/* Decorative circles remain hidden */}
 
           <div
             className="founder-cover-circles founder-cover-circles-right"
@@ -875,12 +934,10 @@ export default function AboutUs() {
         </div>
 
         {/* =================================
-            UNIT 04 — FOUNDER PROFILE
+            FOUNDER PROFILE
         ================================= */}
 
         <div className="founder-profile">
-          {/* Existing hidden profile header */}
-
           <header
             className="founder-profile-header"
             hidden
@@ -889,7 +946,7 @@ export default function AboutUs() {
           >
             <span>
               <span className="founder-rose-dot" />
-              04 / THE FOUNDER
+              THE FOUNDER
             </span>
 
             <span className="founder-profile-header-company">
@@ -898,8 +955,6 @@ export default function AboutUs() {
           </header>
 
           <div className="founder-profile-content">
-            {/* Existing hidden designation */}
-
             <div
               className="founder-profile-role"
               hidden
@@ -911,19 +966,13 @@ export default function AboutUs() {
               {FOUNDER_CONTENT.attribution}
             </div>
 
-            {/* EXISTING OUR VISION HEADING */}
-
             <h2 id="founder-profile-title" className="founder-profile-title">
               {FOUNDER_CONTENT.headline.join(" ")}
             </h2>
 
-            {/* Pink quotation mark */}
-
             <div className="founder-profile-quote" aria-hidden="true">
               “
             </div>
-
-            {/* Founder statement */}
 
             <h3 className="founder-profile-statement">
               {FOUNDER_CONTENT.statement.map((line) => (
@@ -931,17 +980,11 @@ export default function AboutUs() {
               ))}
             </h3>
 
-            {/* Founder description */}
-
             <p className="founder-profile-description">
               {FOUNDER_CONTENT.description}
             </p>
 
-            {/* Existing horizontal divider */}
-
             <div className="founder-profile-divider" aria-hidden="true" />
-
-            {/* Existing hidden attribution */}
 
             <div
               className="founder-profile-attribution"
@@ -954,13 +997,9 @@ export default function AboutUs() {
             </div>
           </div>
 
-          {/* Existing portrait caption */}
-
           <div className="founder-portrait-caption">
             {FOUNDER_CONTENT.micro}
           </div>
-
-          {/* Existing hidden footer */}
 
           <footer
             className="founder-profile-footer"
@@ -974,58 +1013,11 @@ export default function AboutUs() {
       </section>
 
       {/* =================================
-          UNIT 05 — OUR COMMITMENT
+          CONTACT US + FOOTER
 
-          Original class names retained.
+          Both will share one final panel.
+          Reserved for future implementation.
       ================================= */}
-
-      <section
-        className="about-editorial-unit about-unit-three"
-        aria-labelledby="about-unit-three-title"
-      >
-        <div className="about-editorial-chapter">
-          <span>05</span>
-          {" / ABOUT US"}
-        </div>
-
-        <div className="about-unit-three-heading">
-          <div className="about-editorial-eyebrow">
-            <span className="about-editorial-dot" aria-hidden="true" />
-
-            {COMMITMENT_CONTENT.eyebrow}
-          </div>
-
-          <h2 id="about-unit-three-title" className="about-unit-three-title">
-            <span className="about-ink-line">
-              {COMMITMENT_CONTENT.headline[0]}{" "}
-            </span>
-
-            <span className="about-ink-line about-editorial-indent">
-              {COMMITMENT_CONTENT.headline[1]}
-            </span>
-          </h2>
-        </div>
-
-        <div className="about-unit-three-lower">
-          <div className="about-editorial-tag">
-            <span className="about-editorial-dot" aria-hidden="true" />
-
-            {COMMITMENT_CONTENT.tag}
-          </div>
-
-          <p className="about-editorial-description">
-            <span className="about-ink-line">
-              {COMMITMENT_CONTENT.description}
-            </span>
-          </p>
-        </div>
-
-        <footer className="about-editorial-footer">
-          <span>AYUSH PHARMA &amp; ENGINEERING</span>
-
-          <span>OUR COMMITMENT / 05</span>
-        </footer>
-      </section>
     </section>
   );
 }

@@ -1,0 +1,729 @@
+/* =========================================
+   AYUSH PHARMA & ENGINEERING
+
+   COMPANY OVERVIEW — WHY US
+========================================= */
+
+/* =========================================
+   CUSTOM FONT
+========================================= */
+
+@font-face {
+  font-family: "Soiren";
+  src: url("/fonts/soiren.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* =========================================
+   MASTER DESIGN CONTROLS
+========================================= */
+
+.about-editorial-unit.company-overview {
+  /* Colour palette */
+
+  --stats-background: #f2f2f0;
+  --stats-card-background: #ffffff;
+  --stats-navy: #101b45;
+  --stats-accent: #ff2d55;
+  --stats-muted: #62697d;
+  --stats-watermark: #f1f1f4;
+
+  /* Layout controls */
+
+  --stats-page-padding: 5%;
+  --stats-content-top: 17%;
+  --stats-content-bottom: 9%;
+
+  --stats-sidebar-width: 24%;
+  --stats-column-gap: 3%;
+
+  --stats-card-gap: 0.65vw;
+  --stats-card-padding: 1.45vw;
+  --stats-card-radius: 4px;
+
+  /* Typography controls */
+
+  --stats-intro-font: "Soiren", sans-serif;
+
+  --stats-heading-size: clamp(42px, min(6.2vw, 10svh), 110px);
+
+  --stats-intro-size: clamp(18px, min(2.5vw, 4.4svh), 46px);
+
+  --stats-number-size: clamp(32px, 5.5vw, 105px);
+
+  --stats-watermark-size: clamp(70px, 12vw, 220px);
+
+  --stats-card-title-size: clamp(12px, 1.35vw, 25px);
+
+  --stats-description-size: clamp(11px, 1.05vw, 19px);
+
+  --stats-micro-size: clamp(9px, 0.95vw, 15px);
+
+  /* Animation controls */
+
+  --stats-reveal-distance: 45px;
+  --stats-card-reveal-distance: 100px;
+
+  /* Static fallback values */
+
+  --stats-sidebar: 1;
+  --stats-intro: 1;
+  --stats-card: 1;
+
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+  min-height: 100svh;
+
+  background: var(--stats-background);
+  color: var(--stats-navy);
+
+  font-family: var(--about-font);
+  font-weight: 400;
+
+  overflow: hidden;
+
+  -webkit-font-smoothing: antialiased;
+}
+
+/* =========================================
+   MAIN LAYOUT
+========================================= */
+
+.company-overview .company-overview-content {
+  position: absolute;
+
+  inset: var(--stats-content-top) var(--stats-page-padding)
+    var(--stats-content-bottom) var(--stats-page-padding);
+
+  display: grid;
+
+  grid-template-columns:
+    var(--stats-sidebar-width)
+    minmax(0, 1fr);
+
+  gap: var(--stats-column-gap);
+
+  min-height: 0;
+
+  transform-origin: center center;
+}
+
+/* =========================================
+   LEFT SIDEBAR
+========================================= */
+
+.company-overview-sidebar {
+  display: flex;
+  flex-direction: column;
+
+  justify-content: space-between;
+
+  min-width: 0;
+  min-height: 0;
+
+  padding-top: 5.5svh;
+
+  opacity: var(--stats-sidebar);
+
+  transform: translate3d(
+    0,
+    calc((1 - var(--stats-sidebar)) * var(--stats-reveal-distance)),
+    0
+  );
+
+  backface-visibility: hidden;
+}
+
+/* =========================================
+   WHY US HEADING
+========================================= */
+
+.company-overview .company-overview-title {
+  margin: 0;
+
+  font-family: var(--about-font);
+
+  font-size: var(--stats-heading-size);
+  font-weight: 400;
+
+  letter-spacing: -0.065em;
+  line-height: 0.98;
+
+  color: var(--stats-navy);
+}
+
+.company-overview-title > span {
+  color: var(--stats-accent);
+}
+
+/* =========================================
+   COMPANY VALUES
+========================================= */
+
+.company-overview-values {
+  display: flex;
+  flex-direction: column;
+
+  gap: 0.5vw;
+
+  list-style: none;
+
+  padding: 0;
+
+  margin: 2.5vw 0 0;
+}
+
+.company-overview-values li {
+  display: flex;
+  align-items: center;
+
+  gap: 0.65vw;
+
+  font-family: var(--about-description-font);
+
+  font-size: clamp(12px, 1.1vw, 20px);
+
+  line-height: 1.4;
+
+  color: var(--stats-navy);
+}
+
+.company-overview-values li > span {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+
+  width: 1.1em;
+  flex-shrink: 0;
+
+  font-family: Arial, sans-serif;
+  font-size: 1.15em;
+
+  color: var(--stats-navy);
+}
+
+/* =========================================
+   BOTTOM LEFT — SPECIALISATIONS
+========================================= */
+
+.company-overview-services {
+  display: flex;
+  flex-direction: column;
+
+  gap: 0.65vw;
+}
+
+.company-overview-micro {
+  margin-bottom: 0.55vw;
+
+  font-size: var(--stats-micro-size);
+  letter-spacing: 0.12em;
+
+  color: var(--stats-muted);
+}
+
+.company-overview .company-overview-services p {
+  position: relative;
+
+  display: flex;
+  align-items: baseline;
+
+  gap: 0.6vw;
+
+  margin: 0;
+
+  font-family: var(--about-description-font);
+  font-size: var(--stats-description-size);
+
+  line-height: 1.5;
+
+  color: var(--stats-navy);
+}
+
+.company-overview-services p::before {
+  content: "";
+
+  display: inline-block;
+
+  width: 6px;
+  height: 6px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: var(--stats-accent);
+}
+
+/* =========================================
+   RIGHT SIDE — MAIN CONTENT
+========================================= */
+
+.company-overview-main {
+  display: grid;
+
+  grid-template-rows:
+    minmax(0, 0.8fr)
+    minmax(0, 1fr);
+
+  gap: 2.8svh;
+
+  min-width: 0;
+  min-height: 0;
+}
+
+/* =========================================
+   INTRODUCTORY STATEMENT
+
+   UPDATED FONT — SOIREN
+========================================= */
+
+.company-overview .company-overview-intro {
+  align-self: start;
+
+  max-width: 96%;
+
+  margin: 0;
+
+  font-family: var(--stats-intro-font);
+  font-size: var(--stats-intro-size);
+  font-weight: 400;
+
+  letter-spacing: -0.04em;
+  line-height: 1.26;
+
+  color: var(--stats-navy);
+
+  opacity: var(--stats-intro);
+
+  transform: translate3d(
+    0,
+    calc((1 - var(--stats-intro)) * var(--stats-reveal-distance)),
+    0
+  );
+}
+
+.company-overview-intro > span {
+  color: var(--stats-accent);
+}
+
+/* =========================================
+   THREE-COLUMN STATISTICS GRID
+========================================= */
+
+.company-overview-grid {
+  display: grid;
+
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: var(--stats-card-gap);
+
+  min-width: 0;
+  min-height: 0;
+}
+
+/* =========================================
+   INDIVIDUAL STATISTIC CARD
+========================================= */
+
+.company-overview-card {
+  position: relative;
+  isolation: isolate;
+
+  display: flex;
+  flex-direction: column;
+
+  justify-content: space-between;
+
+  min-width: 0;
+  min-height: 0;
+
+  padding: var(--stats-card-padding);
+
+  background: var(--stats-card-background);
+
+  border-radius: var(--stats-card-radius);
+
+  overflow: hidden;
+
+  opacity: var(--stats-card);
+
+  transform: translate3d(
+    0,
+    calc((1 - var(--stats-card)) * var(--stats-card-reveal-distance)),
+    0
+  );
+
+  backface-visibility: hidden;
+}
+
+/* =========================================
+   OVERSIZED WATERMARK NUMBER
+========================================= */
+
+.company-overview-watermark {
+  position: absolute;
+
+  z-index: -1;
+
+  top: -0.25em;
+  right: -0.1em;
+
+  font-family: var(--about-font);
+
+  font-size: var(--stats-watermark-size);
+  font-weight: 400;
+
+  letter-spacing: -0.09em;
+  line-height: 1;
+
+  white-space: nowrap;
+
+  color: var(--stats-watermark);
+
+  pointer-events: none;
+  user-select: none;
+}
+
+/* =========================================
+   MAIN STATISTIC NUMBER
+========================================= */
+
+.company-overview-number {
+  position: relative;
+
+  z-index: 1;
+
+  display: flex;
+  align-items: flex-start;
+
+  margin-top: 0.8vw;
+
+  font-family: var(--about-font);
+
+  font-size: var(--stats-number-size);
+  font-weight: 400;
+
+  font-variant-numeric: tabular-nums;
+
+  letter-spacing: -0.075em;
+  line-height: 1;
+
+  color: var(--stats-navy);
+
+  white-space: nowrap;
+}
+
+/* =========================================
+   PINK PLUS SIGN
+========================================= */
+
+.company-overview-plus {
+  font-size: 0.65em;
+  line-height: 1.18;
+
+  margin-left: 0.045em;
+
+  color: var(--stats-accent);
+}
+
+/* =========================================
+   STATISTIC CARD COPY
+========================================= */
+
+.company-overview-card-copy {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 0.65vw;
+}
+
+.company-overview .company-overview-card-copy h3 {
+  margin: 0;
+
+  font-family: var(--about-font);
+
+  font-size: var(--stats-card-title-size);
+  font-weight: 400;
+
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+
+  color: var(--stats-navy);
+}
+
+.company-overview .company-overview-card-copy p {
+  margin: 0;
+
+  font-family: var(--about-description-font);
+
+  font-size: var(--stats-description-size);
+
+  letter-spacing: -0.01em;
+  line-height: 1.45;
+
+  color: var(--stats-muted);
+
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (min-width: 601px) and (max-width: 1000px) {
+  .about-editorial-unit.company-overview {
+    --stats-page-padding: 4.5%;
+    --stats-sidebar-width: 24%;
+    --stats-column-gap: 2.5%;
+
+    --stats-content-top: 17%;
+    --stats-content-bottom: 10%;
+
+    --stats-card-padding: 1.6vw;
+    --stats-card-gap: 0.8vw;
+
+    --stats-heading-size: 7vw;
+    --stats-intro-size: 2.8vw;
+
+    --stats-number-size: 5.7vw;
+    --stats-card-title-size: 1.7vw;
+    --stats-description-size: 1.4vw;
+  }
+
+  .company-overview-values {
+    gap: 0.75vw;
+  }
+
+  .company-overview-values li {
+    font-size: 13px;
+  }
+}
+
+/* =========================================
+   SHORT DESKTOP
+========================================= */
+
+@media (min-width: 601px) and (max-height: 650px) {
+  .about-editorial-unit.company-overview {
+    --stats-content-top: 15%;
+    --stats-content-bottom: 6%;
+
+    --stats-heading-size: min(6vw, 10svh);
+    --stats-intro-size: min(2.5vw, 4.5svh);
+    --stats-number-size: min(5.5vw, 11svh);
+
+    --stats-card-title-size: clamp(12px, min(1.35vw, 3svh), 22px);
+
+    --stats-description-size: clamp(10px, min(1.05vw, 2.5svh), 17px);
+  }
+
+  .company-overview-sidebar {
+    padding-top: 3svh;
+  }
+
+  .company-overview-values {
+    margin-top: 3svh;
+
+    gap: 0.5svh;
+  }
+
+  .company-overview-main {
+    grid-template-rows:
+      minmax(0, 0.75fr)
+      minmax(0, 1fr);
+  }
+}
+
+/* =========================================
+   MOBILE LAYOUT
+========================================= */
+
+@media (max-width: 600px) {
+  .about-editorial-unit.company-overview {
+    --stats-page-padding: 6%;
+    --stats-content-top: 13%;
+    --stats-content-bottom: 5%;
+
+    --stats-heading-size: clamp(32px, 9vw, 52px);
+
+    --stats-intro-size: clamp(14px, min(4.5vw, 2.8svh), 23px);
+
+    --stats-number-size: clamp(29px, 8vw, 50px);
+
+    --stats-watermark-size: 26vw;
+
+    --stats-card-title-size: clamp(11px, 3.4vw, 17px);
+
+    --stats-description-size: clamp(10px, 2.7vw, 14px);
+
+    --stats-card-gap: 7px;
+    --stats-card-padding: 3vw;
+
+    --stats-card-reveal-distance: 55px;
+  }
+
+  .company-overview .company-overview-content {
+    display: grid;
+
+    grid-template-columns: minmax(0, 1fr);
+
+    grid-template-rows:
+      auto
+      minmax(0, 1fr);
+
+    gap: 3svh;
+  }
+
+  .company-overview-sidebar {
+    display: block;
+
+    padding-top: 0;
+  }
+
+  .company-overview-sidebar > div:first-child {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 4vw;
+  }
+
+  .company-overview-title br {
+    display: none;
+  }
+
+  .company-overview-values {
+    display: grid;
+
+    grid-template-columns: repeat(2, auto);
+
+    margin: 0;
+
+    gap: 4px 8px;
+  }
+
+  .company-overview-values li {
+    font-size: 10px;
+
+    gap: 4px;
+  }
+
+  .company-overview-services {
+    display: none;
+  }
+
+  .company-overview-main {
+    grid-template-rows:
+      auto
+      minmax(0, 1fr);
+
+    gap: 2.5svh;
+  }
+
+  .company-overview .company-overview-intro {
+    max-width: 100%;
+  }
+
+  .company-overview-grid {
+    grid-template-columns: minmax(0, 1fr);
+
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+  }
+
+  .company-overview-card {
+    display: grid;
+
+    grid-template-columns:
+      38%
+      minmax(0, 1fr);
+
+    align-items: center;
+
+    gap: 10px;
+  }
+
+  .company-overview-number {
+    margin: 0;
+  }
+
+  .company-overview-card-copy {
+    gap: 4px;
+  }
+
+  .company-overview-watermark {
+    top: -0.2em;
+    right: auto;
+    left: 0.5em;
+  }
+}
+
+/* =========================================
+   SHORT MOBILE SCREENS
+========================================= */
+
+@media (max-width: 600px) and (max-height: 650px) {
+  .about-editorial-unit.company-overview {
+    --stats-content-top: 12%;
+    --stats-content-bottom: 4%;
+
+    --stats-heading-size: 8vw;
+    --stats-intro-size: 3.8vw;
+
+    --stats-card-padding: 2vw;
+    --stats-card-gap: 5px;
+  }
+
+  .company-overview .company-overview-content {
+    gap: 2svh;
+  }
+
+  .company-overview-main {
+    gap: 1.5svh;
+  }
+}
+
+/* =========================================
+   NORMAL FLOW FALLBACK
+========================================= */
+
+.ayush-cascade-track:not(.ayush-cascade-ready)
+  .company-overview
+  .company-overview-content {
+  position: relative;
+
+  inset: auto;
+
+  min-height: 100svh;
+
+  padding: 17svh var(--stats-page-padding) 9svh;
+}
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .about-editorial-unit.company-overview {
+    --stats-sidebar: 1 !important;
+    --stats-intro: 1 !important;
+  }
+
+  .company-overview-card {
+    --stats-card: 1 !important;
+  }
+
+  .company-overview-sidebar,
+  .company-overview-intro,
+  .company-overview-card {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
