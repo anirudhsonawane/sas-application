@@ -45,6 +45,49 @@ const SERVICES = [
   },
 ];
 
+type Service = (typeof SERVICES)[number];
+
+/* =========================================
+   SHARED SERVICE LABELS
+
+   Both text layers remain perfectly aligned
+   during the liquid colour reveal.
+========================================= */
+
+function ServiceLabels({ service }: { service: Service }) {
+  return (
+    <>
+      <span className="services-tile-top">
+        <span className="services-tile-index">{service.number}</span>
+
+        <span className="services-tile-arrow" aria-hidden="true">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M5 19L19 5M5 5H19V19"
+              stroke="currentColor"
+              strokeWidth="1.45"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </span>
+      </span>
+
+      <span className="services-tile-name">
+        {service.lines.map((line) => (
+          <span key={line} className="services-tile-name-line">
+            {line}
+          </span>
+        ))}
+      </span>
+    </>
+  );
+}
+
 /* =========================================
    SERVICES COMPONENT
 ========================================= */
@@ -59,9 +102,7 @@ export default function Services() {
       aria-labelledby="services-heading"
     >
       <div className="services-content">
-        {/* =================================
-            SECTION HEADING
-        ================================= */}
+        {/* SECTION HEADING */}
 
         <header className="services-header">
           <h2 id="services-heading" className="services-heading">
@@ -70,9 +111,7 @@ export default function Services() {
           </h2>
         </header>
 
-        {/* =================================
-            ARCHITECTURAL MOSAIC
-        ================================= */}
+        {/* ARCHITECTURAL MOSAIC */}
 
         <div className="services-mosaic" data-count={SERVICES.length}>
           {SERVICES.map((service) => (
@@ -94,46 +133,32 @@ export default function Services() {
                 );
               }}
             >
-              {/* LIQUID COLOUR SURFACE */}
-
-              <span className="services-tile-fill" aria-hidden="true" />
-
-              {/* OVERSIZED BACKGROUND NUMBER */}
+              {/* NORMAL WATERMARK */}
 
               <span className="services-tile-watermark" aria-hidden="true">
                 {service.number}
               </span>
 
-              {/* TOP METADATA */}
+              {/* NORMAL NAVY LABELS */}
 
-              <span className="services-tile-top">
-                <span className="services-tile-index">{service.number}</span>
+              <ServiceLabels service={service} />
 
-                <span className="services-tile-arrow" aria-hidden="true">
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      d="M5 19L19 5M5 5H19V19"
-                      stroke="currentColor"
-                      strokeWidth="1.45"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
+              {/* =================================
+                  LIQUID COLOUR HOVER LAYER
+
+                  No images.
+                  No retracting photo cover.
+                  No image zoom.
+              ================================= */}
+
+              <span className="services-tile-fill" aria-hidden="true">
+                <span className="services-tile-watermark">
+                  {service.number}
                 </span>
-              </span>
 
-              {/* SERVICE NAME */}
-
-              <span className="services-tile-name">
-                {service.lines.map((line, index) => (
-                  <span key={index} className="services-tile-name-line">
-                    {line}
-                  </span>
-                ))}
+                <span className="services-tile-hover-content">
+                  <ServiceLabels service={service} />
+                </span>
               </span>
             </button>
           ))}

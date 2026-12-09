@@ -1,52 +1,53 @@
 import gsap from "gsap";
 
 /* =========================================
-   AYUSH — SERVICES MOTION CONTROLS
+   AYUSH — SERVICES MOTION
+
+   EDITORIAL PARALLAX
 ========================================= */
 
 export const SERVICES_MOTION = {
-  /* About Us 02 -> Services */
+  forwardDuration: 2.0,
+  reverseDuration: 2.0,
 
-  forwardDuration: 1.2,
-  reverseDuration: 1.2,
+  ease: "power3.inOut",
 
-  ease: "none",
+  /* Main page displacement */
 
-  /* Signature Bubble Swipe */
+  parallax: {
+    outgoingTravel: 17,
+    incomingTravel: 100,
 
-  bubble: {
-    amplitude: 0.14,
-    mobileAmplitude: 0.12,
-
-    segments: 64,
-
-    ease: "power1.inOut",
+    outgoingScale: 0.965,
   },
 
-  /* Heading entrance */
+  /* Heading moves independently */
 
   heading: {
-    start: 0.12,
-    end: 0.8,
+    travel: 35,
 
-    ease: "power3.out",
+    start: 0,
+    end: 1,
+
+    ease: "none",
   },
 
-  /* Staggered mosaic reveal */
+  /* Staggered card parallax */
 
   tiles: {
-    start: 0.18,
+    travel: 18,
 
-    duration: 0.58,
-    stagger: 0.055,
+    start: 0.15,
+    duration: 0.55,
+    stagger: 0.035,
 
-    ease: "power3.out",
+    ease: "power2.inOut",
   },
 
-  /* Liquid hover */
+  /* Existing colour-only hover */
 
   hover: {
-    duration: 0.55,
+    duration: 1.0,
   },
 };
 
@@ -58,6 +59,16 @@ type BubbleOptions = {
   amplitude: number;
   segments: number;
   ease: string;
+};
+
+type SavedStyle = {
+  value: string;
+  priority: string;
+};
+
+type ParallaxState = {
+  outgoingTransform: string;
+  incomingTransform: string;
 };
 
 /* =========================================
@@ -75,14 +86,12 @@ function phase(progress: number, start: number, end: number, ease: string) {
 }
 
 /* =========================================
-   REUSABLE BUBBLE SWIPE
+   ORIGINAL HOMEPAGE BUBBLE SWIPE
 
-   The outgoing panel retracts upward.
+   This helper is still required by the
+   existing Home -> About Us animation.
 
-   The incoming panel remains beneath it.
-
-   Uses the same curved geometry as the
-   original homepage animation.
+   Do not remove.
 ========================================= */
 
 export function createBubbleMask(value: number, options: BubbleOptions) {
@@ -122,27 +131,20 @@ export function createBubbleMask(value: number, options: BubbleOptions) {
 export function initializeServicesMotion(section: HTMLElement) {
   const config = SERVICES_MOTION;
 
+  const header = section.querySelector<HTMLElement>(".services-header");
+
   const tiles = Array.from(
     section.querySelectorAll<HTMLElement>(".services-tile"),
   );
 
-  const originals = new Map<
-    HTMLElement,
-    Map<
-      string,
-      {
-        value: string;
-        priority: string;
-      }
-    >
-  >();
+  const originals = new Map<HTMLElement, Map<string, SavedStyle>>();
 
   const listeners: Array<() => void> = [];
 
   let destroyed = false;
 
   /* =====================================
-     CSS VARIABLE MANAGEMENT
+     INLINE STYLE MANAGEMENT
   ===================================== */
 
   function set(element: HTMLElement, property: string, value: string) {
@@ -167,16 +169,11 @@ export function initializeServicesMotion(section: HTMLElement) {
     }
   }
 
-  set(section, "--services-hover-duration", `${config.hover.duration}s`);
-
   /* =====================================
-     CURSOR-ORIGIN LIQUID TILE FILL
-
-     Capture the cursor's entry position.
-
-     Do not continually move the origin
-     during hover, which would cause jitter.
+     PRESERVE EXISTING COLOUR HOVER
   ===================================== */
+
+  set(section, "--services-hover-duration", `${config.hover.duration}s`);
 
   tiles.forEach((tile) => {
     function handlePointerEnter(event: PointerEvent) {
@@ -217,43 +214,110 @@ export function initializeServicesMotion(section: HTMLElement) {
   });
 
   /* =====================================
-     SCROLL PROGRESS RENDERER
+     DISABLE PREVIOUS ASSEMBLY REVEAL
 
-     0 = About Us 02
-     1 = Services fully revealed
+     Keep the existing stylesheet.
+
+     The new transition controls movement,
+     rather than fading and scaling tiles.
   ===================================== */
 
-  function render(value: number) {
-    if (destroyed) return;
+  set(section, "--services-heading-reveal", "1");
 
+  set(section, "--services-tile-reveal", "1");
+
+  tiles.forEach((tile) => {
+    set(tile, "--services-tile-reveal", "1");
+  });
+
+  /* =====================================
+     EDITORIAL PARALLAX RENDERER
+
+     0 = About Us 02
+     1 = Our Services
+
+     The master controller already eases
+     scroll progress.
+
+     Do not apply another full-page ease.
+  ===================================== */
+
+  function render(value: number): ParallaxState {
     const progress = clamp(value);
 
-    /* HEADING REVEAL */
+    const outgoingY = -config.parallax.outgoingTravel * progress;
 
-    const heading = phase(
-      progress,
-      config.heading.start,
-      config.heading.end,
-      config.heading.ease,
-    );
+    const outgoingScale = 1 + (config.parallax.outgoingScale - 1) * progress;
 
-    set(section, "--services-heading-reveal", String(heading));
+    const incomingY = config.parallax.incomingTravel * (1 - progress);
 
-    /* STAGGERED SERVICE TILES */
+    const state: ParallaxState = {
+      outgoingTransform:
+        `translate3d(0, ${outgoingY.toFixed(4)}%, 0) ` +
+        `scale(${outgoingScale.toFixed(5)})`,
+
+      incomingTransform: `translate3d(0, ${incomingY.toFixed(4)}%, 0)`,
+    };
+
+    if (destroyed) return state;
+
+    const isTransitioning = progress > 0 && progress < 1;
+
+    /* ===================================
+       INDEPENDENT HEADING MOVEMENT
+    =================================== */
+
+    if (header) {
+      const headingProgress = phase(
+        progress,
+        config.heading.start,
+        config.heading.end,
+        config.heading.ease,
+      );
+
+      const headingY = config.heading.travel * (1 - headingProgress);
+
+      set(
+        header,
+        "transform",
+        progress >= 1 ? "none" : `translate3d(0, ${headingY.toFixed(4)}%, 0)`,
+      );
+
+      set(header, "will-change", isTransitioning ? "transform" : "auto");
+    }
+
+    /* ===================================
+       STAGGERED TILE PARALLAX
+
+       All five cards remain opaque.
+
+       Their different movement speeds
+       create the editorial depth effect.
+    =================================== */
 
     tiles.forEach((tile, index) => {
       const start = config.tiles.start + index * config.tiles.stagger;
 
-      const end = start + config.tiles.duration;
+      const end = Math.min(1, start + config.tiles.duration);
 
-      const reveal = phase(progress, start, end, config.tiles.ease);
+      const tileProgress = phase(progress, start, end, config.tiles.ease);
 
-      set(tile, "--services-tile-reveal", String(reveal));
+      const tileY = config.tiles.travel * (1 - tileProgress);
+
+      set(
+        tile,
+        "transform",
+        progress >= 1 ? "none" : `translate3d(0, ${tileY.toFixed(4)}%, 0)`,
+      );
+
+      set(tile, "will-change", isTransitioning ? "transform" : "auto");
     });
+
+    return state;
   }
 
   /* =====================================
-     CLEANUP
+     COMPLETE CLEANUP
   ===================================== */
 
   function destroy() {
@@ -274,6 +338,8 @@ export function initializeServicesMotion(section: HTMLElement) {
         }
       });
     });
+
+    listeners.length = 0;
 
     originals.clear();
   }

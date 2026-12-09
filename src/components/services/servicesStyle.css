@@ -53,6 +53,7 @@
   /* Layout */
 
   --services-page-padding: 4%;
+
   --services-content-top: 12%;
   --services-content-bottom: 7%;
 
@@ -65,22 +66,21 @@
 
   --services-tile-radius: 0px;
 
-  /* Hover animation */
+  /* Liquid hover animation */
 
-  --services-hover-duration: 0.55s;
+  --services-hover-duration: 1s;
 
   --services-hover-ease: cubic-bezier(0.22, 1, 0.36, 1);
 
-  --services-hover-text-distance: 7px;
-  --services-hover-arrow-rotation: 45deg;
-
-  /* Scroll animation */
+  /* Architectural Assembly entrance */
 
   --services-heading-reveal: 1;
   --services-tile-reveal: 1;
 
-  --services-heading-distance: 65px;
-  --services-tile-distance: 70px;
+  --services-heading-distance: 35px;
+  --services-tile-distance: 12px;
+
+  --services-tile-start-scale: 0.9;
 
   position: relative;
   isolation: isolate;
@@ -167,8 +167,6 @@
 /* =========================================
    ARCHITECTURAL MOSAIC
 
-   Desktop:
-
    ┌───────────┬────────┬────────┐
    │           │   02   │   03   │
    │    01     ├────────┼────────┤
@@ -194,10 +192,14 @@
 ========================================= */
 
 .services-tile {
+  /* Default hover settings */
+
   --service-hover-color: #3434ba;
 
   --service-origin-x: 50%;
   --service-origin-y: 50%;
+
+  --service-radius: 0%;
 
   position: relative;
   isolation: isolate;
@@ -213,6 +215,8 @@
 
   min-width: 0;
   min-height: 0;
+
+  box-sizing: border-box;
 
   margin: 0;
   padding: var(--services-tile-padding);
@@ -235,15 +239,23 @@
 
   overflow: hidden;
 
+  /* Architectural Assembly entrance */
+
   opacity: var(--services-tile-reveal);
 
   transform: translate3d(
-    0,
-    calc((1 - var(--services-tile-reveal)) * var(--services-tile-distance)),
-    0
-  );
+      0,
+      calc((1 - var(--services-tile-reveal)) * var(--services-tile-distance)),
+      0
+    )
+    scale(
+      calc(
+        var(--services-tile-start-scale) +
+          (1 - var(--services-tile-start-scale)) * var(--services-tile-reveal)
+      )
+    );
 
-  transition: color var(--services-hover-duration) ease;
+  transform-origin: center center;
 
   backface-visibility: hidden;
 
@@ -258,35 +270,78 @@
   grid-row: span 2;
 }
 
-/* Supports four services as well */
+/* Four-service layout support */
 
 .services-mosaic[data-count="4"] {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 /* =========================================
-   LIQUID COLOUR FILL
+   LIQUID COLOUR HOVER
+
+   The coloured surface expands from the
+   cursor entry position.
+
+   The white text is revealed through
+   the same circular clipping mask.
 ========================================= */
 
 .services-tile-fill {
   position: absolute;
   inset: 0;
 
-  z-index: 0;
+  z-index: 3;
+
+  overflow: hidden;
+
+  border-radius: inherit;
+
+  pointer-events: none;
 
   background: var(--service-hover-color);
+  color: var(--services-hover-text);
 
-  clip-path: circle(0% at var(--service-origin-x) var(--service-origin-y));
+  clip-path: circle(
+    var(--service-radius) at var(--service-origin-x) var(--service-origin-y)
+  );
 
   -webkit-clip-path: circle(
-    0% at var(--service-origin-x) var(--service-origin-y)
+    var(--service-radius) at var(--service-origin-x) var(--service-origin-y)
   );
 
   transition:
     clip-path var(--services-hover-duration) var(--services-hover-ease),
     -webkit-clip-path var(--services-hover-duration) var(--services-hover-ease);
+}
+
+/* =========================================
+   HOVER CONTENT
+
+   Identical positioning to the original
+   card content.
+========================================= */
+
+.services-tile-hover-content {
+  position: absolute;
+  inset: 0;
+
+  z-index: 2;
+
+  display: flex;
+  flex-direction: column;
+
+  justify-content: space-between;
+  align-items: stretch;
+
+  padding: var(--services-tile-padding);
+
+  box-sizing: border-box;
 
   pointer-events: none;
+}
+
+.services-tile-hover-content .services-tile-index {
+  color: var(--services-hover-index);
 }
 
 /* =========================================
@@ -315,16 +370,22 @@
 
   pointer-events: none;
   user-select: none;
-
-  transition:
-    opacity var(--services-hover-duration) ease,
-    transform var(--services-hover-duration) var(--services-hover-ease);
 }
+
+/* Featured watermark */
 
 .services-mosaic[data-count="5"]
   .services-tile:first-child
   .services-tile-watermark {
   font-size: var(--services-featured-watermark-size);
+}
+
+/* White watermark inside the hover surface */
+
+.services-tile-fill .services-tile-watermark {
+  color: var(--services-hover-text);
+
+  opacity: var(--services-hover-watermark-opacity);
 }
 
 /* =========================================
@@ -358,8 +419,6 @@
   letter-spacing: 0.08em;
 
   color: var(--services-muted);
-
-  transition: color var(--services-hover-duration) ease;
 }
 
 /* =========================================
@@ -375,9 +434,6 @@
   height: var(--services-arrow-size);
 
   flex-shrink: 0;
-
-  transition: transform var(--services-hover-duration)
-    var(--services-hover-ease);
 }
 
 .services-tile-arrow svg {
@@ -409,9 +465,6 @@
 
   line-height: var(--services-title-leading);
   letter-spacing: var(--services-title-spacing);
-
-  transition: transform var(--services-hover-duration)
-    var(--services-hover-ease);
 }
 
 .services-tile-name-line {
@@ -420,6 +473,8 @@
   overflow-wrap: normal;
 }
 
+/* Featured service typography */
+
 .services-mosaic[data-count="5"]
   .services-tile:first-child
   .services-tile-name {
@@ -427,77 +482,27 @@
 }
 
 /* =========================================
-   ACTIVE / KEYBOARD / TOUCH INTERACTION
+   KEYBOARD AND TOUCH INTERACTION
 ========================================= */
 
 .services-tile:is(:focus-visible, [aria-pressed="true"]) {
-  color: var(--services-hover-text);
-}
-
-.services-tile:is(:focus-visible, [aria-pressed="true"]) .services-tile-fill {
-  clip-path: circle(150% at var(--service-origin-x) var(--service-origin-y));
-
-  -webkit-clip-path: circle(
-    150% at var(--service-origin-x) var(--service-origin-y)
-  );
-}
-
-.services-tile:is(:focus-visible, [aria-pressed="true"])
-  .services-tile-watermark {
-  opacity: var(--services-hover-watermark-opacity);
-
-  transform: scale(1.045);
-}
-
-.services-tile:is(:focus-visible, [aria-pressed="true"]) .services-tile-index {
-  color: var(--services-hover-index);
-}
-
-.services-tile:is(:focus-visible, [aria-pressed="true"]) .services-tile-name {
-  transform: translate3d(0, calc(-1 * var(--services-hover-text-distance)), 0);
-}
-
-.services-tile:is(:focus-visible, [aria-pressed="true"]) .services-tile-arrow {
-  transform: rotate(var(--services-hover-arrow-rotation));
+  --service-radius: 150%;
 }
 
 /* =========================================
-   DESKTOP HOVER INTERACTIONS
+   DESKTOP HOVER
+
+   Only colour changes.
+
+   No text displacement.
+   No arrow rotation.
+   No watermark scaling.
+   No image reveal.
 ========================================= */
 
 @media (hover: hover) and (pointer: fine) {
   .services-tile:hover {
-    color: var(--services-hover-text);
-  }
-
-  .services-tile:hover .services-tile-fill {
-    clip-path: circle(150% at var(--service-origin-x) var(--service-origin-y));
-
-    -webkit-clip-path: circle(
-      150% at var(--service-origin-x) var(--service-origin-y)
-    );
-  }
-
-  .services-tile:hover .services-tile-watermark {
-    opacity: var(--services-hover-watermark-opacity);
-
-    transform: scale(1.045);
-  }
-
-  .services-tile:hover .services-tile-index {
-    color: var(--services-hover-index);
-  }
-
-  .services-tile:hover .services-tile-name {
-    transform: translate3d(
-      0,
-      calc(-1 * var(--services-hover-text-distance)),
-      0
-    );
-  }
-
-  .services-tile:hover .services-tile-arrow {
-    transform: rotate(var(--services-hover-arrow-rotation));
+    --service-radius: 150%;
   }
 }
 
@@ -556,15 +561,15 @@
 }
 
 /* =========================================
-   MOBILE
+   MOBILE LAYOUT
 
-   ┌────────────────────┐
-   │         01         │
-   ├──────────┬─────────┤
-   │    02    │   03    │
-   ├──────────┼─────────┤
-   │    04    │   05    │
-   └──────────┴─────────┘
+   ┌─────────────────────┐
+   │         01          │
+   ├──────────┬──────────┤
+   │    02    │    03    │
+   ├──────────┼──────────┤
+   │    04    │    05    │
+   └──────────┴──────────┘
 ========================================= */
 
 @media (max-width: 600px) {
@@ -596,7 +601,7 @@
     --services-tile-gap: 4px;
 
     --services-heading-distance: 30px;
-    --services-tile-distance: 35px;
+    --services-tile-distance: 8px;
   }
 
   .services-stage .services-heading {
@@ -630,6 +635,10 @@
     grid-template-rows: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* =========================================
+   SHORT MOBILE SCREENS
+========================================= */
 
 @media (max-width: 600px) and (max-height: 650px) {
   .about-editorial-unit.services-stage {
@@ -671,7 +680,7 @@
 ========================================= */
 
 @media (prefers-reduced-motion: reduce) {
-  .services-stage {
+  .about-editorial-unit.services-stage {
     --services-heading-reveal: 1 !important;
     --services-tile-reveal: 1 !important;
   }
@@ -679,15 +688,11 @@
   .services-header,
   .services-tile {
     opacity: 1 !important;
+
     transform: none !important;
   }
 
-  .services-tile,
-  .services-tile-fill,
-  .services-tile-watermark,
-  .services-tile-name,
-  .services-tile-index,
-  .services-tile-arrow {
+  .services-tile-fill {
     transition: none !important;
   }
 }
