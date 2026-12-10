@@ -3,13 +3,13 @@ import gsap from "gsap";
 /* =========================================
    AYUSH — TRUSTED CLIENTS MOTION
 
-   LAYERED PARALLAX SCROLL TRANSITION
-   CONTINUOUS UNIFORM LOGO CAROUSEL
+   LAYERED PARALLAX
+   ALWAYS-ACTIVE INFINITE LOGO CAROUSEL
 ========================================= */
 
 export const TRUSTED_CLIENTS_MOTION = {
   /* =====================================
-     MASTER SCROLL TRANSITION
+     SCROLL TRANSITION
   ===================================== */
 
   forwardDuration: 1.4,
@@ -21,8 +21,6 @@ export const TRUSTED_CLIENTS_MOTION = {
 
   /* =====================================
      LAYERED PARALLAX
-
-     Our Methodology -> Trusted Clients
   ===================================== */
 
   canvas: {
@@ -33,25 +31,20 @@ export const TRUSTED_CLIENTS_MOTION = {
   parallax: {
     methodology: {
       headingTravel: -12,
-
       upperStepsTravel: -12,
-
       lowerStepsTravel: -4,
-
       imageTravel: -3,
     },
 
     heading: {
       start: 0.08,
       end: 0.83,
-
       travel: 45,
     },
 
     logos: {
       start: 0.18,
       end: 0.94,
-
       travel: 25,
     },
 
@@ -63,10 +56,6 @@ export const TRUSTED_CLIENTS_MOTION = {
 
   /* =====================================
      UNIFORM CLIENT LOGOS
-
-     No automatic magnification.
-     No hover effect.
-     No automatic colour changes.
   ===================================== */
 
   dock: {
@@ -80,9 +69,16 @@ export const TRUSTED_CLIENTS_MOTION = {
   },
 
   /* =====================================
-     CONTINUOUS LOGO ROTATION
+     ALWAYS-ACTIVE CONTINUOUS ROTATION
 
-     Nine logos x 2.2s = 19.8s per loop.
+     Starts immediately after mounting.
+
+     Independent of:
+     - Scroll position
+     - Section visibility
+     - Master scroll controller
+     - Section inert state
+     - Preloader state
   ===================================== */
 
   autoplay: {
@@ -122,21 +118,15 @@ function clamp(value: number) {
   return Math.max(0, Math.min(1, value));
 }
 
-/* Smoothstep easing */
-
 function smooth(value: number) {
   const progress = clamp(value);
 
   return progress * progress * (3 - 2 * progress);
 }
 
-/* Normalized animation phase */
-
 function phase(progress: number, start: number, end: number) {
   return smooth((progress - start) / Math.max(0.00001, end - start));
 }
-
-/* Positive modulo for seamless rotation */
 
 function wrap(value: number, length: number) {
   return ((value % length) + length) % length;
@@ -176,8 +166,6 @@ function restoreAttribute(
   }
 }
 
-/* Save a layer's existing inline styles */
-
 function saveLayer(element: HTMLElement): LayerState {
   return {
     element,
@@ -192,15 +180,11 @@ function saveLayer(element: HTMLElement): LayerState {
   };
 }
 
-/* Restore a layer completely */
-
 function restoreLayer(layer: LayerState) {
   layer.styles.forEach((style) => {
     restoreStyle(layer.element, style);
   });
 }
-
-/* Avoid unnecessary inline style writes */
 
 function setStyle(element: HTMLElement, property: string, value: string) {
   if (element.style.getPropertyValue(property) !== value) {
@@ -208,19 +192,35 @@ function setStyle(element: HTMLElement, property: string, value: string) {
   }
 }
 
-/* Vertical layer movement */
+/* =========================================
+   VERTICAL LAYER MOVEMENT
+========================================= */
 
 function translateLayer(
   element: HTMLElement,
   distance: number,
   transitioning: boolean,
 ) {
-  setStyle(element, "transform", `translate3d(0, ${distance.toFixed(5)}%, 0)`);
+  setStyle(
+    element,
 
-  setStyle(element, "will-change", transitioning ? "transform" : "auto");
+    "transform",
+
+    `translate3d(0, ${distance.toFixed(5)}%, 0)`,
+  );
+
+  setStyle(
+    element,
+
+    "will-change",
+
+    transitioning ? "transform" : "auto",
+  );
 }
 
-/* Incoming content reveal */
+/* =========================================
+   INCOMING CONTENT REVEAL
+========================================= */
 
 function revealLayer(element: HTMLElement, progress: number, travel: number) {
   const value = clamp(progress);
@@ -229,11 +229,19 @@ function revealLayer(element: HTMLElement, progress: number, travel: number) {
 
   setStyle(element, "opacity", value.toFixed(5));
 
-  setStyle(element, "transform", `translate3d(0, ${distance.toFixed(5)}%, 0)`);
+  setStyle(
+    element,
+
+    "transform",
+
+    `translate3d(0, ${distance.toFixed(5)}%, 0)`,
+  );
 
   setStyle(
     element,
+
     "will-change",
+
     value > 0 && value < 1 ? "transform, opacity" : "auto",
   );
 }
@@ -241,23 +249,19 @@ function revealLayer(element: HTMLElement, progress: number, travel: number) {
 /* =========================================
    01 — LAYERED PARALLAX SCROLL REVEAL
 
-   Called by about-motion.ts.
+   Our Methodology -> Trusted Clients
 
-   Existing master controller remains
-   responsible for physical page movement.
+   Existing animation remains unchanged.
 
-   This module controls individual layers
-   inside Methodology and Trusted Clients.
-
-   No independent ScrollTrigger.
-   No additional wheel listeners.
+   This module no longer controls
+   continuous carousel playback.
 ========================================= */
 
 export function initializeTrustedClientsReveal(section: HTMLElement) {
   const config = TRUSTED_CLIENTS_MOTION;
 
   /* =====================================
-     OUTGOING METHODOLOGY SECTION
+     OUTGOING METHODOLOGY ELEMENTS
   ===================================== */
 
   const aboutPage = section.closest<HTMLElement>(".about-page");
@@ -276,7 +280,7 @@ export function initializeTrustedClientsReveal(section: HTMLElement) {
     methodology?.querySelector<HTMLElement>(".methodology-visual") ?? null;
 
   /* =====================================
-     INCOMING TRUSTED CLIENTS SECTION
+     INCOMING CLIENT ELEMENTS
   ===================================== */
 
   const clientsHeader = section.querySelector<HTMLElement>(
@@ -292,10 +296,7 @@ export function initializeTrustedClientsReveal(section: HTMLElement) {
   );
 
   /* =====================================
-     SAVE OUTGOING LAYER STYLES
-
-     Existing Sequential Ink Reveal
-     properties must remain untouched.
+     SAVE METHODOLOGY LAYERS
   ===================================== */
 
   const methodologyLayers: HTMLElement[] = [
@@ -309,7 +310,7 @@ export function initializeTrustedClientsReveal(section: HTMLElement) {
   const originalMethodologyLayers = methodologyLayers.map(saveLayer);
 
   /* =====================================
-     SAVE INCOMING LAYER STYLES
+     SAVE TRUSTED CLIENTS LAYERS
   ===================================== */
 
   const clientLayers: HTMLElement[] = [
@@ -322,21 +323,18 @@ export function initializeTrustedClientsReveal(section: HTMLElement) {
 
   const originalClientLayers = clientLayers.map(saveLayer);
 
-  /* =====================================
-     EXISTING SCROLL CONTROLLER VARIABLES
-
-     Retained for compatibility with
-     trustedClientsStyle.css.
-
-     The previous overall card scale
-     effect is now disabled.
-  ===================================== */
-
   const originals = [
     saveStyle(section, "--trusted-content-reveal"),
 
     saveStyle(section, "--trusted-card-scale"),
   ];
+
+  /*
+    Retained for compatibility.
+
+    The carousel no longer uses this
+    attribute to determine playback.
+  */
 
   const originalActive = section.getAttribute("data-trusted-active");
 
@@ -349,11 +347,7 @@ export function initializeTrustedClientsReveal(section: HTMLElement) {
   let lastProgress = -1;
 
   /* =====================================
-     RESTORE METHODOLOGY
-
-     When reverse scrolling completes,
-     the original six-stage composition
-     is restored exactly.
+     RESTORE METHODOLOGY LAYERS
   ===================================== */
 
   function restoreMethodologyLayers() {
@@ -367,10 +361,7 @@ export function initializeTrustedClientsReveal(section: HTMLElement) {
   }
 
   /* =====================================
-     RESTORE TRUSTED CLIENTS
-
-     Remove temporary transforms and
-     opacity once the reveal completes.
+     RESTORE TRUSTED CLIENTS LAYERS
   ===================================== */
 
   function restoreClientLayers() {
@@ -385,12 +376,6 @@ export function initializeTrustedClientsReveal(section: HTMLElement) {
 
   /* =====================================
      OUTGOING LAYERED PARALLAX
-
-     Methodology parent movement is
-     controlled by about-motion.ts.
-
-     Individual content layers receive
-     additional independent movement.
   ===================================== */
 
   function renderMethodologyParallax(progress: number, travel: number) {
@@ -406,9 +391,7 @@ export function initializeTrustedClientsReveal(section: HTMLElement) {
 
     const transitioning = progress > 0 && progress < 1;
 
-    /* ===================================
-       HEADING — FASTER MOVEMENT
-    =================================== */
+    /* Methodology heading */
 
     if (methodologyHeader) {
       translateLayer(
@@ -420,15 +403,7 @@ export function initializeTrustedClientsReveal(section: HTMLElement) {
       );
     }
 
-    /* ===================================
-       WORKFLOW STAGES
-
-       Upper row travels faster.
-
-       Lower row travels more slowly,
-       remaining visually connected
-       to the Trusted Clients section.
-    =================================== */
+    /* Workflow stages */
 
     methodologySteps.forEach((step, index) => {
       const isUpperRow = index < 3;
@@ -446,11 +421,7 @@ export function initializeTrustedClientsReveal(section: HTMLElement) {
       );
     });
 
-    /* ===================================
-       PHOTOGRAPH — SLOWER MOVEMENT
-
-       Creates subtle visual depth.
-    =================================== */
+    /* Methodology photograph */
 
     if (methodologyImage) {
       translateLayer(
@@ -464,13 +435,7 @@ export function initializeTrustedClientsReveal(section: HTMLElement) {
   }
 
   /* =====================================
-     INCOMING CLIENT CONTENT
-
-     Header, logos and description
-     reveal in separate phases.
-
-     Logo rotation itself remains
-     independent of this transition.
+     INCOMING CLIENTS PARALLAX
   ===================================== */
 
   function renderClientsParallax(progress: number) {
@@ -482,9 +447,7 @@ export function initializeTrustedClientsReveal(section: HTMLElement) {
 
     incomingLayersActive = true;
 
-    /* ===================================
-       PHASE 01 — CLIENT HEADING
-    =================================== */
+    /* Client heading reveal */
 
     const headingProgress = phase(
       progress,
@@ -504,9 +467,7 @@ export function initializeTrustedClientsReveal(section: HTMLElement) {
       );
     }
 
-    /* ===================================
-       PHASE 02 — ROTATING LOGO STRIP
-    =================================== */
+    /* Logo strip reveal */
 
     const logosProgress = phase(
       progress,
@@ -526,13 +487,15 @@ export function initializeTrustedClientsReveal(section: HTMLElement) {
       );
     }
 
-    /* ===================================
-       PHASE 03 — DESCRIPTION
+    /*
+      The logo carousel continues
+      rotating during this reveal.
 
-       Subtle opacity reveal only.
+      It does not wait for the scroll
+      animation to complete.
+    */
 
-       No extra scale or hover effect.
-    =================================== */
+    /* Description reveal */
 
     const descriptionProgress = phase(
       progress,
@@ -562,16 +525,7 @@ export function initializeTrustedClientsReveal(section: HTMLElement) {
   }
 
   /* =====================================
-     MAIN SCROLL RENDERER
-
-     0 = Our Methodology
-     1 = Trusted Clients
-
-     Every frame is calculated directly
-     from the master scroll progress.
-
-     Forward and reverse transitions
-     use exactly the same geometry.
+     MAIN SCROLL REVEAL RENDERER
   ===================================== */
 
   function render(value: number) {
@@ -589,45 +543,35 @@ export function initializeTrustedClientsReveal(section: HTMLElement) {
       return travel;
     }
 
-    /* Avoid duplicate frame calculations */
-
     if (progress === lastProgress) {
       return travel;
     }
 
-    /* ===================================
-       DISABLE PREVIOUS SOFT SCALE EFFECT
-
-       Incoming content is now animated
-       individually instead.
-    =================================== */
+    /* Keep previous card scaling disabled */
 
     setStyle(section, "--trusted-content-reveal", "1");
 
     setStyle(section, "--trusted-card-scale", "1");
 
-    /* ===================================
-       RENDER OUTGOING METHODOLOGY
-    =================================== */
+    /* Outgoing methodology layers */
 
-    renderMethodologyParallax(progress, travel);
+    renderMethodologyParallax(
+      progress,
 
-    /* ===================================
-       RENDER INCOMING TRUSTED CLIENTS
-    =================================== */
+      travel,
+    );
+
+    /* Incoming trusted clients layers */
 
     renderClientsParallax(progress);
 
-    /* ===================================
-       CAROUSEL ACTIVATION
+    /*
+      Preserve master controller
+      compatibility.
 
-       Continue rotating automatically
-       once the client section is fully
-       revealed.
-
-       Pause while transitioning between
-       Methodology and Trusted Clients.
-    =================================== */
+      This attribute is now informational
+      and does not affect logo rotation.
+    */
 
     const active = progress >= 1 ? "true" : "false";
 
@@ -637,21 +581,11 @@ export function initializeTrustedClientsReveal(section: HTMLElement) {
 
     lastProgress = progress;
 
-    /*
-      Return eased physical travel.
-
-      Existing about-motion.ts uses this
-      value to move Methodology upwards
-      and Trusted Clients into view.
-
-      Section height remains 45vh.
-    */
-
     return travel;
   }
 
   /* =====================================
-     COMPLETE SCROLL REVEAL CLEANUP
+     SCROLL REVEAL CLEANUP
   ===================================== */
 
   function destroy() {
@@ -676,8 +610,6 @@ export function initializeTrustedClientsReveal(section: HTMLElement) {
     );
   }
 
-  /* Initial animation state */
-
   render(0);
 
   return {
@@ -687,18 +619,18 @@ export function initializeTrustedClientsReveal(section: HTMLElement) {
 }
 
 /* =========================================
-   02 — CONTINUOUS UNIFORM LOGO CAROUSEL
+   02 — ALWAYS-ACTIVE LOGO CAROUSEL
 
-   Right-to-left infinite rotation.
+   Continuous right-to-left movement.
 
-   Every logo retains:
-   - Original colour
-   - White background
-   - Identical dimensions
+   Starts when the component mounts.
 
-   No automatic magnification.
-   No hover interactions.
-   No automatic active-state colours.
+   Never waits for the user to reach
+   the Trusted Clients section.
+
+   No hover.
+   No magnification.
+   No automatic colour changes.
 ========================================= */
 
 export function initializeTrustedClientsDock(
@@ -733,7 +665,7 @@ export function initializeTrustedClientsDock(
 
   const clientCount = Number(dock.dataset.clientCount ?? 0);
 
-  /* Three sequences are required */
+  /* Three repeated sequences required */
 
   if (
     !Number.isInteger(clientCount) ||
@@ -748,16 +680,12 @@ export function initializeTrustedClientsDock(
 
   const config = TRUSTED_CLIENTS_MOTION;
 
-  const html = document.documentElement;
-
-  const cascadeTrack = section.closest<HTMLElement>(".ayush-cascade-track");
-
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   const events = new AbortController();
 
   /* =====================================
-     SAVE ORIGINAL STYLES
+     SAVE ORIGINAL INLINE STYLES
   ===================================== */
 
   const originalSectionStyles = [saveStyle(section, "--trusted-max-scale")];
@@ -784,8 +712,6 @@ export function initializeTrustedClientsDock(
 
   let manuallyPaused = false;
 
-  let inViewport = !("IntersectionObserver" in window);
-
   let pitch = 0;
 
   let tileSize = 0;
@@ -799,22 +725,21 @@ export function initializeTrustedClientsDock(
   };
 
   /* =====================================
-     FIXED LOGO MAGNIFICATION
-
-     All logos remain at 1.0x.
+     UNIFORM LOGO SIZE
   ===================================== */
 
   section.style.setProperty(
     "--trusted-max-scale",
+
     String(config.dock.magnification),
   );
 
   /* =====================================
-     RESPONSIVE CAROUSEL MEASUREMENTS
+     RESPONSIVE MEASUREMENTS
 
-     Desktop: 9 logos
-     Tablet:  7 logos
-     Mobile:  5 logos
+     Desktop: 9 logo positions
+     Tablet:  7 logo positions
+     Mobile:  5 logo positions
   ===================================== */
 
   function measure() {
@@ -850,7 +775,7 @@ export function initializeTrustedClientsDock(
 
     pitch = width / visibleCount;
 
-    /* Maintain consistent tile spacing */
+    /* Preserve existing tile dimensions */
 
     const heightRatio = height < 250 ? 0.17 : 0.21;
 
@@ -882,15 +807,14 @@ export function initializeTrustedClientsDock(
   }
 
   /* =====================================
-     UNIFORM CAROUSEL RENDERER
+     CONTINUOUS CAROUSEL RENDERER
 
      Only horizontal position changes.
 
-     Scale remains 1.
-     Colour focus remains 0.
-
-     This permanently disables the
-     previous automatic hover effect.
+     All logos:
+     - Same size
+     - Original colours
+     - White tile backgrounds
   ===================================== */
 
   function renderCarousel() {
@@ -898,7 +822,11 @@ export function initializeTrustedClientsDock(
       return;
     }
 
-    const offset = wrap(state.offset, clientCount);
+    const offset = wrap(
+      state.offset,
+
+      clientCount,
+    );
 
     const centre = clientCount + offset;
 
@@ -917,7 +845,7 @@ export function initializeTrustedClientsDock(
         `${x.toFixed(4)}px`,
       );
 
-      /* Disable automatic magnification */
+      /* Uniform dimensions */
 
       setStyle(
         slot,
@@ -927,7 +855,7 @@ export function initializeTrustedClientsDock(
         "1",
       );
 
-      /* Preserve original logo colours */
+      /* Original brand colours */
 
       setStyle(
         slot,
@@ -937,7 +865,7 @@ export function initializeTrustedClientsDock(
         "0",
       );
 
-      /* Equal stacking order */
+      /* Uniform stacking order */
 
       setStyle(
         slot,
@@ -950,13 +878,15 @@ export function initializeTrustedClientsDock(
   }
 
   /* =====================================
-     CONTINUOUS GSAP ROTATION
+     INFINITE GSAP ROTATION
 
-     A single linear infinite tween.
+     One continuous linear tween.
 
-     No pointer events.
-     No hover tweens.
-     No ping-pong animation.
+     Nine logos x 2.2 seconds
+     = 19.8 seconds per complete loop.
+
+     Playback is independent of
+     every scroll transition.
   ===================================== */
 
   const rotation = gsap.to(state, {
@@ -987,10 +917,7 @@ export function initializeTrustedClientsDock(
   }
 
   /* =====================================
-     ACTIVATE ANIMATED LAYOUT
-
-     Maintain static fallback for
-     reduced-motion accessibility.
+     ANIMATED LAYOUT ACTIVATION
   ===================================== */
 
   function updateReadyState() {
@@ -1016,26 +943,26 @@ export function initializeTrustedClientsDock(
   }
 
   /* =====================================
-     PLAYBACK AVAILABILITY
+     NEW — INDEPENDENT PLAYBACK
+
+     REMOVED:
+     - IntersectionObserver
+     - Section visibility requirement
+     - data-trusted-active requirement
+     - section.inert restriction
+     - Cascade controller dependency
+     - Preloader restriction
+
+     The carousel continues rotating
+     while the user views any section.
   ===================================== */
 
   function canPlay() {
-    const cascadeReady = Boolean(
-      cascadeTrack?.classList.contains("ayush-cascade-ready"),
-    );
-
-    const active =
-      !cascadeReady || section.getAttribute("data-trusted-active") === "true";
-
     return (
       ready &&
       !destroyed &&
       !manuallyPaused &&
-      inViewport &&
-      active &&
-      !section.inert &&
       !document.hidden &&
-      !html.classList.contains("is-loading") &&
       !reducedMotion.matches
     );
   }
@@ -1043,10 +970,10 @@ export function initializeTrustedClientsDock(
   /* =====================================
      PLAYBACK CONTROLLER
 
-     Pause while hidden.
+     Resume from current position.
 
-     Resume from the exact previous
-     rotation position.
+     Never restart when the user
+     reaches or leaves Trusted Clients.
   ===================================== */
 
   function updatePlayback() {
@@ -1061,13 +988,12 @@ export function initializeTrustedClientsDock(
     }
   }
 
-  /*
-    Retained for compatibility with
-    the existing React component.
+  /* =====================================
+     EXISTING COMPONENT COMPATIBILITY
 
-    Your pause button remains hidden
-    through the existing CSS rule.
-  */
+     Pause control remains hidden
+     through trustedClientsStyle.css.
+  ===================================== */
 
   function setPaused(paused: boolean) {
     if (destroyed) return;
@@ -1078,30 +1004,10 @@ export function initializeTrustedClientsDock(
   }
 
   /* =====================================
-     VIEWPORT VISIBILITY OBSERVER
-  ===================================== */
-
-  const visibilityObserver =
-    "IntersectionObserver" in window
-      ? new IntersectionObserver(
-          ([entry]) => {
-            if (!entry) return;
-
-            inViewport = entry.isIntersecting && entry.intersectionRatio >= 0.5;
-
-            updatePlayback();
-          },
-
-          {
-            threshold: [0, 0.5, 1],
-          },
-        )
-      : null;
-
-  visibilityObserver?.observe(section);
-
-  /* =====================================
      RESPONSIVE RESIZE CONTROLLER
+
+     Resize without restarting
+     the current carousel position.
   ===================================== */
 
   function handleResize() {
@@ -1130,42 +1036,14 @@ export function initializeTrustedClientsDock(
   );
 
   /* =====================================
-     MASTER SCROLL SYNCHRONIZATION
-
-     No separate ScrollTrigger.
-
-     Rotation starts when the
-     Trusted Clients stop is active.
-  ===================================== */
-
-  const stateObserver = new MutationObserver(() => {
-    updatePlayback();
-  });
-
-  stateObserver.observe(section, {
-    attributes: true,
-
-    attributeFilter: ["data-trusted-active", "inert"],
-  });
-
-  if (cascadeTrack) {
-    stateObserver.observe(cascadeTrack, {
-      attributes: true,
-
-      attributeFilter: ["class"],
-    });
-  }
-
-  /* Existing preloader synchronization */
-
-  stateObserver.observe(html, {
-    attributes: true,
-
-    attributeFilter: ["class"],
-  });
-
-  /* =====================================
      BROWSER TAB VISIBILITY
+
+     Only pause when the entire browser
+     tab is hidden, not when scrolling
+     away from Trusted Clients.
+
+     Prevent unnecessary background
+     CPU and battery consumption.
   ===================================== */
 
   document.addEventListener(
@@ -1179,10 +1057,7 @@ export function initializeTrustedClientsDock(
   );
 
   /* =====================================
-     REDUCED MOTION
-
-     Preserve the static logo layout
-     for users who disable animations.
+     REDUCED MOTION ACCESSIBILITY
   ===================================== */
 
   function handleReducedMotion() {
@@ -1202,7 +1077,13 @@ export function initializeTrustedClientsDock(
   );
 
   /* =====================================
-     INITIALIZE CAROUSEL
+     IMMEDIATE CAROUSEL INITIALIZATION
+
+     Rotation starts here.
+
+     No scroll event required.
+     No viewport entry required.
+     No animation-complete event required.
   ===================================== */
 
   measure();
@@ -1214,7 +1095,6 @@ export function initializeTrustedClientsDock(
 
      React Strict Mode compatible.
      Hot reload compatible.
-     Preloader lifecycle compatible.
   ===================================== */
 
   function destroy() {
@@ -1222,7 +1102,7 @@ export function initializeTrustedClientsDock(
 
     destroyed = true;
 
-    /* Stop continuous GSAP animation */
+    /* Stop GSAP animation */
 
     rotation.kill();
 
@@ -1230,13 +1110,9 @@ export function initializeTrustedClientsDock(
 
     events.abort();
 
-    /* Disconnect observers */
-
-    visibilityObserver?.disconnect();
+    /* Disconnect responsive observer */
 
     resizeObserver?.disconnect();
-
-    stateObserver.disconnect();
 
     /* Restore original dock state */
 
