@@ -1,0 +1,612 @@
+/* =========================================
+   AYUSH — TRUSTED CLIENTS
+
+   COMPACT INTERACTIVE LOGO DOCK
+========================================= */
+
+.about-editorial-unit.trusted-clients-stage {
+  /* =====================================
+     MASTER DESIGN CONTROLS
+  ===================================== */
+
+  --trusted-section-height: 45svh;
+
+  /* Colours */
+
+  --trusted-background: #e7e7e5;
+  --trusted-paper: #f5f4ef;
+  --trusted-navy: #101b45;
+  --trusted-muted: #62697d;
+  --trusted-accent: #ff2d55;
+
+  --trusted-tile-background: #ffffff;
+  --trusted-tile-active: #101b45;
+
+  /* Fonts */
+
+  --trusted-font: var(--about-font, "Surgena", Arial, sans-serif);
+
+  --trusted-description-font: var(
+    --about-description-font,
+    "Soiren",
+    Arial,
+    sans-serif
+  );
+
+  /* Typography */
+
+  --trusted-heading-size: clamp(26px, min(4.6vw, 6.8svh), 76px);
+
+  --trusted-eyebrow-size: clamp(12px, 1.05vw, 18px);
+
+  --trusted-description-size: clamp(12px, min(1.25vw, 2.4svh), 21px);
+
+  /* Section geometry */
+
+  --trusted-card-width: 91%;
+
+  --trusted-card-radius: clamp(16px, 2vw, 32px);
+
+  --trusted-tile-radius: clamp(6px, 0.95vw, 17px);
+
+  --trusted-section-padding: clamp(8px, 1.5svh, 22px);
+
+  --trusted-card-padding: clamp(12px, 2.1svh, 32px);
+
+  /* Dock */
+
+  --trusted-dock-width: 86%;
+
+  --trusted-dock-base: clamp(18px, min(5.6cqw, 8.5svh), 80px);
+
+  --trusted-max-scale: 1.6;
+  --trusted-hover-duration: 0.65s;
+
+  /* Scroll reveal */
+
+  --trusted-content-reveal: 1;
+  --trusted-card-scale: 1;
+
+  position: relative;
+  isolation: isolate;
+
+  container-type: inline-size;
+
+  width: 100%;
+
+  height: 45vh;
+  height: var(--trusted-section-height);
+
+  min-height: 0;
+
+  padding-block: var(--trusted-section-padding);
+
+  box-sizing: border-box;
+
+  overflow: hidden;
+
+  background: var(--trusted-background);
+
+  color: var(--trusted-navy);
+
+  font-family: var(--trusted-font);
+
+  -webkit-font-smoothing: antialiased;
+}
+
+/* =========================================
+   COMPACT CASCADE PANEL OVERRIDE
+
+   Existing About Us panels are 100%
+   height. Trusted Clients must remain
+   exactly 45% of the sticky viewport.
+========================================= */
+
+.ayush-cascade-ready .about-page > .about-editorial-unit.trusted-clients-stage {
+  position: absolute;
+
+  inset: auto 0 0 0;
+
+  width: 100%;
+  height: 45%;
+
+  min-height: 0;
+
+  visibility: hidden;
+
+  transform-origin: center bottom;
+
+  backface-visibility: hidden;
+}
+
+/* =========================================
+   SURROUNDING EDITORIAL PANELS
+
+   Partial rounded cards on both sides,
+   inspired by the selected reference.
+========================================= */
+
+.trusted-clients-stage::before,
+.trusted-clients-stage::after {
+  content: "";
+
+  position: absolute;
+
+  top: var(--trusted-section-padding);
+  bottom: var(--trusted-section-padding);
+
+  width: 9%;
+
+  z-index: -1;
+
+  border-radius: var(--trusted-card-radius);
+
+  background: var(--trusted-paper);
+
+  pointer-events: none;
+}
+
+.trusted-clients-stage::before {
+  left: -6%;
+}
+
+.trusted-clients-stage::after {
+  right: -6%;
+}
+
+/* =========================================
+   MAIN EDITORIAL CARD
+========================================= */
+
+.trusted-clients-card {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  justify-content: center;
+  align-items: center;
+
+  gap: clamp(8px, 1.55svh, 25px);
+
+  width: var(--trusted-card-width);
+  height: 100%;
+
+  min-width: 0;
+  min-height: 0;
+
+  margin-inline: auto;
+
+  padding: var(--trusted-card-padding) 3%;
+
+  box-sizing: border-box;
+
+  border: 2px solid rgba(255, 255, 255, 0.85);
+
+  border-radius: var(--trusted-card-radius);
+
+  background: var(--trusted-paper);
+
+  box-shadow: 0 12px 35px rgba(16, 27, 69, 0.035);
+
+  opacity: var(--trusted-content-reveal);
+
+  transform: scale(var(--trusted-card-scale));
+
+  transform-origin: center bottom;
+
+  text-align: center;
+
+  backface-visibility: hidden;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.trusted-clients-header {
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+
+  gap: clamp(5px, 0.9svh, 14px);
+
+  width: 100%;
+
+  flex-shrink: 0;
+}
+
+.trusted-clients-stage .trusted-clients-eyebrow {
+  margin: 0;
+
+  font-family: var(--trusted-font);
+
+  font-size: var(--trusted-eyebrow-size);
+
+  font-weight: 400;
+
+  line-height: 1.4;
+
+  letter-spacing: 0.02em;
+
+  color: var(--trusted-accent);
+}
+
+.trusted-clients-stage .trusted-clients-heading {
+  margin: 0;
+
+  max-width: 100%;
+
+  font-family: var(--trusted-font);
+
+  font-size: var(--trusted-heading-size);
+
+  font-weight: 400;
+
+  line-height: 1.08;
+
+  letter-spacing: -0.055em;
+
+  color: var(--trusted-navy);
+}
+
+.trusted-clients-punctuation {
+  color: var(--trusted-accent);
+}
+
+/* =========================================
+   LOGO DOCK
+
+   Fixed interactive slots keep the
+   pointer targets stable.
+
+   Only the inner logo tiles magnify,
+   avoiding layout movement and hover
+   feedback loops.
+========================================= */
+
+.trusted-clients-dock {
+  position: relative;
+
+  display: grid;
+
+  align-items: center;
+
+  width: var(--trusted-dock-width);
+
+  max-width: 1240px;
+
+  height: calc(var(--trusted-dock-base) * var(--trusted-max-scale) + 16px);
+
+  min-height: 44px;
+
+  flex-shrink: 0;
+
+  overflow: visible;
+}
+
+/* =========================================
+   FIXED INTERACTION SLOT
+========================================= */
+
+.trusted-client-slot {
+  position: relative;
+
+  display: grid;
+
+  place-items: center;
+
+  width: 100%;
+  height: 100%;
+
+  min-width: 0;
+
+  margin: 0;
+  padding: 0;
+
+  border: 0;
+
+  background: transparent;
+
+  color: inherit;
+
+  appearance: none;
+  -webkit-appearance: none;
+
+  cursor: pointer;
+
+  touch-action: manipulation;
+
+  -webkit-tap-highlight-color: transparent;
+}
+
+.trusted-client-slot[data-active="true"] {
+  z-index: 2;
+}
+
+/* =========================================
+   LOGO TILE
+
+   --dock-scale is animated by GSAP.
+========================================= */
+
+.trusted-client-tile {
+  --dock-scale: 1;
+
+  display: grid;
+
+  place-items: center;
+
+  width: var(--trusted-dock-base);
+  height: var(--trusted-dock-base);
+
+  border: 1px solid rgba(16, 27, 69, 0.035);
+
+  border-radius: var(--trusted-tile-radius);
+
+  background: var(--trusted-tile-background);
+
+  box-shadow:
+    0 5px 12px rgba(16, 27, 69, 0.09),
+    inset 0 1px 2px rgba(255, 255, 255, 0.75);
+
+  transform: scale(var(--dock-scale));
+
+  transform-origin: center center;
+
+  transition:
+    background-color var(--trusted-hover-duration)
+      cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow var(--trusted-hover-duration) cubic-bezier(0.22, 1, 0.36, 1),
+    border-color var(--trusted-hover-duration) ease;
+
+  pointer-events: none;
+
+  backface-visibility: hidden;
+
+  -webkit-backface-visibility: hidden;
+}
+
+/* =========================================
+   ACTIVE LOGO
+========================================= */
+
+.trusted-client-slot[data-active="true"] .trusted-client-tile {
+  --dock-scale: var(--trusted-max-scale);
+
+  background: var(--trusted-tile-active);
+
+  border-color: rgba(255, 255, 255, 0.14);
+
+  box-shadow: 0 8px 20px rgba(16, 27, 69, 0.22);
+}
+
+/* =========================================
+   ORIGINAL CLIENT LOGO IMAGE
+========================================= */
+
+.trusted-client-logo {
+  display: block;
+
+  width: 62%;
+  height: 62%;
+
+  max-width: 100%;
+  max-height: 100%;
+
+  object-fit: contain;
+
+  object-position: center;
+
+  transition: filter var(--trusted-hover-duration) ease;
+
+  pointer-events: none;
+
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/*
+  Active logos become white against the
+  navy tile, matching the reference.
+
+  Use transparent-background logo assets.
+*/
+
+.trusted-client-slot[data-active="true"] .trusted-client-logo {
+  filter: brightness(0) invert(1);
+}
+
+/* =========================================
+   ILLUSTRATIVE LOGO PLACEHOLDER
+========================================= */
+
+.trusted-client-symbol {
+  display: grid;
+
+  place-items: center;
+
+  font-family: Arial, sans-serif;
+
+  font-size: calc(var(--trusted-dock-base) * 0.55);
+
+  font-weight: 600;
+
+  line-height: 1;
+
+  transition: color var(--trusted-hover-duration) ease;
+
+  user-select: none;
+}
+
+.trusted-client-slot[data-active="true"] .trusted-client-symbol {
+  color: #ffffff !important;
+}
+
+/* =========================================
+   ACCESSIBLE KEYBOARD FOCUS
+========================================= */
+
+.trusted-client-slot:focus-visible {
+  outline: none;
+}
+
+.trusted-client-slot:focus-visible .trusted-client-tile {
+  outline: 2px solid var(--trusted-accent);
+
+  outline-offset: 4px;
+}
+
+/* =========================================
+   SECTION DESCRIPTION
+========================================= */
+
+.trusted-clients-stage .trusted-clients-description {
+  width: 86%;
+  max-width: 960px;
+
+  margin: 0;
+
+  font-family: var(--trusted-description-font);
+
+  font-size: var(--trusted-description-size);
+
+  font-weight: 400;
+
+  line-height: 1.55;
+
+  letter-spacing: -0.015em;
+
+  color: var(--trusted-muted);
+
+  text-wrap: pretty;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (min-width: 701px) and (max-width: 1050px) {
+  .about-editorial-unit.trusted-clients-stage {
+    --trusted-card-width: 92%;
+
+    --trusted-dock-width: 90%;
+
+    --trusted-heading-size: clamp(25px, 4.5vw, 52px);
+
+    --trusted-description-size: clamp(12px, 1.6vw, 17px);
+
+    --trusted-dock-base: clamp(22px, min(5.8cqw, 8svh), 65px);
+  }
+}
+
+/* =========================================
+   MOBILE
+
+   Retain all nine logos in one row.
+
+   Smaller stable hit areas and compact
+   typography preserve the 45vh section.
+========================================= */
+
+@media (max-width: 700px) {
+  .about-editorial-unit.trusted-clients-stage {
+    --trusted-card-width: 95%;
+
+    --trusted-card-radius: 18px;
+
+    --trusted-section-padding: 8px;
+
+    --trusted-card-padding: 12px;
+
+    --trusted-heading-size: clamp(23px, 6.6vw, 43px);
+
+    --trusted-eyebrow-size: 11px;
+
+    --trusted-description-size: clamp(11px, 3.1vw, 15px);
+
+    --trusted-tile-radius: clamp(5px, 1.2vw, 10px);
+
+    --trusted-dock-width: 100%;
+
+    --trusted-dock-base: clamp(17px, 5.7cqw, 34px);
+  }
+
+  .trusted-clients-card {
+    gap: 12px;
+
+    padding-inline: 4%;
+  }
+
+  .trusted-clients-header {
+    gap: 7px;
+  }
+
+  .trusted-clients-stage .trusted-clients-description {
+    width: 98%;
+
+    line-height: 1.45;
+  }
+
+  .trusted-client-tile {
+    box-shadow: 0 3px 8px rgba(16, 27, 69, 0.09);
+  }
+
+  .trusted-clients-stage::before,
+  .trusted-clients-stage::after {
+    display: none;
+  }
+}
+
+/* =========================================
+   SHORT VIEWPORTS
+========================================= */
+
+@media (max-height: 550px) {
+  .about-editorial-unit.trusted-clients-stage {
+    --trusted-section-padding: 5px;
+    --trusted-card-padding: 7px;
+
+    --trusted-heading-size: clamp(19px, min(4.3vw, 6.2svh), 42px);
+
+    --trusted-dock-base: clamp(16px, min(5.7cqw, 7svh), 40px);
+
+    --trusted-description-size: clamp(10px, 2.2svh, 14px);
+
+    --trusted-eyebrow-size: 10px;
+  }
+
+  .trusted-clients-card {
+    gap: 5px;
+  }
+
+  .trusted-clients-header {
+    gap: 3px;
+  }
+
+  .trusted-clients-stage .trusted-clients-description {
+    line-height: 1.3;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+
+   Keep the content visible and allow
+   manual logo selection without motion.
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .trusted-clients-card {
+    opacity: 1 !important;
+
+    transform: none !important;
+  }
+
+  .trusted-client-tile,
+  .trusted-client-logo,
+  .trusted-client-symbol {
+    transition: none !important;
+  }
+}

@@ -116,7 +116,7 @@ const FOUNDER_CONTENT = {
 
   eyebrow: "A MESSAGE FROM THE FOUNDER",
 
-  statement: ["Built with purpose", "Driven by belief."],
+  statement: ["Built with experience", "Driven by belief."],
 
   description:
     "I believe that true excellence is built through experience, integrity and an unwavering commitment to quality. AYUSH represents a vision to bring precision and reliability to pharmaceutical engineering.",
@@ -882,7 +882,7 @@ export default function AboutUs() {
             <span>
               BUILT WITH
               <br />
-              PURPOSE
+              EXPERIENCE
               <br />
               DRIVEN BY
               <br />
