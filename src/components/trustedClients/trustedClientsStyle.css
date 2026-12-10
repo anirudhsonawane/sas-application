@@ -1,7 +1,7 @@
 /* =========================================
    AYUSH — TRUSTED CLIENTS
 
-   COMPACT INTERACTIVE LOGO DOCK
+   SEAMLESS EDITORIAL CAROUSEL
 ========================================= */
 
 .about-editorial-unit.trusted-clients-stage {
@@ -11,10 +11,10 @@
 
   --trusted-section-height: 45svh;
 
-  /* Colours */
+  /* Match Our Methodology exactly */
 
-  --trusted-background: #e7e7e5;
-  --trusted-paper: #f5f4ef;
+  --trusted-background: #f5f4ef;
+
   --trusted-navy: #101b45;
   --trusted-muted: #62697d;
   --trusted-accent: #ff2d55;
@@ -37,40 +37,38 @@
 
   --trusted-heading-size: clamp(26px, min(4.6vw, 6.8svh), 76px);
 
-  --trusted-eyebrow-size: clamp(12px, 1.05vw, 18px);
+  --trusted-eyebrow-size: clamp(11px, 1.05vw, 18px);
 
   --trusted-description-size: clamp(12px, min(1.25vw, 2.4svh), 21px);
 
-  /* Section geometry */
+  /* Vertical spacing */
 
-  --trusted-card-width: 91%;
+  --trusted-content-gap: clamp(5px, 1.25svh, 20px);
 
-  --trusted-card-radius: clamp(16px, 2vw, 32px);
+  --trusted-header-gap: clamp(5px, 0.8svh, 12px);
+
+  --trusted-padding-top: 1svh;
+  --trusted-padding-bottom: 1.8svh;
+
+  /* Logo carousel */
+
+  --trusted-dock-width: 84%;
+
+  --trusted-visible-count: 9;
+
+  --trusted-dock-base: clamp(18px, min(5.6vw, 8.5svh), 80px);
+
+  --trusted-max-scale: 1.6;
 
   --trusted-tile-radius: clamp(6px, 0.95vw, 17px);
 
-  --trusted-section-padding: clamp(8px, 1.5svh, 22px);
-
-  --trusted-card-padding: clamp(12px, 2.1svh, 32px);
-
-  /* Dock */
-
-  --trusted-dock-width: 86%;
-
-  --trusted-dock-base: clamp(18px, min(5.6cqw, 8.5svh), 80px);
-
-  --trusted-max-scale: 1.6;
-  --trusted-hover-duration: 0.65s;
-
-  /* Scroll reveal */
+  /* Existing scroll reveal variables */
 
   --trusted-content-reveal: 1;
   --trusted-card-scale: 1;
 
   position: relative;
   isolation: isolate;
-
-  container-type: inline-size;
 
   width: 100%;
 
@@ -79,11 +77,17 @@
 
   min-height: 0;
 
-  padding-block: var(--trusted-section-padding);
+  margin: 0;
+  padding: 0;
 
-  box-sizing: border-box;
+  border: 0;
+  border-radius: 0;
+
+  box-shadow: none;
 
   overflow: hidden;
+
+  box-sizing: border-box;
 
   background: var(--trusted-background);
 
@@ -95,11 +99,10 @@
 }
 
 /* =========================================
-   COMPACT CASCADE PANEL OVERRIDE
+   EXISTING CASCADE INTEGRATION
 
-   Existing About Us panels are 100%
-   height. Trusted Clients must remain
-   exactly 45% of the sticky viewport.
+   Maintain the selected compact 45vh
+   section height and existing animation.
 ========================================= */
 
 .ayush-cascade-ready .about-page > .about-editorial-unit.trusted-clients-stage {
@@ -112,6 +115,9 @@
 
   min-height: 0;
 
+  margin: 0;
+  padding: 0;
+
   visibility: hidden;
 
   transform-origin: center bottom;
@@ -120,45 +126,27 @@
 }
 
 /* =========================================
-   SURROUNDING EDITORIAL PANELS
-
-   Partial rounded cards on both sides,
-   inspired by the selected reference.
+   REMOVE ALL OUTER DECORATIVE PANELS
 ========================================= */
 
 .trusted-clients-stage::before,
 .trusted-clients-stage::after {
-  content: "";
+  content: none;
 
-  position: absolute;
-
-  top: var(--trusted-section-padding);
-  bottom: var(--trusted-section-padding);
-
-  width: 9%;
-
-  z-index: -1;
-
-  border-radius: var(--trusted-card-radius);
-
-  background: var(--trusted-paper);
-
-  pointer-events: none;
-}
-
-.trusted-clients-stage::before {
-  left: -6%;
-}
-
-.trusted-clients-stage::after {
-  right: -6%;
+  display: none;
 }
 
 /* =========================================
-   MAIN EDITORIAL CARD
+   BORDERLESS CONTENT CONTAINER
+
+   The original class name is retained
+   for compatibility with the existing
+   Soft Scale Reveal animation.
+
+   It is no longer visually a card.
 ========================================= */
 
-.trusted-clients-card {
+.trusted-clients-stage .trusted-clients-card {
   position: relative;
 
   display: flex;
@@ -167,27 +155,28 @@
   justify-content: center;
   align-items: center;
 
-  gap: clamp(8px, 1.55svh, 25px);
+  gap: var(--trusted-content-gap);
 
-  width: var(--trusted-card-width);
+  width: 100%;
   height: 100%;
 
   min-width: 0;
   min-height: 0;
 
-  margin-inline: auto;
+  margin: 0;
 
-  padding: var(--trusted-card-padding) 3%;
+  padding: var(--trusted-padding-top) 4% var(--trusted-padding-bottom);
 
   box-sizing: border-box;
 
-  border: 2px solid rgba(255, 255, 255, 0.85);
+  background: transparent;
 
-  border-radius: var(--trusted-card-radius);
+  border: none;
+  border-radius: 0;
 
-  background: var(--trusted-paper);
+  box-shadow: none;
 
-  box-shadow: 0 12px 35px rgba(16, 27, 69, 0.035);
+  text-align: center;
 
   opacity: var(--trusted-content-reveal);
 
@@ -195,13 +184,11 @@
 
   transform-origin: center bottom;
 
-  text-align: center;
-
   backface-visibility: hidden;
 }
 
 /* =========================================
-   HEADER
+   SECTION HEADER
 ========================================= */
 
 .trusted-clients-header {
@@ -210,12 +197,18 @@
 
   align-items: center;
 
-  gap: clamp(5px, 0.9svh, 14px);
+  gap: var(--trusted-header-gap);
 
   width: 100%;
 
+  min-width: 0;
+
   flex-shrink: 0;
 }
+
+/* =========================================
+   EYEBROW
+========================================= */
 
 .trusted-clients-stage .trusted-clients-eyebrow {
   margin: 0;
@@ -232,6 +225,10 @@
 
   color: var(--trusted-accent);
 }
+
+/* =========================================
+   MAIN HEADING
+========================================= */
 
 .trusted-clients-stage .trusted-clients-heading {
   margin: 0;
@@ -256,83 +253,125 @@
 }
 
 /* =========================================
-   LOGO DOCK
-
-   Fixed interactive slots keep the
-   pointer targets stable.
-
-   Only the inner logo tiles magnify,
-   avoiding layout movement and hover
-   feedback loops.
+   CAROUSEL VIEWPORT
 ========================================= */
 
 .trusted-clients-dock {
   position: relative;
 
-  display: grid;
-
-  align-items: center;
-
   width: var(--trusted-dock-width);
 
   max-width: 1240px;
 
-  height: calc(var(--trusted-dock-base) * var(--trusted-max-scale) + 16px);
+  height: calc(var(--trusted-dock-base) * var(--trusted-max-scale) + 20px);
 
+  min-width: 0;
   min-height: 44px;
+
+  margin: 0;
 
   flex-shrink: 0;
 
-  overflow: visible;
+  overflow: hidden;
 }
 
 /* =========================================
-   FIXED INTERACTION SLOT
+   HORIZONTAL EDGE FADE
+
+   Only active when animation is enabled.
+
+   Logos enter and leave softly, rather
+   than appearing or disappearing abruptly.
 ========================================= */
 
-.trusted-client-slot {
+.trusted-clients-dock[data-dock-ready="true"] {
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000000 7%,
+    #000000 93%,
+    transparent 100%
+  );
+
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000000 7%,
+    #000000 93%,
+    transparent 100%
+  );
+}
+
+/* =========================================
+   CAROUSEL TRACK
+
+   Static fallback before GSAP initializes.
+========================================= */
+
+.trusted-clients-track {
   position: relative;
 
-  display: grid;
+  display: flex;
 
-  place-items: center;
+  justify-content: space-evenly;
+  align-items: center;
+
+  gap: 1vw;
 
   width: 100%;
   height: 100%;
 
   min-width: 0;
-
-  margin: 0;
-  padding: 0;
-
-  border: 0;
-
-  background: transparent;
-
-  color: inherit;
-
-  appearance: none;
-  -webkit-appearance: none;
-
-  cursor: pointer;
-
-  touch-action: manipulation;
-
-  -webkit-tap-highlight-color: transparent;
 }
 
-.trusted-client-slot[data-active="true"] {
-  z-index: 2;
+/* Hide repeated sequences in static mode */
+
+.trusted-client-slot:not([data-copy="1"]) {
+  display: none;
 }
 
 /* =========================================
-   LOGO TILE
-
-   --dock-scale is animated by GSAP.
+   ANIMATED TRACK
 ========================================= */
 
-.trusted-client-tile {
+.trusted-clients-dock[data-dock-ready="true"] .trusted-clients-track {
+  display: block;
+}
+
+.trusted-clients-dock[data-dock-ready="true"] .trusted-client-slot {
+  position: absolute;
+
+  display: grid;
+
+  place-items: center;
+
+  left: 50%;
+  top: 50%;
+
+  width: var(--trusted-dock-base);
+  height: var(--trusted-dock-base);
+
+  transform: translate3d(calc(-50% + var(--dock-x, 0px)), -50%, 0);
+
+  will-change: transform;
+
+  pointer-events: none;
+}
+
+/* =========================================
+   LOGO SLOT
+
+   No hover effect.
+   No pointer cursor.
+   No interactive border.
+========================================= */
+
+.trusted-client-slot {
   --dock-scale: 1;
+  --dock-focus: 0;
+  --dock-x: 0px;
+
+  position: relative;
 
   display: grid;
 
@@ -341,56 +380,112 @@
   width: var(--trusted-dock-base);
   height: var(--trusted-dock-base);
 
-  border: 1px solid rgba(16, 27, 69, 0.035);
+  flex-shrink: 0;
+
+  margin: 0;
+  padding: 0;
+
+  border: 0;
+
+  background: transparent;
+
+  user-select: none;
+}
+
+/* =========================================
+   INDIVIDUAL LOGO TILE
+
+   Scale is calculated according to
+   distance from the carousel centre.
+========================================= */
+
+.trusted-client-tile {
+  position: relative;
+
+  isolation: isolate;
+
+  display: grid;
+  place-items: center;
+
+  width: 100%;
+  height: 100%;
+
+  border: none;
 
   border-radius: var(--trusted-tile-radius);
 
   background: var(--trusted-tile-background);
 
   box-shadow:
-    0 5px 12px rgba(16, 27, 69, 0.09),
-    inset 0 1px 2px rgba(255, 255, 255, 0.75);
+    0 4px 10px rgba(16, 27, 69, 0.07),
+    0 1px 3px rgba(16, 27, 69, 0.025);
 
   transform: scale(var(--dock-scale));
 
   transform-origin: center center;
 
-  transition:
-    background-color var(--trusted-hover-duration)
-      cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow var(--trusted-hover-duration) cubic-bezier(0.22, 1, 0.36, 1),
-    border-color var(--trusted-hover-duration) ease;
-
-  pointer-events: none;
-
   backface-visibility: hidden;
 
-  -webkit-backface-visibility: hidden;
+  overflow: hidden;
 }
 
 /* =========================================
-   ACTIVE LOGO
+   CENTRE LOGO BACKGROUND
+
+   Navy gradually appears as the logo
+   approaches the exact centre.
+
+   No abrupt active-state switching.
 ========================================= */
 
-.trusted-client-slot[data-active="true"] .trusted-client-tile {
-  --dock-scale: var(--trusted-max-scale);
+.trusted-client-tile::before {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 0;
+
+  border-radius: inherit;
 
   background: var(--trusted-tile-active);
 
-  border-color: rgba(255, 255, 255, 0.14);
+  opacity: var(--dock-focus);
 
-  box-shadow: 0 8px 20px rgba(16, 27, 69, 0.22);
+  pointer-events: none;
 }
 
 /* =========================================
-   ORIGINAL CLIENT LOGO IMAGE
+   ORIGINAL AND WHITE LOGO LAYERS
 ========================================= */
+
+.trusted-client-logo-stack {
+  position: relative;
+
+  z-index: 1;
+
+  display: grid;
+
+  place-items: center;
+
+  width: 62%;
+  height: 62%;
+
+  pointer-events: none;
+}
+
+.trusted-client-logo-stack > * {
+  grid-area: 1 / 1;
+}
+
+/* Actual image assets */
 
 .trusted-client-logo {
   display: block;
 
-  width: 62%;
-  height: 62%;
+  width: 100%;
+  height: 100%;
 
   max-width: 100%;
   max-height: 100%;
@@ -399,27 +494,31 @@
 
   object-position: center;
 
-  transition: filter var(--trusted-hover-duration) ease;
-
   pointer-events: none;
 
   user-select: none;
+
   -webkit-user-drag: none;
 }
 
-/*
-  Active logos become white against the
-  navy tile, matching the reference.
+/* =========================================
+   SMOOTH BRAND COLOUR CROSSFADE
+========================================= */
 
-  Use transparent-background logo assets.
-*/
+.trusted-client-logo-original {
+  opacity: calc(1 - var(--dock-focus));
+}
 
-.trusted-client-slot[data-active="true"] .trusted-client-logo {
+.trusted-client-logo-white {
+  opacity: var(--dock-focus);
+
+  color: #ffffff;
+
   filter: brightness(0) invert(1);
 }
 
 /* =========================================
-   ILLUSTRATIVE LOGO PLACEHOLDER
+   TEMPORARY LOGO SYMBOLS
 ========================================= */
 
 .trusted-client-symbol {
@@ -435,27 +534,25 @@
 
   line-height: 1;
 
-  transition: color var(--trusted-hover-duration) ease;
-
   user-select: none;
 }
 
-.trusted-client-slot[data-active="true"] .trusted-client-symbol {
-  color: #ffffff !important;
+.trusted-client-symbol.trusted-client-logo-white {
+  color: #ffffff;
+
+  filter: none;
 }
 
 /* =========================================
-   ACCESSIBLE KEYBOARD FOCUS
+   STATIC FALLBACK
+
+   Neutral logos if GSAP is unavailable
+   or the user prefers reduced motion.
 ========================================= */
 
-.trusted-client-slot:focus-visible {
-  outline: none;
-}
-
-.trusted-client-slot:focus-visible .trusted-client-tile {
-  outline: 2px solid var(--trusted-accent);
-
-  outline-offset: 4px;
+.trusted-clients-dock:not([data-dock-ready="true"]) .trusted-client-slot {
+  --dock-scale: 1 !important;
+  --dock-focus: 0 !important;
 }
 
 /* =========================================
@@ -464,6 +561,7 @@
 
 .trusted-clients-stage .trusted-clients-description {
   width: 86%;
+
   max-width: 960px;
 
   margin: 0;
@@ -484,41 +582,123 @@
 }
 
 /* =========================================
+   MINIMAL PLAYBACK CONTROL
+
+   No surrounding border or button card.
+========================================= */
+
+.trusted-clients-playback {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 5px;
+
+  min-height: 20px;
+
+  flex-shrink: 0;
+
+  margin: 0;
+
+  padding: 2px 6px;
+
+  border: none;
+  border-radius: 0;
+
+  background: transparent;
+
+  color: var(--trusted-muted);
+
+  font-family: var(--trusted-font);
+
+  font-size: 10px;
+
+  font-weight: 400;
+
+  line-height: 1.2;
+
+  cursor: pointer;
+
+  appearance: none;
+
+  -webkit-appearance: none;
+}
+
+.trusted-clients-playback > svg {
+  width: 12px;
+  height: 12px;
+
+  flex-shrink: 0;
+}
+
+.trusted-clients-playback:focus-visible {
+  outline: 1px solid var(--trusted-navy);
+
+  outline-offset: 3px;
+}
+
+/* Hide the control when rotation is unavailable */
+
+.trusted-clients-dock:not([data-dock-ready="true"])
+  ~ .trusted-clients-playback {
+  display: none;
+}
+
+/* =========================================
+   SCREEN READER ONLY CONTENT
+========================================= */
+
+.trusted-clients-sr-only {
+  position: absolute;
+
+  width: 1px;
+  height: 1px;
+
+  margin: -1px;
+  padding: 0;
+
+  overflow: hidden;
+
+  clip: rect(0, 0, 0, 0);
+
+  clip-path: inset(50%);
+
+  white-space: nowrap;
+
+  border: 0;
+}
+
+/* =========================================
    TABLET
 ========================================= */
 
 @media (min-width: 701px) and (max-width: 1050px) {
   .about-editorial-unit.trusted-clients-stage {
-    --trusted-card-width: 92%;
+    --trusted-visible-count: 7;
 
     --trusted-dock-width: 90%;
 
-    --trusted-heading-size: clamp(25px, 4.5vw, 52px);
+    --trusted-heading-size: clamp(25px, 4.7vw, 52px);
 
     --trusted-description-size: clamp(12px, 1.6vw, 17px);
-
-    --trusted-dock-base: clamp(22px, min(5.8cqw, 8svh), 65px);
   }
 }
 
 /* =========================================
    MOBILE
 
-   Retain all nine logos in one row.
+   Five visible logos instead of nine.
 
-   Smaller stable hit areas and compact
-   typography preserve the 45vh section.
+   The remaining logos continuously
+   rotate through the carousel.
 ========================================= */
 
 @media (max-width: 700px) {
   .about-editorial-unit.trusted-clients-stage {
-    --trusted-card-width: 95%;
+    --trusted-visible-count: 5;
 
-    --trusted-card-radius: 18px;
-
-    --trusted-section-padding: 8px;
-
-    --trusted-card-padding: 12px;
+    --trusted-dock-width: 100%;
 
     --trusted-heading-size: clamp(23px, 6.6vw, 43px);
 
@@ -526,36 +706,41 @@
 
     --trusted-description-size: clamp(11px, 3.1vw, 15px);
 
-    --trusted-tile-radius: clamp(5px, 1.2vw, 10px);
+    --trusted-tile-radius: clamp(5px, 1.5vw, 12px);
 
-    --trusted-dock-width: 100%;
+    --trusted-content-gap: clamp(6px, 1.2svh, 12px);
 
-    --trusted-dock-base: clamp(17px, 5.7cqw, 34px);
+    --trusted-padding-top: 1svh;
+
+    --trusted-padding-bottom: 1svh;
   }
 
-  .trusted-clients-card {
-    gap: 12px;
-
-    padding-inline: 4%;
-  }
-
-  .trusted-clients-header {
-    gap: 7px;
+  .trusted-clients-stage .trusted-clients-card {
+    padding-inline: 5%;
   }
 
   .trusted-clients-stage .trusted-clients-description {
-    width: 98%;
+    width: 100%;
 
     line-height: 1.45;
   }
 
-  .trusted-client-tile {
-    box-shadow: 0 3px 8px rgba(16, 27, 69, 0.09);
+  .trusted-clients-dock:not([data-dock-ready="true"]) {
+    height: auto;
+
+    min-height: 44px;
   }
 
-  .trusted-clients-stage::before,
-  .trusted-clients-stage::after {
-    display: none;
+  .trusted-clients-dock:not([data-dock-ready="true"]) .trusted-clients-track {
+    flex-wrap: wrap;
+
+    justify-content: center;
+
+    gap: 7px;
+  }
+
+  .trusted-client-tile {
+    box-shadow: 0 3px 8px rgba(16, 27, 69, 0.06);
   }
 }
 
@@ -565,48 +750,53 @@
 
 @media (max-height: 550px) {
   .about-editorial-unit.trusted-clients-stage {
-    --trusted-section-padding: 5px;
-    --trusted-card-padding: 7px;
+    --trusted-content-gap: 3px;
 
-    --trusted-heading-size: clamp(19px, min(4.3vw, 6.2svh), 42px);
+    --trusted-header-gap: 3px;
 
-    --trusted-dock-base: clamp(16px, min(5.7cqw, 7svh), 40px);
+    --trusted-padding-top: 3px;
+    --trusted-padding-bottom: 3px;
+
+    --trusted-heading-size: clamp(18px, min(4.3vw, 6.2svh), 42px);
 
     --trusted-description-size: clamp(10px, 2.2svh, 14px);
 
     --trusted-eyebrow-size: 10px;
   }
 
-  .trusted-clients-card {
-    gap: 5px;
-  }
-
-  .trusted-clients-header {
-    gap: 3px;
+  .trusted-clients-dock {
+    height: calc(var(--trusted-dock-base) * var(--trusted-max-scale) + 8px);
   }
 
   .trusted-clients-stage .trusted-clients-description {
     line-height: 1.3;
   }
+
+  .trusted-clients-playback {
+    min-height: 15px;
+
+    font-size: 9px;
+  }
 }
 
 /* =========================================
-   REDUCED MOTION
-
-   Keep the content visible and allow
-   manual logo selection without motion.
+   REDUCED MOTION ACCESSIBILITY
 ========================================= */
 
 @media (prefers-reduced-motion: reduce) {
-  .trusted-clients-card {
+  .trusted-clients-stage .trusted-clients-card {
     opacity: 1 !important;
 
     transform: none !important;
   }
 
-  .trusted-client-tile,
-  .trusted-client-logo,
-  .trusted-client-symbol {
+  .trusted-clients-playback {
+    display: none;
+  }
+
+  .trusted-client-tile {
     transition: none !important;
+
+    will-change: auto;
   }
 }

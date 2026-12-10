@@ -8,6 +8,7 @@ import "./trustedClientsStyle.css";
    AYUSH PHARMA & ENGINEERING
 
    TRUSTED CLIENTS
+   CONTINUOUS LOGO CAROUSEL
 ========================================= */
 
 type Client = {
@@ -20,14 +21,6 @@ type Client = {
 
 /* =========================================
    CLIENT LOGO CONFIGURATION
-
-   Replace these illustrative placeholders
-   with your authorised client names and
-   actual transparent logo assets.
-
-   Example:
-
-   logo: "/assets/images/clients/company.webp"
 ========================================= */
 
 const CLIENTS: Client[] = [
@@ -110,36 +103,93 @@ const CONTENT = {
 };
 
 /* =========================================
-   CLIENT LOGO COMPONENT
+   CAROUSEL COPIES
 
-   Handles missing or invalid image assets
-   without displaying broken image icons.
+   Three copies create enough space
+   for seamless wrapping in both
+   directions.
+
+   Only the original sequence is
+   announced by screen readers.
+========================================= */
+
+const CAROUSEL_COPIES = 3;
+
+/* =========================================
+   CLIENT LOGO
+
+   Two visual layers:
+
+   01. Original brand colour
+   02. White logo for centre focus
+
+   Both layers crossfade smoothly
+   according to carousel position.
 ========================================= */
 
 function ClientLogo({ client }: { client: Client }) {
   const [imageFailed, setImageFailed] = useState(false);
 
-  if (client.logo && !imageFailed) {
-    return (
-      <img
-        className="trusted-client-logo"
-        src={client.logo}
-        alt=""
-        loading="eager"
-        decoding="async"
-        draggable={false}
-        onError={() => setImageFailed(true)}
-      />
-    );
-  }
+  const showImage = Boolean(client.logo) && !imageFailed;
 
   return (
-    <span
-      className="trusted-client-symbol"
-      style={{ color: client.color }}
-      aria-hidden="true"
-    >
-      {client.symbol}
+    <span className="trusted-client-logo-stack">
+      {showImage ? (
+        <>
+          <img
+            className="
+              trusted-client-logo
+              trusted-client-logo-original
+            "
+            src={client.logo}
+            alt=""
+            loading="eager"
+            decoding="async"
+            draggable={false}
+            onError={() => {
+              setImageFailed(true);
+            }}
+          />
+
+          <img
+            className="
+              trusted-client-logo
+              trusted-client-logo-white
+            "
+            src={client.logo}
+            alt=""
+            loading="eager"
+            decoding="async"
+            draggable={false}
+            onError={() => {
+              setImageFailed(true);
+            }}
+          />
+        </>
+      ) : (
+        <>
+          <span
+            className="
+              trusted-client-symbol
+              trusted-client-logo-original
+            "
+            style={{
+              color: client.color,
+            }}
+          >
+            {client.symbol}
+          </span>
+
+          <span
+            className="
+              trusted-client-symbol
+              trusted-client-logo-white
+            "
+          >
+            {client.symbol}
+          </span>
+        </>
+      )}
     </span>
   );
 }
@@ -151,14 +201,14 @@ function ClientLogo({ client }: { client: Client }) {
 export default function TrustedClients() {
   const sectionRef = useRef<HTMLElement>(null);
 
-  const centerIndex = Math.floor((CLIENTS.length - 1) / 2);
+  const controllerRef = useRef<ReturnType<
+    typeof initializeTrustedClientsDock
+  > | null>(null);
+
+  const [paused, setPaused] = useState(false);
 
   /* =====================================
-     INITIALIZE GSAP DOCK
-
-     Independent from the master scroll
-     tween, but only active while this
-     section is visible and available.
+     INITIALIZE CONTINUOUS CAROUSEL
   ===================================== */
 
   useEffect(() => {
@@ -166,28 +216,45 @@ export default function TrustedClients() {
 
     if (!section) return;
 
-    const dock = initializeTrustedClientsDock(section);
+    const controller = initializeTrustedClientsDock(section);
+
+    controllerRef.current = controller;
 
     return () => {
-      dock.destroy();
+      controller.destroy();
+
+      controllerRef.current = null;
     };
   }, []);
+
+  /* =====================================
+     PLAY / PAUSE SYNCHRONIZATION
+  ===================================== */
+
+  useEffect(() => {
+    controllerRef.current?.setPaused(paused);
+  }, [paused]);
 
   return (
     <section
       ref={sectionRef}
       id="trusted-clients"
-      className="about-editorial-unit trusted-clients-stage"
+      className="
+        about-editorial-unit
+        trusted-clients-stage
+      "
       aria-labelledby="trusted-clients-heading"
     >
       {/* =================================
-          MAIN COMPACT EDITORIAL CARD
+          BORDERLESS CONTENT CONTAINER
+
+          No separate card background.
+          No decorative side panels.
+          No outer rounded border.
       ================================= */}
 
       <div className="trusted-clients-card">
-        {/* =================================
-            SECTION HEADING
-        ================================= */}
+        {/* SECTION HEADER */}
 
         <header className="trusted-clients-header">
           <p className="trusted-clients-eyebrow">{CONTENT.eyebrow}</p>
@@ -200,42 +267,88 @@ export default function TrustedClients() {
         </header>
 
         {/* =================================
-            INTERACTIVE CLIENT LOGO DOCK
+            ACCESSIBLE CLIENT LIST
+        ================================= */}
 
-            Stable hit areas prevent hover
-            flickering as logos magnify.
+        <ul className="trusted-clients-sr-only">
+          {CLIENTS.map((client) => (
+            <li key={client.id}>{client.name}</li>
+          ))}
+        </ul>
+
+        {/* =================================
+            CONTINUOUS ROTATING LOGOS
+
+            No hover events.
+            No client buttons.
+            No manual focus animation.
+
+            Magnification depends only on
+            distance from the fixed centre.
         ================================= */}
 
         <div
           className="trusted-clients-dock"
-          role="group"
-          aria-label="Client logo showcase"
-          style={{
-            gridTemplateColumns: `repeat(${CLIENTS.length}, minmax(0, 1fr))`,
-          }}
+          aria-hidden="true"
+          data-client-count={CLIENTS.length}
         >
-          {CLIENTS.map((client, index) => (
-            <button
-              key={client.id}
-              className="trusted-client-slot"
-              type="button"
-              aria-label={client.name}
-              aria-pressed={index === centerIndex}
-              data-client-index={index}
-              data-active={index === centerIndex ? "true" : "false"}
-            >
-              <span className="trusted-client-tile">
-                <ClientLogo client={client} />
-              </span>
-            </button>
-          ))}
+          <div className="trusted-clients-track">
+            {Array.from({ length: CAROUSEL_COPIES }, (_, copyIndex) =>
+              CLIENTS.map((client, index) => (
+                <div
+                  key={`${copyIndex}-${client.id}`}
+                  className="trusted-client-slot"
+                  data-copy={copyIndex}
+                  data-client-index={index}
+                >
+                  <span className="trusted-client-tile">
+                    <ClientLogo client={client} />
+                  </span>
+                </div>
+              )),
+            )}
+          </div>
         </div>
 
         {/* =================================
-            STATIONARY EDITORIAL DESCRIPTION
+            STATIONARY DESCRIPTION
         ================================= */}
 
         <p className="trusted-clients-description">{CONTENT.description}</p>
+
+        {/* =================================
+            MINIMAL ACCESSIBLE PAUSE CONTROL
+        ================================= */}
+
+        <button
+          className="trusted-clients-playback"
+          type="button"
+          aria-label="Pause automatic client logo rotation"
+          aria-pressed={paused}
+          onClick={() => {
+            setPaused((previous) => !previous);
+          }}
+        >
+          {paused ? (
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M5 3L13 8L5 13Z" fill="currentColor" />
+            </svg>
+          ) : (
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path
+                d="M5 3V13M11 3V13"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+              />
+            </svg>
+          )}
+
+          <span aria-hidden="true">
+            {paused ? "Resume rotation" : "Pause rotation"}
+          </span>
+        </button>
       </div>
     </section>
   );
