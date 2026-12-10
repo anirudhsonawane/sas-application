@@ -588,41 +588,7 @@
 ========================================= */
 
 .trusted-clients-playback {
-  display: flex;
-
-  align-items: center;
-  justify-content: center;
-
-  gap: 5px;
-
-  min-height: 20px;
-
-  flex-shrink: 0;
-
-  margin: 0;
-
-  padding: 2px 6px;
-
-  border: none;
-  border-radius: 0;
-
-  background: transparent;
-
-  color: var(--trusted-muted);
-
-  font-family: var(--trusted-font);
-
-  font-size: 10px;
-
-  font-weight: 400;
-
-  line-height: 1.2;
-
-  cursor: pointer;
-
-  appearance: none;
-
-  -webkit-appearance: none;
+  display: none;
 }
 
 .trusted-clients-playback > svg {
