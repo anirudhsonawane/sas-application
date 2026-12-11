@@ -2,7 +2,9 @@ import "./companyOverview.css";
 
 /* =========================================
    AYUSH PHARMA & ENGINEERING
+
    COMPANY OVERVIEW — WHY US
+   PREMIUM TECHNICAL TYPOGRAPHY
 ========================================= */
 
 type CompanyStat = {
@@ -40,7 +42,25 @@ const STATS: CompanyStat[] = [
   },
 ];
 
-const VALUES = ["Experience", "Consistency", "Quality", "Dedication"];
+/* =========================================
+   TECHNICAL STANDARDS
+
+   Standards and guidelines referenced
+   in pharmaceutical engineering.
+========================================= */
+
+const STANDARDS = [
+  {
+    id: "iso",
+    title: "ISO.",
+    reference: "14644-3:2019",
+  },
+  {
+    id: "gmp",
+    title: "GMP.",
+    reference: "EU GMP Annex 1",
+  },
+];
 
 /* =========================================
    COMPANY OVERVIEW COMPONENT
@@ -53,48 +73,72 @@ export default function CompanyOverview() {
       aria-labelledby="company-overview-title"
     >
       <div className="about-content company-overview-content">
-        {/* LEFT — COMPANY IDENTITY */}
+        {/* =================================
+            LEFT — COMPANY IDENTITY
+        ================================= */}
 
         <aside className="company-overview-sidebar">
-          <div>
-            <h2 id="company-overview-title" className="company-overview-title">
-              Why
-              <br />
-              us<span>.</span>
-            </h2>
+          {/* WHY US HEADING */}
 
-            <ul className="company-overview-values">
-              {VALUES.map((value, index) => (
-                <li key={value}>
-                  <span aria-hidden="true">{["+", "○", "✦", "□"][index]}</span>
+          <h2 id="company-overview-title" className="company-overview-title">
+            Why <br />
+            us<span>.</span>
+          </h2>
 
-                  {value}
-                </li>
+          {/* =================================
+              GLOBAL STANDARDS
+          ================================= */}
+
+          <div
+            className="company-overview-standards"
+            role="group"
+            aria-label="Technical standards and guidelines"
+          >
+            {/* STANDARDS EYEBROW */}
+
+            <div className="company-standards-eyebrow">
+              <span className="company-standards-dot" aria-hidden="true" />
+
+              <span>GLOBAL STANDARDS</span>
+            </div>
+
+            {/* PREMIUM TECHNICAL TYPOGRAPHY */}
+
+            <div className="company-standards-list">
+              {STANDARDS.map((standard, index) => (
+                <StandardItem
+                  key={standard.id}
+                  title={standard.title}
+                  reference={standard.reference}
+                  showDivider={index < STANDARDS.length - 1}
+                />
               ))}
-            </ul>
+            </div>
           </div>
 
-          {/* BOTTOM LEFT — SPECIALISATIONS */}
+          {/* BOTTOM EDITORIAL SIGNATURE */}
 
-          <div className="company-overview-services">
-            <span className="company-overview-micro">OUR SPECIALISATIONS</span>
-
-            <p>Airflow Visualisation</p>
-
-            <p>Aseptic Process Simulation</p>
+          <div className="company-standards-footer">
+            PRECISION WITHOUT COMPROMISE.
           </div>
         </aside>
 
-        {/* RIGHT — INTRODUCTION + STATS */}
+        {/* =================================
+            RIGHT — INTRODUCTION + STATS
+        ================================= */}
 
         <div className="company-overview-main">
+          {/* INTRODUCTORY STATEMENT */}
+
           <p className="company-overview-intro">
             We bring experience and technical precision to pharmaceutical
             engineering, with a commitment to quality, consistency and
             continuous improvement<span>.</span>
           </p>
 
-          {/* STATISTICS CARDS */}
+          {/* =================================
+              STATISTICS CARDS
+          ================================= */}
 
           <div className="company-overview-grid">
             {STATS.map(({ value, suffix, label, description }) => (
@@ -139,5 +183,37 @@ export default function CompanyOverview() {
         </div>
       </div>
     </section>
+  );
+}
+
+/* =========================================
+   REUSABLE STANDARD ITEM
+========================================= */
+
+type StandardItemProps = {
+  title: string;
+  reference: string;
+  showDivider: boolean;
+};
+
+function StandardItem({ title, reference, showDivider }: StandardItemProps) {
+  return (
+    <>
+      <div className="company-standard">
+        {/* GRADIENT TYPOGRAPHY */}
+
+        <span className="company-standard-word">{title}</span>
+
+        {/* STANDARD REFERENCE */}
+
+        <span className="company-standard-reference">{reference}</span>
+      </div>
+
+      {/* EDITORIAL DIVIDER */}
+
+      {showDivider && (
+        <div className="company-standards-divider" aria-hidden="true" />
+      )}
+    </>
   );
 }
