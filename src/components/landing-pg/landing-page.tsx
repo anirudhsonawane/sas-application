@@ -13,11 +13,33 @@ import "./landing-hero.css";
 ========================================= */
 
 const navigation = [
-  { label: "about", href: "#about" },
-  { label: "services", href: "#services" },
-  { label: "our experts", href: "#experts" },
-  { label: "contact us", href: "#contact" },
+  {
+    label: "about",
+    href: "#about",
+  },
+  {
+    label: "services",
+    href: "#services",
+  },
+  {
+    label: "our experts",
+    href: "#experts",
+  },
+  {
+    label: "contact us",
+    href: "#contact",
+  },
 ];
+
+/* =========================================
+   KINETIC WORDMARK CONFIGURATION
+========================================= */
+
+const WORDMARK = "Ayush Pharma";
+
+const WORDMARK_FONT = '400 32px "Surgena"';
+
+const WORDMARK_MAX_HEIGHT_RATIO = 0.28;
 
 /* =========================================
    AYUSH PHARMA & ENGINEERING
@@ -29,16 +51,22 @@ export function LandingPage() {
 
   const wordmarkRef = useRef<HTMLDivElement>(null);
 
-  /* Existing GSAP navbar animations. */
+  /* =======================================
+     EXISTING NAVBAR ANIMATIONS
+  ======================================= */
 
   useLandingHover(pageRef);
+
   useLandingScroll(pageRef);
 
   /* =======================================
-     RESPONSIVE WORDMARK FITTING
+     RESPONSIVE SURGENA WORDMARK FITTING
 
-     Fit typography to the available width
-     without stretching individual letters.
+     Calculate the actual rendered width
+     using Surgena's character dimensions.
+
+     Recalculate after font loading
+     and whenever the viewport changes.
   ======================================= */
 
   useLayoutEffect(() => {
@@ -46,41 +74,124 @@ export function LandingPage() {
 
     const wordmark = wordmarkRef.current;
 
-    if (!page || !wordmark) return;
+    if (!page || !wordmark) {
+      return;
+    }
+
+    let disposed = false;
+
+    /* =====================================
+       FIT WORDMARK TO AVAILABLE WIDTH
+    ===================================== */
 
     const fitWordmark = () => {
-      const styles = getComputedStyle(wordmark);
-
-      const inset = parseFloat(styles.left) || 0;
-
-      const width = wordmark.offsetWidth;
-
-      const fontSize = parseFloat(styles.fontSize);
-
-      const available = page.clientWidth - 2 * inset;
-
-      if (width <= 0 || available <= 0 || !fontSize) {
+      if (disposed) {
         return;
       }
 
-      const fittedSize = Math.min(
-        (fontSize * available) / width,
+      const styles = window.getComputedStyle(wordmark);
 
-        page.clientHeight * 0.28,
-      );
+      /* Current horizontal inset */
 
-      if (Math.abs(fittedSize - fontSize) > 0.3) {
-        wordmark.style.fontSize = `${fittedSize}px`;
+      const inset = parseFloat(styles.left) || 0;
+
+      /* Current typography size */
+
+      const fontSize = parseFloat(styles.fontSize);
+
+      /* Actual rendered wordmark width */
+
+      const wordmarkWidth = wordmark.offsetWidth;
+
+      /* Available homepage width */
+
+      const availableWidth = page.clientWidth - inset * 2;
+
+      /* Safety checks */
+
+      if (
+        wordmarkWidth <= 0 ||
+        availableWidth <= 0 ||
+        !Number.isFinite(fontSize) ||
+        fontSize <= 0
+      ) {
+        return;
+      }
+
+      /* ===================================
+         CALCULATE RESPONSIVE FONT SIZE
+
+         Preserve the original proportions.
+
+         No scaleX distortion.
+         No stretched characters.
+      =================================== */
+
+      const fittedSize = (fontSize * availableWidth) / wordmarkWidth;
+
+      /* Prevent excessive typography
+         on short landscape screens. */
+
+      const maximumSize = page.clientHeight * WORDMARK_MAX_HEIGHT_RATIO;
+
+      const finalSize = Math.min(fittedSize, maximumSize);
+
+      /* Avoid unnecessary layout updates. */
+
+      if (Math.abs(finalSize - fontSize) > 0.5) {
+        wordmark.style.fontSize = `${finalSize}px`;
       }
     };
 
+    /* =====================================
+       INITIAL TYPOGRAPHY FIT
+    ===================================== */
+
     fitWordmark();
 
-    const observer = new ResizeObserver(fitWordmark);
+    /* =====================================
+       WAIT FOR SURGENA
+
+       Recalculate the font size once
+       the actual custom font is available.
+    ===================================== */
+
+    if ("fonts" in document) {
+      document.fonts
+        .load(WORDMARK_FONT)
+        .then(() => {
+          fitWordmark();
+        })
+        .catch(() => {
+          /* Keep the fallback layout
+             if the font cannot load. */
+        });
+    }
+
+    /* =====================================
+       RESPONSIVE VIEWPORT OBSERVER
+
+       Observe the wordmark as well as
+       the page to detect font-size changes.
+    ===================================== */
+
+    const observer = new ResizeObserver(() => {
+      fitWordmark();
+    });
 
     observer.observe(page);
 
-    return () => observer.disconnect();
+    observer.observe(wordmark);
+
+    /* =====================================
+       CLEANUP
+    ===================================== */
+
+    return () => {
+      disposed = true;
+
+      observer.disconnect();
+    };
   }, []);
 
   return (
@@ -90,12 +201,20 @@ export function LandingPage() {
       id="home"
       aria-label="Ayush Pharma and Engineering"
     >
-      {/* ORIGINAL BLUE BACKGROUND */}
+      {/* ===================================
+          OCEAN BLUE & TEAL BACKGROUND
+
+          Shared background configuration
+          remains inside index.html.
+      =================================== */}
 
       <div className="landing-background" aria-hidden="true" />
 
       {/* ===================================
-          ORIGINAL NAVBAR — UNCHANGED
+          ORIGINAL NAVBAR
+
+          No changes to the AP logo,
+          hover effects or navigation.
       =================================== */}
 
       <header className="landing-navbar">
@@ -113,7 +232,7 @@ export function LandingPage() {
             draggable={false}
           />
 
-          {/* COMPANY NAME HOVER */}
+          {/* COMPANY NAME HOVER REVEAL */}
 
           <span className="landing-brand-reveal" aria-hidden="true">
             <span className="landing-brand-divider" />
@@ -132,7 +251,9 @@ export function LandingPage() {
           </span>
         </a>
 
-        {/* DESKTOP NAVIGATION */}
+        {/* =================================
+            DESKTOP NAVIGATION
+        ================================= */}
 
         <nav className="landing-navigation" aria-label="Main navigation">
           {navigation.map((item) => (
@@ -161,16 +282,13 @@ export function LandingPage() {
           ))}
         </nav>
 
-        {/* EXISTING HAMBURGER MENU */}
+        {/* ORIGINAL HAMBURGER MENU */}
 
         <LandingMenu navigation={navigation} />
       </header>
 
       {/* ===================================
-          NEW EDITORIAL HERO
-
-          landing-content preserves the
-          existing curved scroll transition.
+          EDITORIAL HERO CONTENT
       =================================== */}
 
       <div className="landing-content landing-editorial">
@@ -193,7 +311,9 @@ export function LandingPage() {
           </a>
         </div>
 
-        {/* SCROLL INDICATOR */}
+        {/* =================================
+            SCROLL INDICATOR
+        ================================= */}
 
         <a className="landing-editorial-scroll" href="#about">
           (Scroll for more)
@@ -202,19 +322,23 @@ export function LandingPage() {
         {/* =================================
             PERSISTENT KINETIC WORDMARK
 
-            Only one wordmark exists.
+            Font: Surgena
 
-            The intro moves this exact element
-            into its final homepage position.
+            The same typography is used
+            throughout the intro and
+            final homepage.
+
+            GSAP animates this element
+            into its final position.
         ================================= */}
 
         <div
           ref={wordmarkRef}
           className="landing-kinetic-wordmark"
           role="img"
-          aria-label="Ayush Pharma"
+          aria-label={WORDMARK}
         >
-          {Array.from("Ayush Pharma").map((letter, index) => (
+          {Array.from(WORDMARK).map((letter, index) => (
             <span
               className="landing-kinetic-mask"
               key={index}

@@ -5,11 +5,25 @@
 ========================================= */
 
 .landing-page .landing-editorial {
-  /* MASTER DESIGN CONTROLS */
+  /* =======================================
+     MASTER DESIGN CONTROLS
+  ======================================= */
 
   --editorial-inset: 3.5vw;
 
   --editorial-cta: #dfff40;
+
+  /* Kinetic wordmark typography */
+
+  --wordmark-font: "Surgena", Arial, sans-serif;
+
+  --wordmark-weight: 400;
+
+  --wordmark-letter-spacing: -0.045em;
+
+  --wordmark-size: min(15.2vw, 28svh);
+
+  --wordmark-bottom: 3.8%;
 
   position: absolute;
   inset: 0;
@@ -20,12 +34,12 @@
 }
 
 /* =========================================
-   HERO TYPOGRAPHY
+   EDITORIAL TYPOGRAPHY
 
-   Arial matches the approved design.
+   Keep existing hero copy in Arial.
 
-   Navbar and hamburger menu continue
-   using the original Surgena font.
+   The kinetic wordmark independently
+   uses the Surgena font.
 ========================================= */
 
 .landing-page .landing-editorial,
@@ -36,13 +50,12 @@
 /* =========================================
    INTRO VIEWPORT
 
-   Ensure the intro and final homepage
-   have identical viewport dimensions.
+   Maintain identical dimensions during
+   the intro and landing page.
 ========================================= */
 
 html.is-loading .landing-page {
   height: 100svh;
-
   min-height: 100svh;
 }
 
@@ -131,7 +144,9 @@ html.is-loading .landing-page {
   transition: background-color 0.4s ease;
 }
 
-/* CTA ARROW */
+/* =========================================
+   CTA ARROW
+========================================= */
 
 .landing-editorial-cta span {
   font-size: 1.25em;
@@ -174,10 +189,12 @@ html.is-loading .landing-page {
 /* =========================================
    OVERSIZED AYUSH PHARMA WORDMARK
 
-   The responsive React controller
-   calculates the actual fitted font size.
+   FONT: SURGENA
 
-   GSAP animates this same element.
+   The actual homepage wordmark is used
+   throughout the kinetic intro animation.
+
+   No duplicate typography.
 ========================================= */
 
 .landing-page .landing-editorial .landing-kinetic-wordmark {
@@ -185,7 +202,7 @@ html.is-loading .landing-page {
 
   left: var(--editorial-inset);
 
-  bottom: 3.8%;
+  bottom: var(--wordmark-bottom);
 
   z-index: 2;
 
@@ -202,13 +219,17 @@ html.is-loading .landing-page {
 
   color: #ffffff;
 
-  font-size: min(15.2vw, 28svh);
+  font-family: var(--wordmark-font) !important;
 
-  font-weight: 700;
+  font-size: var(--wordmark-size);
 
-  line-height: 1.06;
+  font-weight: var(--wordmark-weight);
 
-  letter-spacing: -0.067em;
+  font-synthesis: none;
+
+  line-height: 1.15;
+
+  letter-spacing: var(--wordmark-letter-spacing);
 
   white-space: nowrap;
 
@@ -218,30 +239,59 @@ html.is-loading .landing-page {
 }
 
 /* =========================================
+   FORCE SURGENA ON INDIVIDUAL LETTERS
+
+   Override the editorial Arial font
+   and existing global typography rules.
+========================================= */
+
+.landing-page .landing-editorial .landing-kinetic-wordmark * {
+  font-family: var(--wordmark-font) !important;
+
+  font-weight: var(--wordmark-weight);
+
+  font-synthesis: none;
+}
+
+/* =========================================
    INDIVIDUAL LETTER MASKS
+
+   Additional padding prevents clipping
+   of Surgena's custom character shapes.
 ========================================= */
 
 .landing-editorial .landing-kinetic-mask {
   display: inline-flex;
 
+  flex-shrink: 0;
+
   overflow: hidden;
 
-  padding-block: 0.055em;
+  padding-block: 0.08em;
 }
+
+/* =========================================
+   ANIMATED INDIVIDUAL LETTERS
+========================================= */
 
 .landing-editorial .landing-kinetic-letter {
   display: inline-block;
 
   white-space: pre;
+
+  line-height: inherit;
+
+  letter-spacing: inherit;
 }
 
 /* =========================================
    PREVENT OLD CSS ENTRANCE ANIMATION
 
-   Only the new GSAP timeline controls
-   the navbar's initial appearance.
+   The GSAP timeline independently
+   controls the initial navbar reveal.
 
-   Hover and scroll-collapse remain intact.
+   Navbar hover and scroll animation
+   remain unchanged.
 ========================================= */
 
 .landing-page:has(.landing-editorial) .landing-navbar {
@@ -249,7 +299,7 @@ html.is-loading .landing-page {
 }
 
 /* =========================================
-   ACCESSIBILITY
+   KEYBOARD ACCESSIBILITY
 ========================================= */
 
 .landing-page .landing-editorial a:focus-visible {
@@ -297,6 +347,10 @@ html.is-loading .landing-page {
 ========================================= */
 
 @media (max-width: 600px) {
+  .landing-page .landing-editorial {
+    --wordmark-bottom: 5%;
+  }
+
   .landing-editorial-copy {
     top: 26%;
 
@@ -323,10 +377,6 @@ html.is-loading .landing-page {
 
   .landing-page .landing-editorial-scroll {
     bottom: 17%;
-  }
-
-  .landing-page .landing-editorial .landing-kinetic-wordmark {
-    bottom: 5%;
   }
 }
 
