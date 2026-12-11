@@ -343,7 +343,7 @@ function initializeIntroMotion(section: HTMLElement, intro: HTMLElement) {
          MASTER SCROLL OBSERVER
       ================================= */
 
-    const curtain = ScrollTrigger.getById("ayush-curved-surface");
+    const curtain = ScrollTrigger.getById("ayush-layered-parallax");
 
     const track = section.closest<HTMLElement>(".ayush-cascade-track");
 

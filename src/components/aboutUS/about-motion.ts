@@ -63,6 +63,7 @@ const ABOUT_MOTION = {
     ease: "power2.inOut",
 
     wheelThreshold: 8,
+    queuedWheelThreshold: 32,
     touchThreshold: 25,
 
     gestureIdleDelay: 220,
@@ -366,7 +367,7 @@ export function initializeAboutMotion({
 
     let scrollTween: gsap.core.Tween | null = null;
 
-    let wheelLocked = false;
+    let pendingDirection: ScrollDirection | null = null;
 
     let wheelTravel = 0;
 
@@ -1376,7 +1377,7 @@ export function initializeAboutMotion({
 
       wheelTravel = 0;
 
-      wheelLocked = false;
+      pendingDirection = null;
     }
 
     function refreshWheelGesture() {
@@ -1386,8 +1387,6 @@ export function initializeAboutMotion({
 
       wheelTimer = window.setTimeout(() => {
         wheelTimer = undefined;
-
-        wheelLocked = false;
 
         wheelTravel = 0;
       }, config.gestureIdleDelay);
@@ -1399,6 +1398,7 @@ export function initializeAboutMotion({
       const activeTween = scrollTween;
 
       scrollTween = null;
+      pendingDirection = null;
 
       activeTween?.kill();
     }
@@ -1411,9 +1411,15 @@ export function initializeAboutMotion({
       =================================== */
 
     function transitionTo(direction: ScrollDirection) {
-      if (scrollTween || !canTransition(direction)) {
+      if (!isControllerAvailable()) return;
+
+      // Keep only the latest requested direction.
+      if (scrollTween) {
+        pendingDirection = direction;
         return;
       }
+
+      if (!canTransition(direction)) return;
 
       const next = getDestination(direction);
 
@@ -1475,6 +1481,16 @@ export function initializeAboutMotion({
 
           syncFromScroll(true);
 
+          // Complete this section before consuming the next gesture.
+          const queued = pendingDirection;
+          pendingDirection = null;
+          wheelTravel = 0;
+
+          if (queued !== null && canTransition(queued)) {
+            transitionTo(queued);
+            if (scrollTween) return;
+          }
+
           scheduleNativeSettle();
         },
 
@@ -1484,6 +1500,7 @@ export function initializeAboutMotion({
           }
 
           scrollTween = null;
+          resetWheelGesture();
 
           syncFromScroll(true);
 
@@ -1584,19 +1601,8 @@ export function initializeAboutMotion({
         return;
       }
 
-      if (scrollTween || wheelLocked) {
-        if (event.cancelable) {
-          event.preventDefault();
-        }
-
-        wheelLocked = true;
-
-        refreshWheelGesture();
-
-        return;
-      }
-
-      if (!canTransition(direction) || !event.cancelable) {
+      // Allow native scrolling at the ends of the cascade.
+      if (!event.cancelable || (!scrollTween && !canTransition(direction))) {
         return;
       }
 
@@ -1614,11 +1620,13 @@ export function initializeAboutMotion({
 
       refreshWheelGesture();
 
-      if (wheelTravel < config.wheelThreshold) {
-        return;
-      }
+      // Stronger input is required to buffer a second section,
+      // reducing accidental transitions from trackpad momentum.
+      const threshold = scrollTween
+        ? config.queuedWheelThreshold
+        : config.wheelThreshold;
 
-      wheelLocked = true;
+      if (wheelTravel < threshold) return;
 
       wheelTravel = 0;
 
@@ -1674,17 +1682,14 @@ export function initializeAboutMotion({
         return;
       }
 
-      if (touchGesture.consumed || scrollTween) {
+      if (touchGesture.consumed) {
         if (event.cancelable) {
           event.preventDefault();
         }
-
-        touchGesture.consumed = true;
-
         return;
       }
 
-      if (!canTransition(direction) || !event.cancelable) {
+      if (!event.cancelable || (!scrollTween && !canTransition(direction))) {
         return;
       }
 
@@ -1760,7 +1765,7 @@ export function initializeAboutMotion({
 
       event.preventDefault();
 
-      if (event.repeat || scrollTween) {
+      if (event.repeat) {
         return;
       }
 
