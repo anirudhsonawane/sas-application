@@ -3,23 +3,13 @@ import { flushSync } from "react-dom";
 
 import Home from "./app/page";
 
-import { initializeLandingMotion } from "./components/landing-pg/landing-motion";
-
 import { initializePreloader } from "./preloader.js";
-
-/* ========================================
-   DOM ELEMENTS
-======================================== */
-
-const rootElement = document.getElementById("root");
-
-const website = document.getElementById("website");
-
-const preloader = document.getElementById("preloader");
 
 /* ========================================
    REACT INITIALIZATION
 ======================================== */
+
+const rootElement = document.getElementById("root");
 
 if (!rootElement) {
   throw new Error("React root element not found.");
@@ -28,7 +18,10 @@ if (!rootElement) {
 const reactRoot = createRoot(rootElement);
 
 /* ========================================
-   MOUNT THE ACTUAL HOMEPAGE
+   MOUNT THE ACTUAL WEBSITE
+
+   The real homepage must exist before
+   GSAP calculates the wordmark position.
 ======================================== */
 
 flushSync(() => {
@@ -36,49 +29,36 @@ flushSync(() => {
 });
 
 /* ========================================
-   INITIALIZE LANDING PAGE ANIMATIONS
-
-   Prepare all animated elements before
-   starting the preloader.
+   INITIALIZE KINETIC PRELOADER
 ======================================== */
 
-try {
-  initializeLandingMotion(rootElement);
-} catch (error) {
-  console.error("Landing animation initialization failed:", error);
-}
+initializePreloader().catch((error) => {
+  console.error("Kinetic intro initialization failed:", error);
 
-/* ========================================
-   EMERGENCY HOMEPAGE REVEAL
-======================================== */
+  /* Prevent duplicate completion events. */
 
-function revealHomepage() {
+  if (!document.documentElement.classList.contains("is-loading")) {
+    return;
+  }
+
+  /* Emergency homepage reveal. */
+
   clearTimeout(window.__loaderFallback);
 
-  document.documentElement.classList.remove(
-    "is-loading",
-    "is-revealing",
-    "is-live-preview",
-  );
+  document.documentElement.classList.remove("is-loading", "is-kinetic-ready");
 
-  if (preloader) {
-    preloader.style.opacity = "0";
-    preloader.hidden = true;
+  const loader = document.getElementById("preloader");
+  const website = document.getElementById("website");
+
+  if (loader) {
+    loader.hidden = true;
   }
 
   if (website) {
     website.inert = false;
   }
 
+  /* Start existing scroll and About Us animations. */
+
   window.dispatchEvent(new CustomEvent("intro:complete"));
-}
-
-/* ========================================
-   START EXISTING AYUSH PRELOADER
-======================================== */
-
-initializePreloader().catch((error) => {
-  console.error("Preloader initialization failed:", error);
-
-  revealHomepage();
 });

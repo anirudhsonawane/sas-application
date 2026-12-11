@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 
 import { LandingMenu } from "./landing-menu";
 import { useLandingHover } from "./landing-hover";
@@ -6,56 +6,82 @@ import { useLandingScroll } from "./landing-scroll";
 
 import "./landing-pg.css";
 import "./landing-scroll.css";
+import "./landing-hero.css";
 
 /* =========================================
-   NAVIGATION
+   ORIGINAL NAVIGATION
 ========================================= */
 
 const navigation = [
-  {
-    label: "about",
-    href: "#about",
-  },
-
-  {
-    label: "services",
-    href: "#services",
-  },
-
-  {
-    label: "our experts",
-    href: "#experts",
-  },
-
-  {
-    label: "contact us",
-    href: "#contact",
-  },
+  { label: "about", href: "#about" },
+  { label: "services", href: "#services" },
+  { label: "our experts", href: "#experts" },
+  { label: "contact us", href: "#contact" },
 ];
 
 /* =========================================
-   COMPANY DETAILS
-========================================= */
-
-const COMPANY = {
-  year: "2026",
-  experience: "12",
-};
-
-/* =========================================
    AYUSH PHARMA & ENGINEERING
-   LANDING PAGE
+   EDITORIAL LANDING PAGE
 ========================================= */
 
 export function LandingPage() {
   const pageRef = useRef<HTMLElement>(null);
 
-  /* =====================================
-     EXISTING GSAP ANIMATIONS
-  ===================================== */
+  const wordmarkRef = useRef<HTMLDivElement>(null);
+
+  /* Existing GSAP navbar animations. */
 
   useLandingHover(pageRef);
   useLandingScroll(pageRef);
+
+  /* =======================================
+     RESPONSIVE WORDMARK FITTING
+
+     Fit typography to the available width
+     without stretching individual letters.
+  ======================================= */
+
+  useLayoutEffect(() => {
+    const page = pageRef.current;
+
+    const wordmark = wordmarkRef.current;
+
+    if (!page || !wordmark) return;
+
+    const fitWordmark = () => {
+      const styles = getComputedStyle(wordmark);
+
+      const inset = parseFloat(styles.left) || 0;
+
+      const width = wordmark.offsetWidth;
+
+      const fontSize = parseFloat(styles.fontSize);
+
+      const available = page.clientWidth - 2 * inset;
+
+      if (width <= 0 || available <= 0 || !fontSize) {
+        return;
+      }
+
+      const fittedSize = Math.min(
+        (fontSize * available) / width,
+
+        page.clientHeight * 0.28,
+      );
+
+      if (Math.abs(fittedSize - fontSize) > 0.3) {
+        wordmark.style.fontSize = `${fittedSize}px`;
+      }
+    };
+
+    fitWordmark();
+
+    const observer = new ResizeObserver(fitWordmark);
+
+    observer.observe(page);
+
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <section
@@ -64,15 +90,13 @@ export function LandingPage() {
       id="home"
       aria-label="Ayush Pharma and Engineering"
     >
-      {/* =====================================
-          ORIGINAL BACKGROUND
-      ===================================== */}
+      {/* ORIGINAL BLUE BACKGROUND */}
 
       <div className="landing-background" aria-hidden="true" />
 
-      {/* =====================================
-          NAVIGATION BAR
-      ===================================== */}
+      {/* ===================================
+          ORIGINAL NAVBAR — UNCHANGED
+      =================================== */}
 
       <header className="landing-navbar">
         {/* AP LOGO */}
@@ -89,7 +113,7 @@ export function LandingPage() {
             draggable={false}
           />
 
-          {/* COMPANY NAME HOVER REVEAL */}
+          {/* COMPANY NAME HOVER */}
 
           <span className="landing-brand-reveal" aria-hidden="true">
             <span className="landing-brand-divider" />
@@ -108,12 +132,7 @@ export function LandingPage() {
           </span>
         </a>
 
-        {/* ===================================
-            DESKTOP NAVIGATION
-
-            Existing GSAP letter-roll
-            animation remains unchanged.
-        =================================== */}
+        {/* DESKTOP NAVIGATION */}
 
         <nav className="landing-navigation" aria-label="Main navigation">
           {navigation.map((item) => (
@@ -142,130 +161,70 @@ export function LandingPage() {
           ))}
         </nav>
 
-        {/* EXISTING ANIMATED MENU */}
+        {/* EXISTING HAMBURGER MENU */}
 
         <LandingMenu navigation={navigation} />
       </header>
 
-      {/* =====================================
-          MAIN HERO CONTENT
-      ===================================== */}
+      {/* ===================================
+          NEW EDITORIAL HERO
 
-      <div className="landing-content">
-        <div className="landing-hero">
-          {/* YEAR LABEL */}
+          landing-content preserves the
+          existing curved scroll transition.
+      =================================== */}
 
-          <div className="landing-copyright">
-            <span>@</span>
-            <span>{COMPANY.year}</span>
-          </div>
+      <div className="landing-content landing-editorial">
+        {/* MAIN COPY */}
 
-          {/* =================================
-              MAIN HEADLINE
-          ================================= */}
+        <div className="landing-editorial-copy">
+          <p className="landing-editorial-eyebrow">
+            Built on expertise. Driven by excellence.
+          </p>
 
-          <h1
-            className="landing-headline"
-            aria-label="Expertise in Airflow Visualisation and Smoke Study"
-          >
-            {/* FIRST HEADLINE ROW */}
-
-            <span className="landing-headline-row landing-headline-row-first">
-              <span className="landing-expertise">Expertise</span>
-
-              {/* PINK ACCENT */}
-
-              <span className="landing-headline-in">in</span>
-            </span>
-
-            {/* =================================
-                SECOND HEADLINE ROW
-
-                Existing AirFlow Visualisation
-                to Smoke Study hover animation.
-            ================================= */}
-
-            <span className="landing-headline-row landing-headline-row-second">
-              <span className="landing-service-switch" aria-hidden="true">
-                {/* ORIGINAL SERVICE */}
-
-                <span className="landing-service-text landing-service-original">
-                  <span className="landing-airflow">AirFlow</span>
-
-                  <span className="landing-visualisation">Visualisation</span>
-                </span>
-
-                {/* ALTERNATE SERVICE */}
-
-                <span className="landing-service-text landing-service-alternate">
-                  <span className="landing-smoke-study">Smoke Study</span>
-                </span>
-              </span>
-            </span>
+          <h1 className="landing-editorial-headline">
+            Expertise in Airflow Visualisation and Aseptic Process Simulation.
           </h1>
+
+          {/* COLLABORATION BUTTON */}
+
+          <a className="landing-editorial-cta" href="#contact">
+            Let’s Collaborate
+            <span aria-hidden="true">→</span>
+          </a>
         </div>
 
-        {/* =====================================
-            VERTICAL COMPANY SIGNATURE
-        ===================================== */}
+        {/* SCROLL INDICATOR */}
 
-        <aside
-          className="landing-company-signature"
-          aria-label="Company affiliation"
+        <a className="landing-editorial-scroll" href="#about">
+          (Scroll for more)
+        </a>
+
+        {/* =================================
+            PERSISTENT KINETIC WORDMARK
+
+            Only one wordmark exists.
+
+            The intro moves this exact element
+            into its final homepage position.
+        ================================= */}
+
+        <div
+          ref={wordmarkRef}
+          className="landing-kinetic-wordmark"
+          role="img"
+          aria-label="Ayush Pharma"
         >
-          <span className="landing-signature-text">
-            A sister concern of ANIRUDH DIGITAL STUDIO
-          </span>
-        </aside>
-
-        {/* =====================================
-            BOTTOM RIGHT DESCRIPTION
-
-            Redesigned according to Figma.
-
-            Built on 12+ years of experience,
-            driven by excellence and
-            committed to precision.
-        ===================================== */}
-
-        <div className="landing-bottom">
-          <p className="landing-description">
-            {/* EXPERIENCE LINE */}
-
-            <span className="landing-description-mask landing-description-mask--experience">
-              <span className="landing-description-line landing-description-experience">
-                <span className="landing-experience-prefix">Built on</span>
-
-                <span className="landing-experience-value">
-                  <span className="landing-experience-number">
-                    {COMPANY.experience}
-                  </span>
-
-                  <span className="landing-experience-plus">+</span>
-                </span>
-
-                <span className="landing-experience-suffix">
-                  years of experience,
-                </span>
+          {Array.from("Ayush Pharma").map((letter, index) => (
+            <span
+              className="landing-kinetic-mask"
+              key={index}
+              aria-hidden="true"
+            >
+              <span className="landing-kinetic-letter">
+                {letter === " " ? "\u00A0" : letter}
               </span>
             </span>
-
-            {/* SECOND LINE — FIRST PART */}
-
-            <span className="landing-description-mask landing-description-mask--supporting">
-              <span className="landing-description-line">
-                driven by excellence and
-              </span>
-            </span>
-
-            {/* SECOND LINE — SECOND PART */}
-
-            <span className="landing-description-mask landing-description-mask--supporting">
-              <span className="landing-description-line">
-                committed to precision.
-              </span>
-            </span>
-          </p>
+          ))}
         </div>
       </div>
     </section>

@@ -1,0 +1,388 @@
+/* =========================================
+   AYUSH PHARMA & ENGINEERING
+
+   EDITORIAL LANDING PAGE
+========================================= */
+
+.landing-page .landing-editorial {
+  /* MASTER DESIGN CONTROLS */
+
+  --editorial-inset: 3.5vw;
+
+  --editorial-cta: #dfff40;
+
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+
+  pointer-events: none;
+}
+
+/* =========================================
+   HERO TYPOGRAPHY
+
+   Arial matches the approved design.
+
+   Navbar and hamburger menu continue
+   using the original Surgena font.
+========================================= */
+
+.landing-page .landing-editorial,
+.landing-page .landing-editorial * {
+  font-family: Arial, Helvetica, sans-serif !important;
+}
+
+/* =========================================
+   INTRO VIEWPORT
+
+   Ensure the intro and final homepage
+   have identical viewport dimensions.
+========================================= */
+
+html.is-loading .landing-page {
+  height: 100svh;
+
+  min-height: 100svh;
+}
+
+/* =========================================
+   MAIN EDITORIAL COPY
+========================================= */
+
+.landing-editorial-copy {
+  position: absolute;
+
+  top: 26%;
+
+  left: var(--editorial-inset);
+
+  width: 58%;
+}
+
+/* =========================================
+   UPPER EYEBROW
+========================================= */
+
+.landing-editorial-eyebrow {
+  margin: 0 0 1.65vw;
+
+  font-size: clamp(11px, 1.36vw, 21px);
+
+  font-weight: 600;
+
+  line-height: 1.3;
+
+  letter-spacing: 0.035em;
+
+  text-transform: uppercase;
+}
+
+/* =========================================
+   MAIN HEADLINE
+========================================= */
+
+.landing-editorial-headline {
+  margin: 0;
+
+  font-size: min(3.65vw, 6.5svh);
+
+  font-weight: 500;
+
+  line-height: 1.12;
+
+  letter-spacing: -0.04em;
+
+  text-wrap: balance;
+}
+
+/* =========================================
+   LET'S COLLABORATE CTA
+========================================= */
+
+.landing-page .landing-editorial-cta {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 1.4em;
+
+  margin-top: 3.4vw;
+
+  padding: 1.45vw 2.55vw;
+
+  border-radius: 999px;
+
+  background: var(--editorial-cta);
+
+  color: #101019;
+
+  font-size: clamp(13px, 1.6vw, 25px);
+
+  font-weight: 600;
+
+  line-height: 1.15;
+
+  white-space: nowrap;
+
+  pointer-events: auto;
+
+  transition: background-color 0.4s ease;
+}
+
+/* CTA ARROW */
+
+.landing-editorial-cta span {
+  font-size: 1.25em;
+
+  transition: transform 0.4s ease;
+}
+
+/* =========================================
+   CTA HOVER
+========================================= */
+
+@media (hover: hover) and (pointer: fine) {
+  .landing-page .landing-editorial-cta:hover {
+    background: #ffffff;
+  }
+
+  .landing-editorial-cta:hover span {
+    transform: translateX(4px);
+  }
+}
+
+/* =========================================
+   SCROLL INDICATOR
+========================================= */
+
+.landing-page .landing-editorial-scroll {
+  position: absolute;
+
+  right: var(--editorial-inset);
+
+  bottom: 34%;
+
+  font-size: clamp(12px, 1.4vw, 21px);
+
+  font-weight: 400;
+
+  pointer-events: auto;
+}
+
+/* =========================================
+   OVERSIZED AYUSH PHARMA WORDMARK
+
+   The responsive React controller
+   calculates the actual fitted font size.
+
+   GSAP animates this same element.
+========================================= */
+
+.landing-page .landing-editorial .landing-kinetic-wordmark {
+  position: absolute;
+
+  left: var(--editorial-inset);
+
+  bottom: 3.8%;
+
+  z-index: 2;
+
+  display: flex;
+
+  align-items: baseline;
+
+  width: max-content;
+
+  max-width: none;
+
+  margin: 0;
+  padding: 0;
+
+  color: #ffffff;
+
+  font-size: min(15.2vw, 28svh);
+
+  font-weight: 700;
+
+  line-height: 1.06;
+
+  letter-spacing: -0.067em;
+
+  white-space: nowrap;
+
+  transform-origin: center center;
+
+  pointer-events: none;
+}
+
+/* =========================================
+   INDIVIDUAL LETTER MASKS
+========================================= */
+
+.landing-editorial .landing-kinetic-mask {
+  display: inline-flex;
+
+  overflow: hidden;
+
+  padding-block: 0.055em;
+}
+
+.landing-editorial .landing-kinetic-letter {
+  display: inline-block;
+
+  white-space: pre;
+}
+
+/* =========================================
+   PREVENT OLD CSS ENTRANCE ANIMATION
+
+   Only the new GSAP timeline controls
+   the navbar's initial appearance.
+
+   Hover and scroll-collapse remain intact.
+========================================= */
+
+.landing-page:has(.landing-editorial) .landing-navbar {
+  animation: none;
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+.landing-page .landing-editorial a:focus-visible {
+  outline: 2px solid #ffffff;
+
+  outline-offset: 5px;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+  .landing-page .landing-editorial {
+    --editorial-inset: 5vw;
+  }
+
+  .landing-editorial-copy {
+    top: 27%;
+
+    width: 75%;
+  }
+
+  .landing-editorial-headline {
+    font-size: clamp(24px, 4.6vw, 42px);
+  }
+
+  .landing-editorial-eyebrow {
+    margin-bottom: 18px;
+  }
+
+  .landing-page .landing-editorial-cta {
+    margin-top: 30px;
+
+    padding: 16px 24px;
+  }
+
+  .landing-page .landing-editorial-scroll {
+    bottom: 27%;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .landing-editorial-copy {
+    top: 26%;
+
+    width: 90%;
+  }
+
+  .landing-editorial-headline {
+    font-size: clamp(26px, 7.6vw, 40px);
+
+    line-height: 1.15;
+  }
+
+  .landing-editorial-eyebrow {
+    font-size: 11px;
+
+    margin-bottom: 14px;
+  }
+
+  .landing-page .landing-editorial-cta {
+    margin-top: 25px;
+
+    padding: 15px 22px;
+  }
+
+  .landing-page .landing-editorial-scroll {
+    bottom: 17%;
+  }
+
+  .landing-page .landing-editorial .landing-kinetic-wordmark {
+    bottom: 5%;
+  }
+}
+
+/* =========================================
+   SHORT DESKTOP / LANDSCAPE
+========================================= */
+
+@media (min-width: 601px) and (max-height: 650px) {
+  .landing-editorial-copy {
+    top: 23%;
+  }
+
+  .landing-editorial-eyebrow {
+    margin-bottom: 1vw;
+  }
+
+  .landing-editorial-headline {
+    font-size: min(3.65vw, 6.3svh);
+  }
+
+  .landing-page .landing-editorial-cta {
+    margin-top: 1.6vw;
+
+    padding-block: 1vw;
+  }
+
+  .landing-page .landing-editorial-scroll {
+    bottom: 34%;
+  }
+}
+
+/* =========================================
+   SHORT MOBILE
+========================================= */
+
+@media (max-width: 600px) and (max-height: 650px) {
+  .landing-editorial-copy {
+    top: 22%;
+  }
+
+  .landing-editorial-headline {
+    font-size: clamp(23px, 6.8vw, 32px);
+  }
+
+  .landing-page .landing-editorial-cta {
+    margin-top: 18px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-editorial-cta,
+  .landing-editorial-cta span {
+    transition: none;
+  }
+}
