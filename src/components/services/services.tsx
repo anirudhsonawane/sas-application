@@ -4,7 +4,10 @@ import type { CSSProperties } from "react";
 import "./servicesStyle.css";
 
 /* =========================================
-   AYUSH — SERVICES CATALOGUE
+   AYUSH PHARMA & ENGINEERING
+
+   SERVICES CATALOGUE
+   OCEAN BLUE & TEAL EDITION
 ========================================= */
 
 const SERVICES = [
@@ -13,35 +16,35 @@ const SERVICES = [
     number: "01",
     title: "Airflow Visualisation",
     lines: ["Airflow", "Visualisation"],
-    hoverColor: "#3434ba",
+    hoverColor: "#071a3d",
   },
   {
     id: "aseptic-process-simulation",
     number: "02",
     title: "Aseptic Process Simulation",
     lines: ["Aseptic Process", "Simulation"],
-    hoverColor: "#263da5",
+    hoverColor: "#174ea6",
   },
   {
     id: "airflow-testing",
     number: "03",
     title: "Airflow Testing",
     lines: ["Airflow", "Testing"],
-    hoverColor: "#0b5497",
+    hoverColor: "#087f8c",
   },
   {
     id: "cleanroom-validation",
     number: "04",
     title: "Cleanroom Validation",
     lines: ["Cleanroom", "Validation"],
-    hoverColor: "#4940a4",
+    hoverColor: "#126480",
   },
   {
     id: "technical-consultancy",
     number: "05",
     title: "Technical Consultancy",
     lines: ["Technical", "Consultancy"],
-    hoverColor: "#343c6c",
+    hoverColor: "#10537a",
   },
 ];
 
@@ -102,7 +105,9 @@ export default function Services() {
       aria-labelledby="services-heading"
     >
       <div className="services-content">
-        {/* SECTION HEADING */}
+        {/* =================================
+            SECTION HEADING
+        ================================= */}
 
         <header className="services-header">
           <h2 id="services-heading" className="services-heading">
@@ -111,7 +116,9 @@ export default function Services() {
           </h2>
         </header>
 
-        {/* ARCHITECTURAL MOSAIC */}
+        {/* =================================
+            ARCHITECTURAL MOSAIC
+        ================================= */}
 
         <div className="services-mosaic" data-count={SERVICES.length}>
           {SERVICES.map((service) => (
@@ -133,23 +140,28 @@ export default function Services() {
                 );
               }}
             >
-              {/* NORMAL WATERMARK */}
+              {/* =============================
+                  NORMAL WATERMARK
+              ============================= */}
 
               <span className="services-tile-watermark" aria-hidden="true">
                 {service.number}
               </span>
 
-              {/* NORMAL NAVY LABELS */}
+              {/* NORMAL OCEAN NAVY LABELS */}
 
               <ServiceLabels service={service} />
 
-              {/* =================================
+              {/* =============================
                   LIQUID COLOUR HOVER LAYER
 
+                  Ocean Blue & Teal palette.
+
                   No images.
-                  No retracting photo cover.
+                  No text displacement.
+                  No arrow rotation.
                   No image zoom.
-              ================================= */}
+              ============================= */}
 
               <span className="services-tile-fill" aria-hidden="true">
                 <span className="services-tile-watermark">
