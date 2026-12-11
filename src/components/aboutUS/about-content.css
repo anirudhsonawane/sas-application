@@ -1,17 +1,30 @@
 /* =========================================
-   AYUSH — ABOUT US 02
+   AYUSH PHARMA & ENGINEERING
+
+   ABOUT US 02
    EDITORIAL ASYMMETRY
+
+   THEME: OCEAN BLUE & TEAL
 ========================================= */
 
 .about-stage {
-  /* Colour controls */
+  /* =======================================
+     MASTER COLOUR CONTROLS
+  ======================================= */
 
-  --expansion-paper: #f5f4ef;
-  --expansion-navy: #101b45;
-  --expansion-blue: #809cf4;
-  --expansion-accent: #ff2d55;
+  --expansion-paper: #ffffff;
 
-  /* Typography controls */
+  --expansion-navy: #071a3d;
+
+  --expansion-blue: #16a6b6;
+
+  --expansion-accent: #174ea6;
+
+  --expansion-divider-color: rgba(7, 26, 61, 0.25);
+
+  /* =======================================
+     TYPOGRAPHY CONTROLS
+  ======================================= */
 
   --expansion-display-font:
     Impact, "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
@@ -21,6 +34,7 @@
   --expansion-display-size: clamp(40px, min(9.3vw, 15svh), 190px);
 
   --expansion-display-leading: 0.94;
+
   --expansion-display-spacing: -0.035em;
 
   --expansion-subtitle-size: clamp(21px, min(3.2vw, 5.5svh), 62px);
@@ -29,49 +43,82 @@
 
   --expansion-micro-size: clamp(9px, 0.95vw, 16px);
 
-  /* Layout controls */
+  /* =======================================
+     LAYOUT CONTROLS
+  ======================================= */
 
   --expansion-padding: 4.6%;
+
   --expansion-top: 34%;
+
   --expansion-bottom: 9%;
 
   --expansion-left-width: 58%;
+
   --expansion-gap: 3.5%;
 
-  /* Animation variables */
+  /* =======================================
+     ANIMATION VARIABLES
+
+     Existing GSAP controller retained.
+  ======================================= */
 
   --expansion-paper-opacity: 0;
+
   --expansion-intro-opacity: 1;
+
   --expansion-intro-y: 0px;
+
   --expansion-intro-mask: 0%;
 
+  /* Shared About Us heading */
+
   --expansion-heading-x: 0px;
+
   --expansion-heading-y: 0px;
+
   --expansion-heading-scale: 1;
+
   --expansion-heading-color: #ffffff;
 
+  /* Supporting content */
+
   --expansion-detail-opacity: 0;
+
   --expansion-copy-opacity: 0;
+
   --expansion-copy-y: 30px;
+
+  /* Divider reveal */
 
   --expansion-divider-scale: 0;
 
+  /* Manifesto reveal */
+
   --expansion-line-opacity: 0;
+
   --expansion-line-x: 0px;
+
   --expansion-line-y: 30px;
+
   --expansion-line-mask: 100%;
 }
 
 /* =========================================
-   OFF-WHITE CANVAS
+   PURE WHITE CANVAS
+
+   Replaces the previous off-white canvas.
 ========================================= */
 
 .about-expansion-paper {
   position: absolute;
+
   inset: 0;
+
   z-index: 1;
 
   background: var(--expansion-paper);
+
   opacity: var(--expansion-paper-opacity);
 
   pointer-events: none;
@@ -127,6 +174,7 @@
 
 .about-expansion {
   position: absolute;
+
   inset: 0;
 
   z-index: 2;
@@ -156,9 +204,11 @@
   position: absolute;
 
   top: var(--expansion-top);
+
   bottom: var(--expansion-bottom);
 
   left: var(--expansion-padding);
+
   right: var(--expansion-padding);
 
   display: grid;
@@ -174,31 +224,49 @@
 
 /* =========================================
    LEFT — OVERSIZED MANIFESTO
+
+   BUILT ON
+   EXPERIENCE.
+
+   DRIVEN BY
+   PRECISION.
 ========================================= */
 
 .about-expansion-manifesto {
   display: flex;
+
   flex-direction: column;
+
   justify-content: center;
 
   min-width: 0;
 
   margin: 0;
+
   padding: 0;
 
   font-family: var(--expansion-display-font);
 
   font-size: var(--expansion-display-size);
+
   font-weight: 900;
 
   line-height: var(--expansion-display-leading);
+
   letter-spacing: var(--expansion-display-spacing);
 
   text-transform: uppercase;
+
+  color: var(--expansion-navy);
 }
+
+/* =========================================
+   MANIFESTO LINE ANIMATION
+========================================= */
 
 .about-expansion-line {
   display: block;
+
   white-space: nowrap;
 
   opacity: var(--expansion-line-opacity);
@@ -214,9 +282,25 @@
   backface-visibility: hidden;
 }
 
+/* =========================================
+   SECONDARY MANIFESTO COLOUR
+
+   DRIVEN BY PRECISION
+
+   Previous: Periwinkle
+   Updated: Ocean Teal
+========================================= */
+
 .about-expansion-line-blue {
   color: var(--expansion-blue);
 }
+
+/* =========================================
+   PUNCTUATION COLOUR
+
+   Previous: Pink
+   Updated: Cobalt Blue
+========================================= */
 
 .about-expansion-punctuation {
   color: var(--expansion-accent);
@@ -230,15 +314,21 @@
   position: relative;
 
   display: flex;
+
   flex-direction: column;
 
   justify-content: center;
 
   min-width: 0;
+
   min-height: 0;
 
   padding-left: 2.6vw;
 }
+
+/* =========================================
+   VERTICAL EDITORIAL DIVIDER
+========================================= */
 
 .about-expansion-information::before {
   content: "";
@@ -246,22 +336,33 @@
   position: absolute;
 
   left: 0;
+
   top: 0;
+
   bottom: 0;
 
   width: 1px;
 
-  background: rgba(16, 27, 69, 0.3);
+  background: var(--expansion-divider-color);
 
   transform-origin: top center;
+
   transform: scaleY(var(--expansion-divider-scale));
 }
+
+/* =========================================
+   SUPPORTING COPY ANIMATION
+========================================= */
 
 .about-expansion-copy {
   opacity: var(--expansion-copy-opacity);
 
   transform: translate3d(0, var(--expansion-copy-y), 0);
 }
+
+/* =========================================
+   OUR APPROACH
+========================================= */
 
 .about-expansion-eyebrow {
   display: block;
@@ -271,11 +372,22 @@
   font-family: var(--about-font);
 
   font-size: var(--expansion-micro-size);
+
   font-weight: 400;
 
   letter-spacing: 0.13em;
+
   line-height: 1.4;
+
+  color: var(--expansion-navy);
 }
+
+/* =========================================
+   MAIN SUPPORTING HEADLINE
+
+   Supporting critical pharmaceutical
+   environments.
+========================================= */
 
 .about-expansion-subtitle {
   margin: 0;
@@ -283,23 +395,37 @@
   font-family: var(--expansion-body-font);
 
   font-size: var(--expansion-subtitle-size);
+
   font-weight: 400;
 
   letter-spacing: -0.04em;
+
   line-height: 1.16;
+
+  color: var(--expansion-navy);
 }
+
+/* =========================================
+   HORIZONTAL EDITORIAL DIVIDER
+========================================= */
 
 .about-expansion-divider {
   width: 100%;
+
   height: 1px;
 
   margin: 1.7vw 0;
 
-  background: rgba(16, 27, 69, 0.28);
+  background: var(--expansion-divider-color);
 
   transform-origin: left center;
+
   transform: scaleX(var(--expansion-divider-scale));
 }
+
+/* =========================================
+   COMPANY DESCRIPTION
+========================================= */
 
 .about-expansion-description {
   margin: 0 0 1vw;
@@ -307,20 +433,32 @@
   font-family: var(--expansion-body-font);
 
   font-size: var(--expansion-description-size);
+
   font-weight: 400;
 
   letter-spacing: -0.015em;
+
   line-height: 1.5;
+
+  color: var(--expansion-navy);
 }
+
+/* =========================================
+   QUALITY IN EVERY PROCESS
+========================================= */
 
 .about-expansion-caption {
   margin-top: 1.8vw;
 
   font-family: var(--about-font);
+
   font-size: var(--expansion-micro-size);
 
   letter-spacing: 0.12em;
+
   line-height: 1.4;
+
+  color: var(--expansion-navy);
 }
 
 /* =========================================
@@ -336,6 +474,7 @@
     --expansion-description-size: clamp(12px, 1.7vw, 18px);
 
     --expansion-left-width: 56%;
+
     --expansion-gap: 2.5%;
   }
 }
@@ -347,6 +486,7 @@
 @media (min-width: 601px) and (max-height: 650px) {
   .about-stage {
     --expansion-top: 32%;
+
     --expansion-bottom: 6%;
 
     --expansion-display-size: min(9.3vw, 14svh);
@@ -376,7 +516,9 @@
 @media (max-width: 600px) {
   .about-stage {
     --expansion-padding: 6%;
+
     --expansion-top: 29%;
+
     --expansion-bottom: 5%;
 
     --expansion-display-size: min(12.8vw, 8.2svh);
@@ -388,33 +530,47 @@
     --expansion-micro-size: 9px;
   }
 
+  /* Mobile editorial layout */
+
   .about-expansion-layout {
     grid-template-columns: minmax(0, 1fr);
 
-    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-rows:
+      auto
+      minmax(0, 1fr);
 
     gap: 3svh;
   }
+
+  /* Manifesto */
 
   .about-expansion-manifesto {
     justify-content: flex-start;
   }
 
+  /* Supporting information */
+
   .about-expansion-information {
     justify-content: flex-start;
 
     padding-left: 0;
+
     padding-top: 2svh;
   }
 
+  /* Horizontal divider on mobile */
+
   .about-expansion-information::before {
     top: 0;
+
     bottom: auto;
 
     width: 100%;
+
     height: 1px;
 
     transform-origin: left center;
+
     transform: scaleX(var(--expansion-divider-scale));
   }
 
@@ -432,6 +588,7 @@
 
   .about-expansion-description {
     margin-bottom: 0.7svh;
+
     line-height: 1.4;
   }
 
@@ -440,9 +597,14 @@
   }
 }
 
+/* =========================================
+   SHORT MOBILE SCREENS
+========================================= */
+
 @media (max-width: 600px) and (max-height: 700px) {
   .about-stage {
     --expansion-top: 25%;
+
     --expansion-display-size: min(11.5vw, 7svh);
 
     --expansion-description-size: clamp(11px, 3vw, 14px);
@@ -468,6 +630,7 @@ html:not(.is-loading)
   .ayush-cascade-track:not(.ayush-cascade-ready)
   .about-stage {
   height: auto;
+
   min-height: 200svh;
 }
 
@@ -476,12 +639,19 @@ html:not(.is-loading)
   height: 100svh;
 }
 
+/* Hide animated white canvas */
+
 .ayush-cascade-track:not(.ayush-cascade-ready) .about-expansion-paper {
   display: none;
 }
 
+/* =========================================
+   STATIC SECOND COMPOSITION
+========================================= */
+
 .ayush-cascade-track:not(.ayush-cascade-ready) .about-expansion {
   top: 100svh;
+
   bottom: auto;
 
   height: 100svh;
@@ -489,18 +659,27 @@ html:not(.is-loading)
   background: var(--expansion-paper);
 
   opacity: 1;
+
   visibility: visible;
 
   --expansion-copy-opacity: 1;
+
   --expansion-copy-y: 0px;
 
   --expansion-divider-scale: 1;
 
   --expansion-line-opacity: 1;
+
   --expansion-line-x: 0px;
+
   --expansion-line-y: 0px;
+
   --expansion-line-mask: 0%;
 }
+
+/* =========================================
+   STATIC ABOUT US HEADING
+========================================= */
 
 .ayush-cascade-track:not(.ayush-cascade-ready) .about-expansion-static-title {
   display: block;
@@ -508,7 +687,9 @@ html:not(.is-loading)
   position: absolute;
 
   top: 13%;
+
   left: 0;
+
   right: 0;
 
   margin: 0;
@@ -516,19 +697,31 @@ html:not(.is-loading)
   text-align: center;
 
   font-family: var(--about-font);
+
   font-size: clamp(38px, 7.2vw, 130px);
+
   font-weight: 400;
 
   letter-spacing: -0.065em;
+
   line-height: 1;
+
+  color: var(--expansion-navy);
 }
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
 
 @media (prefers-reduced-motion: reduce) {
   .about-expansion-line,
   .about-expansion-copy {
     transform: none !important;
+
     clip-path: none !important;
+
     -webkit-clip-path: none !important;
+
     opacity: 1 !important;
   }
 }

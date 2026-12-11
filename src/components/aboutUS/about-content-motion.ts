@@ -203,7 +203,7 @@ export function initializeAboutContentMotion(
 
     /* White -> Navy */
 
-    const color = gsap.utils.interpolate("#ffffff", "#101b45", travel);
+    const color = gsap.utils.interpolate("#ffffff", "#071a3d", travel);
 
     set(stage, "--expansion-heading-color", color);
 
