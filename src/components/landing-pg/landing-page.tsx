@@ -296,7 +296,7 @@ export function LandingPage() {
 
         <div className="landing-editorial-copy">
           <p className="landing-editorial-eyebrow">
-            Built on expertise. Driven by excellence.
+            Built on experience. Driven by excellence.
           </p>
 
           <h1 className="landing-editorial-headline">
