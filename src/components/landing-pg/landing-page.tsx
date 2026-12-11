@@ -35,7 +35,7 @@ const navigation = [
    KINETIC WORDMARK CONFIGURATION
 ========================================= */
 
-const WORDMARK = "Ayush Pharma";
+const WORDMARK = "ayush pharma";
 
 const WORDMARK_FONT = '400 32px "Surgena"';
 
