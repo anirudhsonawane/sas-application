@@ -5,7 +5,7 @@
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <meta name="theme-color" content="#17105d" />
+    <meta name="theme-color" content="#071a3d" />
 
     <title>Ayush Pharma &amp; Engineering</title>
 
@@ -16,13 +16,12 @@
       content="Ayush Pharma &amp; Engineering provides airflow visualisation and aseptic process simulation services."
     />
 
-    <!-- PRELOAD EXISTING LANDING ASSETS -->
+    <!-- =====================================
+         PRELOAD EXISTING NAVBAR FONT
 
-    <link
-      rel="preload"
-      as="image"
-      href="/assets/images/boulevard-background.jpg"
-    />
+         The background is generated using
+         CSS, so no image preload is needed.
+    ====================================== -->
 
     <link
       rel="preload"
@@ -32,7 +31,9 @@
       crossorigin
     />
 
-    <!-- FIRST PAINT PROTECTION -->
+    <!-- =====================================
+         FIRST PAINT PROTECTION
+    ====================================== -->
 
     <script>
       document.documentElement.classList.add("is-loading");
@@ -48,35 +49,111 @@
         );
 
         const loader = document.getElementById("preloader");
+
         const website = document.getElementById("website");
 
-        if (loader) loader.hidden = true;
-        if (website) website.inert = false;
+        if (loader) {
+          loader.hidden = true;
+        }
+
+        if (website) {
+          website.inert = false;
+        }
 
         window.dispatchEvent(new CustomEvent("intro:complete"));
       }, 8000);
     </script>
 
     <style>
-      /* GLOBAL RESET */
+      /* =====================================
+         GLOBAL RESET
+      ====================================== */
 
       * {
         margin: 0;
         padding: 0;
+
         box-sizing: border-box;
       }
 
+      /* =====================================
+         MASTER COLOUR PALETTE
+
+         OCEAN BLUE & TEAL
+      ====================================== */
+
       :root {
-        --background: #17105d;
+        --background: #071a3d;
         --foreground: #ffffff;
+
+        --ocean-navy: #071a3d;
+        --ocean-blue: #174ea6;
+        --ocean-teal: #16a6b6;
+        --ocean-mint: #73d9c2;
+        --ocean-white: #e5fff5;
+
+        /* ===================================
+           SHARED BACKGROUND CONFIGURATION
+
+           Both the intro and landing page
+           use this exact same gradient.
+        ==================================== */
+
+        --ap-hero-background:
+
+          /* BOTTOM RIGHT — MINT & TEAL */
+          radial-gradient(
+            ellipse at 100% 100%,
+
+            rgba(115, 217, 194, 0.85) 0%,
+
+            rgba(22, 166, 182, 0.9) 15%,
+
+            rgba(23, 78, 166, 0.35) 40%,
+
+            transparent 65%
+          ),
+          /* LEFT SIDE — OCEAN BLUE */
+          radial-gradient(
+              ellipse at 0% 70%,
+
+              rgba(22, 166, 182, 0.85) 0%,
+
+              rgba(23, 78, 166, 0.8) 28%,
+
+              transparent 62%
+            ),
+          /* UPPER RIGHT — COBALT BLUE */
+          radial-gradient(
+              ellipse at 90% 25%,
+
+              rgba(23, 78, 166, 0.85) 0%,
+
+              transparent 55%
+            ),
+          /* BASE — DEEP NAVY */
+          linear-gradient(
+              135deg,
+              #071a3d 0%,
+
+              #0a2350 45%,
+
+              #174ea6 100%
+            );
       }
+
+      /* =====================================
+         GLOBAL DOCUMENT
+      ====================================== */
 
       html,
       body {
         width: 100%;
+
         min-height: 100%;
 
         background: var(--background);
+
         color: var(--foreground);
 
         font-family: Arial, Helvetica, sans-serif;
@@ -86,20 +163,25 @@
         overflow-x: hidden;
       }
 
-      /* PREVENT SCROLLING DURING INTRO */
+      /* =====================================
+         PREVENT SCROLLING DURING INTRO
+      ====================================== */
 
       html.is-loading,
       html.is-loading body {
         overflow: hidden;
       }
 
-      /* ACTUAL REACT WEBSITE */
+      /* =====================================
+         ACTUAL REACT WEBSITE
+      ====================================== */
 
       #website,
       #root {
         position: relative;
 
         width: 100%;
+
         min-height: 100vh;
       }
 
@@ -107,35 +189,62 @@
         background: #111044;
       }
 
-      /* FIRST PAINT BACKGROUND
+      /* =====================================
+         FIRST PAINT PRELOADER
 
-         The same image is used throughout.
-         No canvas or duplicated homepage.
-      */
+         No canvas.
+         No external background image.
+         No duplicate typography.
+      ====================================== */
 
       #preloader {
         position: fixed;
+
         inset: 0;
 
         z-index: 99999;
 
         display: none;
 
-        height: 100svh;
+        width: 100%;
 
-        background: #17105d url("/assets/images/boulevard-background.jpg")
-          center / cover no-repeat;
+        height: 100svh;
 
         pointer-events: none;
       }
 
-      @media (max-width: 600px) {
-        #preloader {
-          background-position: 58% center;
-        }
+      /* =====================================
+         SHARED INTRO & LANDING BACKGROUND
+
+         Higher selector specificity ensures
+         that the old background image in
+         landing-pg.css is overridden.
+      ====================================== */
+
+      #preloader,
+      html .landing-page .landing-background {
+        background-color: var(--ocean-navy);
+
+        background-image: var(--ap-hero-background);
+
+        background-position: center;
+
+        background-size: 100% 100%;
+
+        background-repeat: no-repeat;
       }
 
-      /* INITIAL LOADING STATE */
+      /* =====================================
+         LANDING PAGE FALLBACK COLOUR
+      ====================================== */
+
+      html .landing-page {
+        --landing-background-color: #071a3d;
+      }
+
+      /* =====================================
+         INITIAL LOADING STATE
+      ====================================== */
 
       html.is-loading #preloader {
         display: block;
@@ -145,7 +254,12 @@
         visibility: hidden;
       }
 
-      /* REAL HOMEPAGE READY FOR ANIMATION */
+      /* =====================================
+         REAL HOMEPAGE READY FOR ANIMATION
+
+         Reveal the actual homepage with
+         the exact same background.
+      ====================================== */
 
       html.is-loading.is-kinetic-ready #website {
         visibility: visible;
@@ -159,17 +273,23 @@
   </head>
 
   <body>
-    <!-- TEMPORARY FIRST PAINT BACKGROUND -->
+    <!-- =====================================
+         TEMPORARY FIRST PAINT BACKGROUND
+    ====================================== -->
 
     <div id="preloader" aria-hidden="true"></div>
 
-    <!-- ACTUAL WEBSITE -->
+    <!-- =====================================
+         ACTUAL WEBSITE
+    ====================================== -->
 
     <div id="website" inert>
       <div id="root"></div>
     </div>
 
-    <!-- APPLICATION ENTRY POINT -->
+    <!-- =====================================
+         APPLICATION ENTRY POINT
+    ====================================== -->
 
     <script type="module" src="/src/main.tsx"></script>
   </body>
