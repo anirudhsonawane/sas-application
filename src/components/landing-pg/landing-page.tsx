@@ -306,7 +306,7 @@ export function LandingPage() {
           {/* COLLABORATION BUTTON */}
 
           <a className="landing-editorial-cta" href="#contact">
-            Let’s Collaborate
+            Let’s Connect
             <span aria-hidden="true">→</span>
           </a>
         </div>

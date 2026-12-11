@@ -2,6 +2,9 @@
    AYUSH PHARMA & ENGINEERING
 
    COMPANY OVERVIEW — WHY US
+
+   THEME: OCEAN BLUE & TEAL
+   PURE WHITE EDITION
 ========================================= */
 
 /* =========================================
@@ -21,29 +24,45 @@
 ========================================= */
 
 .about-editorial-unit.company-overview {
-  /* Colour palette */
+  /* =======================================
+     COLOUR PALETTE
+  ======================================= */
 
-  --stats-background: #f2f2f0;
-  --stats-card-background: #ffffff;
-  --stats-navy: #101b45;
-  --stats-accent: #ff2d55;
-  --stats-muted: #62697d;
-  --stats-watermark: #f1f1f4;
+  --stats-background: #ffffff;
 
-  /* Layout controls */
+  --stats-card-background: #edf5f6;
+
+  --stats-navy: #071a3d;
+
+  --stats-accent: #174ea6;
+
+  --stats-muted: #456773;
+
+  --stats-watermark: #dbe9ec;
+
+  /* =======================================
+     LAYOUT CONTROLS
+  ======================================= */
 
   --stats-page-padding: 5%;
+
   --stats-content-top: 17%;
+
   --stats-content-bottom: 9%;
 
   --stats-sidebar-width: 24%;
+
   --stats-column-gap: 3%;
 
   --stats-card-gap: 0.65vw;
+
   --stats-card-padding: 1.45vw;
+
   --stats-card-radius: 4px;
 
-  /* Typography controls */
+  /* =======================================
+     TYPOGRAPHY CONTROLS
+  ======================================= */
 
   --stats-intro-font: "Soiren", sans-serif;
 
@@ -61,27 +80,40 @@
 
   --stats-micro-size: clamp(9px, 0.95vw, 15px);
 
-  /* Animation controls */
+  /* =======================================
+     ANIMATION CONTROLS
+  ======================================= */
 
   --stats-reveal-distance: 45px;
+
   --stats-card-reveal-distance: 100px;
 
   /* Static fallback values */
 
   --stats-sidebar: 1;
+
   --stats-intro: 1;
+
   --stats-card: 1;
 
+  /* =======================================
+     PAGE STRUCTURE
+  ======================================= */
+
   position: relative;
+
   isolation: isolate;
 
   width: 100%;
+
   min-height: 100svh;
 
   background: var(--stats-background);
+
   color: var(--stats-navy);
 
   font-family: var(--about-font);
+
   font-weight: 400;
 
   overflow: hidden;
@@ -118,11 +150,13 @@
 
 .company-overview-sidebar {
   display: flex;
+
   flex-direction: column;
 
   justify-content: space-between;
 
   min-width: 0;
+
   min-height: 0;
 
   padding-top: 5.5svh;
@@ -148,13 +182,17 @@
   font-family: var(--about-font);
 
   font-size: var(--stats-heading-size);
+
   font-weight: 400;
 
   letter-spacing: -0.065em;
+
   line-height: 0.98;
 
   color: var(--stats-navy);
 }
+
+/* Heading punctuation */
 
 .company-overview-title > span {
   color: var(--stats-accent);
@@ -162,10 +200,16 @@
 
 /* =========================================
    COMPANY VALUES
+
+   Experience
+   Consistency
+   Quality
+   Dedication
 ========================================= */
 
 .company-overview-values {
   display: flex;
+
   flex-direction: column;
 
   gap: 0.5vw;
@@ -179,6 +223,7 @@
 
 .company-overview-values li {
   display: flex;
+
   align-items: center;
 
   gap: 0.65vw;
@@ -192,15 +237,21 @@
   color: var(--stats-navy);
 }
 
+/* Value icons */
+
 .company-overview-values li > span {
   display: inline-flex;
+
   justify-content: center;
+
   align-items: center;
 
   width: 1.1em;
+
   flex-shrink: 0;
 
   font-family: Arial, sans-serif;
+
   font-size: 1.15em;
 
   color: var(--stats-navy);
@@ -212,24 +263,31 @@
 
 .company-overview-services {
   display: flex;
+
   flex-direction: column;
 
   gap: 0.65vw;
 }
 
+/* OUR SPECIALISATIONS label */
+
 .company-overview-micro {
   margin-bottom: 0.55vw;
 
   font-size: var(--stats-micro-size);
+
   letter-spacing: 0.12em;
 
   color: var(--stats-muted);
 }
 
+/* Specialisation names */
+
 .company-overview .company-overview-services p {
   position: relative;
 
   display: flex;
+
   align-items: baseline;
 
   gap: 0.6vw;
@@ -237,6 +295,7 @@
   margin: 0;
 
   font-family: var(--about-description-font);
+
   font-size: var(--stats-description-size);
 
   line-height: 1.5;
@@ -244,12 +303,15 @@
   color: var(--stats-navy);
 }
 
+/* Cobalt blue specialisation dots */
+
 .company-overview-services p::before {
   content: "";
 
   display: inline-block;
 
   width: 6px;
+
   height: 6px;
 
   flex-shrink: 0;
@@ -273,13 +335,14 @@
   gap: 2.8svh;
 
   min-width: 0;
+
   min-height: 0;
 }
 
 /* =========================================
    INTRODUCTORY STATEMENT
 
-   UPDATED FONT — SOIREN
+   FONT: SOIREN
 ========================================= */
 
 .company-overview .company-overview-intro {
@@ -290,10 +353,13 @@
   margin: 0;
 
   font-family: var(--stats-intro-font);
+
   font-size: var(--stats-intro-size);
+
   font-weight: 400;
 
   letter-spacing: -0.04em;
+
   line-height: 1.26;
 
   color: var(--stats-navy);
@@ -306,6 +372,8 @@
     0
   );
 }
+
+/* Introductory statement punctuation */
 
 .company-overview-intro > span {
   color: var(--stats-accent);
@@ -323,23 +391,30 @@
   gap: var(--stats-card-gap);
 
   min-width: 0;
+
   min-height: 0;
 }
 
 /* =========================================
    INDIVIDUAL STATISTIC CARD
+
+   Ice-blue background matches the
+   Our Services mosaic tiles.
 ========================================= */
 
 .company-overview-card {
   position: relative;
+
   isolation: isolate;
 
   display: flex;
+
   flex-direction: column;
 
   justify-content: space-between;
 
   min-width: 0;
+
   min-height: 0;
 
   padding: var(--stats-card-padding);
@@ -371,14 +446,17 @@
   z-index: -1;
 
   top: -0.25em;
+
   right: -0.1em;
 
   font-family: var(--about-font);
 
   font-size: var(--stats-watermark-size);
+
   font-weight: 400;
 
   letter-spacing: -0.09em;
+
   line-height: 1;
 
   white-space: nowrap;
@@ -386,6 +464,7 @@
   color: var(--stats-watermark);
 
   pointer-events: none;
+
   user-select: none;
 }
 
@@ -399,6 +478,7 @@
   z-index: 1;
 
   display: flex;
+
   align-items: flex-start;
 
   margin-top: 0.8vw;
@@ -406,11 +486,13 @@
   font-family: var(--about-font);
 
   font-size: var(--stats-number-size);
+
   font-weight: 400;
 
   font-variant-numeric: tabular-nums;
 
   letter-spacing: -0.075em;
+
   line-height: 1;
 
   color: var(--stats-navy);
@@ -419,11 +501,15 @@
 }
 
 /* =========================================
-   PINK PLUS SIGN
+   COBALT BLUE PLUS SIGN
+
+   Previous: Pink
+   Updated: Cobalt Blue
 ========================================= */
 
 .company-overview-plus {
   font-size: 0.65em;
+
   line-height: 1.18;
 
   margin-left: 0.045em;
@@ -439,10 +525,13 @@
   position: relative;
 
   display: flex;
+
   flex-direction: column;
 
   gap: 0.65vw;
 }
+
+/* Statistic card title */
 
 .company-overview .company-overview-card-copy h3 {
   margin: 0;
@@ -450,13 +539,17 @@
   font-family: var(--about-font);
 
   font-size: var(--stats-card-title-size);
+
   font-weight: 400;
 
   letter-spacing: -0.025em;
+
   line-height: 1.25;
 
   color: var(--stats-navy);
 }
+
+/* Statistic card description */
 
 .company-overview .company-overview-card-copy p {
   margin: 0;
@@ -466,6 +559,7 @@
   font-size: var(--stats-description-size);
 
   letter-spacing: -0.01em;
+
   line-height: 1.45;
 
   color: var(--stats-muted);
@@ -480,20 +574,27 @@
 @media (min-width: 601px) and (max-width: 1000px) {
   .about-editorial-unit.company-overview {
     --stats-page-padding: 4.5%;
+
     --stats-sidebar-width: 24%;
+
     --stats-column-gap: 2.5%;
 
     --stats-content-top: 17%;
+
     --stats-content-bottom: 10%;
 
     --stats-card-padding: 1.6vw;
+
     --stats-card-gap: 0.8vw;
 
     --stats-heading-size: 7vw;
+
     --stats-intro-size: 2.8vw;
 
     --stats-number-size: 5.7vw;
+
     --stats-card-title-size: 1.7vw;
+
     --stats-description-size: 1.4vw;
   }
 
@@ -507,16 +608,19 @@
 }
 
 /* =========================================
-   SHORT DESKTOP
+   SHORT DESKTOP SCREENS
 ========================================= */
 
 @media (min-width: 601px) and (max-height: 650px) {
   .about-editorial-unit.company-overview {
     --stats-content-top: 15%;
+
     --stats-content-bottom: 6%;
 
     --stats-heading-size: min(6vw, 10svh);
+
     --stats-intro-size: min(2.5vw, 4.5svh);
+
     --stats-number-size: min(5.5vw, 11svh);
 
     --stats-card-title-size: clamp(12px, min(1.35vw, 3svh), 22px);
@@ -548,7 +652,9 @@
 @media (max-width: 600px) {
   .about-editorial-unit.company-overview {
     --stats-page-padding: 6%;
+
     --stats-content-top: 13%;
+
     --stats-content-bottom: 5%;
 
     --stats-heading-size: clamp(32px, 9vw, 52px);
@@ -564,10 +670,13 @@
     --stats-description-size: clamp(10px, 2.7vw, 14px);
 
     --stats-card-gap: 7px;
+
     --stats-card-padding: 3vw;
 
     --stats-card-reveal-distance: 55px;
   }
+
+  /* Main mobile layout */
 
   .company-overview .company-overview-content {
     display: grid;
@@ -581,6 +690,8 @@
     gap: 3svh;
   }
 
+  /* Mobile sidebar */
+
   .company-overview-sidebar {
     display: block;
 
@@ -591,14 +702,19 @@
     display: flex;
 
     justify-content: space-between;
+
     align-items: center;
 
     gap: 4vw;
   }
 
+  /* Keep Why Us on a single line */
+
   .company-overview-title br {
     display: none;
   }
+
+  /* Mobile company values */
 
   .company-overview-values {
     display: grid;
@@ -616,9 +732,13 @@
     gap: 4px;
   }
 
+  /* Hide specialisations on mobile */
+
   .company-overview-services {
     display: none;
   }
+
+  /* Mobile main content */
 
   .company-overview-main {
     grid-template-rows:
@@ -632,11 +752,15 @@
     max-width: 100%;
   }
 
+  /* Stack statistics vertically */
+
   .company-overview-grid {
     grid-template-columns: minmax(0, 1fr);
 
     grid-template-rows: repeat(3, minmax(0, 1fr));
   }
+
+  /* Horizontal card composition */
 
   .company-overview-card {
     display: grid;
@@ -658,9 +782,13 @@
     gap: 4px;
   }
 
+  /* Mobile watermark positioning */
+
   .company-overview-watermark {
     top: -0.2em;
+
     right: auto;
+
     left: 0.5em;
   }
 }
@@ -672,12 +800,15 @@
 @media (max-width: 600px) and (max-height: 650px) {
   .about-editorial-unit.company-overview {
     --stats-content-top: 12%;
+
     --stats-content-bottom: 4%;
 
     --stats-heading-size: 8vw;
+
     --stats-intro-size: 3.8vw;
 
     --stats-card-padding: 2vw;
+
     --stats-card-gap: 5px;
   }
 
@@ -692,6 +823,9 @@
 
 /* =========================================
    NORMAL FLOW FALLBACK
+
+   Used when the master cascade controller
+   is inactive.
 ========================================= */
 
 .ayush-cascade-track:not(.ayush-cascade-ready)
@@ -713,6 +847,7 @@
 @media (prefers-reduced-motion: reduce) {
   .about-editorial-unit.company-overview {
     --stats-sidebar: 1 !important;
+
     --stats-intro: 1 !important;
   }
 
@@ -724,6 +859,7 @@
   .company-overview-intro,
   .company-overview-card {
     opacity: 1 !important;
+
     transform: none !important;
   }
 }
