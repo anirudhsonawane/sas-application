@@ -2,7 +2,7 @@
    AYUSH PHARMA & ENGINEERING
 
    OUR METHODOLOGY
-   SWISS EDITORIAL COMPOSITION
+   FULL-WIDTH SWISS EDITORIAL COMPOSITION
 
    OCEAN BLUE & TEAL
 ========================================= */
@@ -13,7 +13,7 @@
 
 .about-editorial-unit.methodology-stage {
   /* =======================================
-     UPDATED COLOUR PALETTE
+     COLOUR PALETTE
   ======================================= */
 
   --methodology-background: #ffffff;
@@ -71,7 +71,7 @@
   --methodology-description-leading: 1.45;
 
   /* =======================================
-     ORIGINAL MAIN LAYOUT
+     FULL-WIDTH LAYOUT CONTROLS
   ======================================= */
 
   --methodology-page-padding: 3.5%;
@@ -82,11 +82,7 @@
 
   --methodology-header-gap: 3svh;
 
-  --methodology-image-width: 17%;
-
-  --methodology-image-gap: 2%;
-
-  --methodology-column-gap: 1.4vw;
+  --methodology-column-gap: 2.5vw;
 
   --methodology-row-gap: 2svh;
 
@@ -97,18 +93,6 @@
   --methodology-copy-gap: 0.9svh;
 
   /* =======================================
-     ORIGINAL IMAGE CONTROLS
-  ======================================= */
-
-  --methodology-image-grayscale: 1;
-
-  --methodology-image-brightness: 1.03;
-
-  --methodology-image-contrast: 0.95;
-
-  --methodology-image-position: center;
-
-  /* =======================================
      ORIGINAL ANIMATION DISTANCES
   ======================================= */
 
@@ -116,15 +100,11 @@
 
   --methodology-copy-distance: 16px;
 
-  --methodology-image-start-scale: 1.08;
-
-  /* ANIMATION PROGRESS */
+  /* ORIGINAL ANIMATION PROGRESS */
 
   --methodology-heading-reveal: 1;
 
   --methodology-signature-reveal: 1;
-
-  --methodology-image-reveal: 1;
 
   --methodology-number-reveal: 1;
 
@@ -261,17 +241,17 @@
 }
 
 /* =========================================
-   ORIGINAL ASYMMETRIC EDITORIAL LAYOUT
+   FULL-WIDTH EDITORIAL LAYOUT
+
+   Right-side image column removed.
 ========================================= */
 
 .methodology-layout {
   display: grid;
 
-  grid-template-columns:
-    minmax(0, 1fr)
-    var(--methodology-image-width);
+  grid-template-columns: minmax(0, 1fr);
 
-  gap: var(--methodology-image-gap);
+  width: 100%;
 
   min-width: 0;
 
@@ -285,18 +265,26 @@
 .methodology-workflow {
   position: relative;
 
+  width: 100%;
+
   min-width: 0;
 
   min-height: 0;
 }
 
 /* =========================================
-   SIX-STAGE ASYMMETRIC GRID
+   ASYMMETRIC SIX-STAGE GRID
 
-   Upper row:      1   2   3
-   Lower row:  4   5   6
+   ┌────────┬────────┬────────┬────────┐
+   │        │   1    │   2    │   3    │
+   │  NOTE  │        │        │        │
+   ├────────┼────────┼────────┼────────┤
+   │   4    │   5    │   6    │        │
+   │        │        │        │        │
+   └────────┴────────┴────────┴────────┘
 
-   Original layout preserved.
+   Original asymmetric composition.
+   Now utilises the entire page width.
 ========================================= */
 
 .methodology-steps {
@@ -325,7 +313,9 @@
   list-style: none;
 }
 
-/* UPPER ROW */
+/* =========================================
+   UPPER ROW
+========================================= */
 
 .methodology-step:nth-child(1) {
   grid-column: 2;
@@ -345,7 +335,9 @@
   grid-row: 1;
 }
 
-/* LOWER ROW */
+/* =========================================
+   LOWER ROW
+========================================= */
 
 .methodology-step:nth-child(4) {
   grid-column: 1;
@@ -404,8 +396,7 @@
 /* =========================================
    SEQUENTIAL NUMBER REVEAL
 
-   Original animation retained.
-   Updated gradient typography only.
+   Original animation preserved.
 ========================================= */
 
 .methodology-number {
@@ -437,10 +428,7 @@
 }
 
 /* =========================================
-   NAVY -> COBALT -> TEAL GRADIENT
-
-   Matches the ISO and GMP typography
-   in the Why Us section.
+   OCEAN BLUE & TEAL GRADIENT NUMBERS
 ========================================= */
 
 @supports ((background-clip: text) or (-webkit-background-clip: text)) {
@@ -509,6 +497,8 @@
 
 /* =========================================
    STEP TITLE
+
+   Original Surgena font.
 ========================================= */
 
 .methodology-stage .methodology-step-title {
@@ -592,7 +582,9 @@
   pointer-events: none;
 }
 
-/* SIGNATURE LINE */
+/* =========================================
+   SIGNATURE LINE
+========================================= */
 
 .methodology-signature-line {
   display: block;
@@ -611,144 +603,11 @@
 }
 
 /* =========================================
-   ORIGINAL VERTICAL PHOTOGRAPH
-========================================= */
-
-.methodology-visual {
-  position: relative;
-
-  isolation: isolate;
-
-  width: 100%;
-
-  height: 100%;
-
-  min-width: 0;
-
-  min-height: 0;
-
-  margin: 0;
-
-  overflow: hidden;
-
-  background: var(--methodology-paper);
-
-  clip-path: inset(calc((1 - var(--methodology-image-reveal)) * 100%) 0 0 0);
-
-  -webkit-clip-path: inset(
-    calc((1 - var(--methodology-image-reveal)) * 100%) 0 0 0
-  );
-
-  backface-visibility: hidden;
-}
-
-/* =========================================
-   IMAGE PRESENTATION
-
-   Original image treatment preserved.
-========================================= */
-
-.methodology-image {
-  display: block;
-
-  width: 100%;
-
-  height: 100%;
-
-  object-fit: cover;
-
-  object-position: var(--methodology-image-position);
-
-  filter: grayscale(var(--methodology-image-grayscale))
-    brightness(var(--methodology-image-brightness))
-    contrast(var(--methodology-image-contrast));
-
-  transform: scale(
-    calc(
-      1 + (var(--methodology-image-start-scale) - 1) *
-        (1 - var(--methodology-image-reveal))
-    )
-  );
-
-  transform-origin: center center;
-
-  pointer-events: none;
-
-  user-select: none;
-
-  -webkit-user-drag: none;
-}
-
-/* =========================================
-   IMAGE FALLBACK
-
-   Updated Ocean Blue & Teal background.
-========================================= */
-
-.methodology-image-fallback {
-  position: absolute;
-
-  inset: 0;
-
-  display: grid;
-
-  place-items: center;
-
-  background: linear-gradient(145deg, #071a3d 0%, #174ea6 55%, #16a6b6 100%);
-
-  color: rgba(255, 255, 255, 0.22);
-
-  overflow: hidden;
-}
-
-/* AP WATERMARK */
-
-.methodology-image-fallback > span {
-  font-family: var(--methodology-font);
-
-  font-size: clamp(38px, 7vw, 120px);
-
-  letter-spacing: -0.08em;
-}
-
-/* =========================================
-   IMAGE CAPTION
-========================================= */
-
-.methodology-image-caption {
-  position: absolute;
-
-  left: 0;
-
-  right: 0;
-
-  bottom: 0;
-
-  z-index: 2;
-
-  padding: 1.2vw 0.9vw;
-
-  background: rgba(7, 26, 61, 0.8);
-
-  color: #ffffff;
-
-  font-family: var(--methodology-font);
-
-  font-size: clamp(8px, 0.72vw, 13px);
-
-  font-weight: 400;
-
-  letter-spacing: 0.11em;
-
-  line-height: 1.4;
-}
-
-/* =========================================
    ORIGINAL FOUNDER PROFILE EXIT
 
    Founder Profile -> Our Methodology
 
-   Do not change these properties.
+   Existing transition preserved.
 ========================================= */
 
 .ayush-cascade-ready
@@ -776,7 +635,7 @@
 }
 
 /* =========================================
-   ORIGINAL TABLET RESPONSIVE
+   TABLET RESPONSIVE
 ========================================= */
 
 @media (min-width: 701px) and (max-width: 1050px) {
@@ -791,14 +650,12 @@
 
     --methodology-description-size: clamp(11px, min(1.45vw, 2svh), 16px);
 
-    --methodology-image-width: 16%;
-
-    --methodology-column-gap: 1.3vw;
+    --methodology-column-gap: 2vw;
   }
 }
 
 /* =========================================
-   ORIGINAL SHORT DESKTOP VIEWPORTS
+   SHORT DESKTOP VIEWPORTS
 ========================================= */
 
 @media (min-width: 701px) and (max-height: 650px) {
@@ -830,10 +687,15 @@
 }
 
 /* =========================================
-   ORIGINAL MOBILE RESPONSIVE
+   MOBILE RESPONSIVE
 
-   Six methodology stages arranged
-   into two columns and three rows.
+   ┌──────────┬──────────┐
+   │    1     │    2     │
+   ├──────────┼──────────┤
+   │    3     │    4     │
+   ├──────────┼──────────┤
+   │    5     │    6     │
+   └──────────┴──────────┘
 ========================================= */
 
 @media (max-width: 700px) {
@@ -899,14 +761,13 @@
     grid-row: auto;
   }
 
-  .methodology-signature,
-  .methodology-visual {
+  .methodology-signature {
     display: none;
   }
 }
 
 /* =========================================
-   ORIGINAL SHORT MOBILE VIEWPORTS
+   SHORT MOBILE VIEWPORTS
 ========================================= */
 
 @media (max-width: 700px) and (max-height: 650px) {
@@ -926,10 +787,10 @@
 }
 
 /* =========================================
-   ORIGINAL NORMAL FLOW FALLBACK
+   NORMAL FLOW FALLBACK
 
-   Preserve readable content when the
-   shared scroll controller is disabled.
+   Preserve readable content if the
+   master scroll controller is disabled.
 ========================================= */
 
 .ayush-cascade-track:not(.ayush-cascade-ready)
@@ -968,8 +829,6 @@
 
     --methodology-signature-reveal: 1 !important;
 
-    --methodology-image-reveal: 1 !important;
-
     --methodology-number-reveal: 1 !important;
 
     --methodology-copy-reveal: 1 !important;
@@ -981,16 +840,9 @@
   .methodology-number,
   .methodology-step-copy,
   .methodology-signature,
-  .methodology-signature-line,
-  .methodology-image {
+  .methodology-signature-line {
     opacity: 1 !important;
 
     transform: none !important;
-  }
-
-  .methodology-visual {
-    clip-path: none !important;
-
-    -webkit-clip-path: none !important;
   }
 }

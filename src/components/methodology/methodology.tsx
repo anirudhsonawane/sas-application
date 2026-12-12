@@ -1,5 +1,3 @@
-import { useState } from "react";
-
 import TrustedClients from "../trustedClients/trustedClients";
 
 import "./methodologyStyle.css";
@@ -8,18 +6,13 @@ import "./methodologyStyle.css";
    AYUSH PHARMA & ENGINEERING
 
    OUR METHODOLOGY
+   FULL-WIDTH EDITORIAL COMPOSITION
 ========================================= */
 
 const METHODOLOGY = {
   eyebrow: "PRECISION IN PRACTICE / 07",
 
   title: "Our Methodology",
-
-  image: "/assets/images/methodology.webp",
-
-  imageAlt: "Pharmaceutical cleanroom environment",
-
-  imageCaption: "PRECISION / PROCESS",
 
   signature: ["FROM REQUIREMENT", "TO DELIVERY."],
 };
@@ -84,8 +77,6 @@ const STEPS = [
 ========================================= */
 
 export default function Methodology() {
-  const [imageFailed, setImageFailed] = useState(false);
-
   return (
     <>
       <section
@@ -94,9 +85,9 @@ export default function Methodology() {
         aria-labelledby="methodology-heading"
       >
         <div className="methodology-content">
-          {/* ===============================
+          {/* =================================
               EDITORIAL HEADING
-          =============================== */}
+          ================================= */}
 
           <header className="methodology-header">
             <div className="methodology-eyebrow">{METHODOLOGY.eyebrow}</div>
@@ -110,9 +101,9 @@ export default function Methodology() {
             </div>
           </header>
 
-          {/* ===============================
-              ASYMMETRIC EDITORIAL LAYOUT
-          =============================== */}
+          {/* =================================
+              FULL-WIDTH ASYMMETRIC LAYOUT
+          ================================= */}
 
           <div className="methodology-layout">
             <div className="methodology-workflow">
@@ -121,7 +112,7 @@ export default function Methodology() {
               <ol className="methodology-steps">
                 {STEPS.map((step) => (
                   <li key={step.number} className="methodology-step">
-                    {/* OVERSIZED NUMBER */}
+                    {/* OVERSIZED GRADIENT NUMBER */}
 
                     <div className="methodology-number-mask" aria-hidden="true">
                       <span className="methodology-number">
@@ -157,45 +148,15 @@ export default function Methodology() {
                 />
               </div>
             </div>
-
-            {/* ===============================
-                VERTICAL CLEANROOM PHOTOGRAPH
-            =============================== */}
-
-            <figure className="methodology-visual">
-              {!imageFailed ? (
-                <img
-                  src={METHODOLOGY.image}
-                  alt={METHODOLOGY.imageAlt}
-                  className="methodology-image"
-                  loading="eager"
-                  decoding="async"
-                  draggable={false}
-                  onError={() => {
-                    setImageFailed(true);
-                  }}
-                />
-              ) : (
-                <div className="methodology-image-fallback" aria-hidden="true">
-                  <span>AP</span>
-                </div>
-              )}
-
-              <figcaption className="methodology-image-caption">
-                {METHODOLOGY.imageCaption}
-              </figcaption>
-            </figure>
           </div>
         </div>
       </section>
 
       {/* ===================================
-          NEW — TRUSTED CLIENTS
+          TRUSTED CLIENTS
 
-          Compact 45vh section.
-
-          Integrated as a sibling rather
-          than nested inside Methodology.
+          Existing 45vh section.
+          Original animation preserved.
       =================================== */}
 
       <TrustedClients />
