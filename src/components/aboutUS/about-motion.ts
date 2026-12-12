@@ -62,11 +62,11 @@ const ABOUT_MOTION = {
 
     ease: "power2.inOut",
 
-    wheelThreshold: 8,
-    queuedWheelThreshold: 32,
+    wheelThreshold: 12,
+    wheelReverseThreshold: 36,
     touchThreshold: 25,
 
-    gestureIdleDelay: 220,
+    gestureIdleDelay: 180,
     settleDelay: 180,
 
     tolerance: 2,
@@ -373,6 +373,15 @@ export function initializeAboutMotion({
 
     let wheelDirection: ScrollDirection = 1;
 
+    // A wheel burst may consume only one transition, including its momentum.
+    let wheelConsumed = false;
+    let wheelReverseTravel = 0;
+
+    const touchDevice = navigator.maxTouchPoints > 0;
+    let viewportWidth = stickyViewport.clientWidth;
+    let viewportHeight = stickyViewport.clientHeight;
+    let destinationIndex: number | null = null;
+
     let wheelTimer: number | undefined;
 
     let settleTimer: number | undefined;
@@ -424,6 +433,7 @@ export function initializeAboutMotion({
       "background-position",
       "background-size",
       "background-repeat",
+      "touch-action",
     ]);
 
     const parallaxTextLayers = [
@@ -501,6 +511,18 @@ export function initializeAboutMotion({
     );
 
     track.classList.add("ayush-cascade-ready");
+
+    // Keep the existing 100svh layout. Reserve vertical swipes for the
+    // cascade, but leave horizontal panning and pinch zoom available.
+    function enableTouchInput() {
+      if (touchDevice && CSS.supports("touch-action", "pan-x pinch-zoom")) {
+        stickyViewport.style.setProperty("touch-action", "pan-x pinch-zoom");
+      }
+    }
+
+    enableTouchInput();
+    viewportWidth = stickyViewport.clientWidth;
+    viewportHeight = stickyViewport.clientHeight;
 
     /* ===================================
          INITIALIZE EXISTING VISUAL MODULES
@@ -896,6 +918,7 @@ export function initializeAboutMotion({
       restoreProperties(section, originalAboutStack);
 
       restoreProperties(stickyViewport, originalViewportStyles);
+      if (!disposed) enableTouchInput();
 
       homeLayers.forEach((layer, index) => {
         restoreProperties(layer, originalHomeStyles[index]);
@@ -1376,6 +1399,8 @@ export function initializeAboutMotion({
       }
 
       wheelTravel = 0;
+      wheelConsumed = false;
+      wheelReverseTravel = 0;
 
       pendingDirection = null;
     }
@@ -1389,6 +1414,9 @@ export function initializeAboutMotion({
         wheelTimer = undefined;
 
         wheelTravel = 0;
+        wheelConsumed = false;
+        wheelReverseTravel = 0;
+        if (!scrollTween) scheduleNativeSettle();
       }, config.gestureIdleDelay);
     }
 
@@ -1399,6 +1427,7 @@ export function initializeAboutMotion({
 
       scrollTween = null;
       pendingDirection = null;
+      destinationIndex = null;
 
       activeTween?.kill();
     }
@@ -1428,6 +1457,7 @@ export function initializeAboutMotion({
       clearSettleTimer();
 
       const destination = next.position;
+      destinationIndex = next.segment + (direction === 1 ? 1 : 0);
 
       const motion =
         next.segment === 0
@@ -1475,7 +1505,13 @@ export function initializeAboutMotion({
 
           scrollTween = null;
 
-          window.scrollTo(0, destination);
+          // Resolve against current bounds (e.g. after orientation changes).
+          const currentStop =
+            destinationIndex === null
+              ? destination
+              : (getStops()?.[destinationIndex] ?? destination);
+          destinationIndex = null;
+          window.scrollTo(0, currentStop);
 
           ScrollTrigger.update();
 
@@ -1484,7 +1520,6 @@ export function initializeAboutMotion({
           // Complete this section before consuming the next gesture.
           const queued = pendingDirection;
           pendingDirection = null;
-          wheelTravel = 0;
 
           if (queued !== null && canTransition(queued)) {
             transitionTo(queued);
@@ -1500,6 +1535,7 @@ export function initializeAboutMotion({
           }
 
           scrollTween = null;
+          destinationIndex = null;
           resetWheelGesture();
 
           syncFromScroll(true);
@@ -1610,26 +1646,32 @@ export function initializeAboutMotion({
 
       clearSettleTimer();
 
-      if (direction !== wheelDirection) {
-        wheelTravel = 0;
-      }
-
-      wheelDirection = direction;
-
-      wheelTravel += Math.abs(delta);
-
+      const magnitude = Math.abs(delta);
       refreshWheelGesture();
 
-      // Stronger input is required to buffer a second section,
-      // reducing accidental transitions from trackpad momentum.
-      const threshold = scrollTween
-        ? config.queuedWheelThreshold
-        : config.wheelThreshold;
+      if (direction !== wheelDirection) {
+        if (wheelConsumed) {
+          // Ignore minor direction fluctuations in the momentum tail.
+          wheelReverseTravel += magnitude;
+          if (wheelReverseTravel < config.wheelReverseThreshold) return;
+          wheelTravel = wheelReverseTravel;
+          wheelConsumed = false;
+        } else {
+          wheelTravel = magnitude;
+        }
+        wheelDirection = direction;
+        wheelReverseTravel = 0;
+      } else {
+        wheelReverseTravel = 0;
+        // A same-direction burst cannot queue another transition.
+        if (wheelConsumed) return;
+        wheelTravel += magnitude;
+      }
 
-      if (wheelTravel < threshold) return;
+      if (wheelTravel < config.wheelThreshold) return;
 
+      wheelConsumed = true;
       wheelTravel = 0;
-
       transitionTo(direction);
     }
 
@@ -1643,6 +1685,20 @@ export function initializeAboutMotion({
       if (!isControllerAvailable() || event.touches.length !== 1) {
         return;
       }
+
+      if (!event.composedPath().includes(stickyViewport)) return;
+      if (
+        event
+          .composedPath()
+          .some(
+            (node) =>
+              node instanceof HTMLElement &&
+              node.matches(
+                "input, textarea, select, [contenteditable], [role='dialog'], .ape-menu-panel, [data-native-scroll]",
+              ),
+          )
+      )
+        return;
 
       const touch = event.touches[0];
 
@@ -1658,11 +1714,14 @@ export function initializeAboutMotion({
     }
 
     function handleTouchMove(event: TouchEvent) {
-      if (
-        !touchGesture ||
-        !isControllerAvailable() ||
-        event.touches.length !== 1
-      ) {
+      if (event.touches.length !== 1) {
+        touchGesture = null;
+        return;
+      }
+      if (!touchGesture || !isControllerAvailable()) return;
+
+      if (touchGesture.consumed) {
+        if (event.cancelable) event.preventDefault();
         return;
       }
 
@@ -1672,24 +1731,26 @@ export function initializeAboutMotion({
 
       const deltaY = touchGesture.startY - touch.clientY;
 
-      if (Math.abs(deltaX) > Math.abs(deltaY) || deltaY === 0) {
+      if (Math.abs(deltaX) > Math.abs(deltaY)) {
+        if (Math.abs(deltaX) >= 12) touchGesture = null;
         return;
       }
+      if (deltaY === 0) return;
 
       const direction: ScrollDirection = deltaY > 0 ? 1 : -1;
 
       if (shouldIgnoreInput(event, direction)) {
+        touchGesture = null;
         return;
       }
 
-      if (touchGesture.consumed) {
-        if (event.cancelable) {
-          event.preventDefault();
-        }
+      if (!scrollTween && !canTransition(direction)) {
+        touchGesture = null;
         return;
       }
-
-      if (!event.cancelable || (!scrollTween && !canTransition(direction))) {
+      // Do not fight the browser if native scrolling already took over.
+      if (!event.cancelable) {
+        touchGesture = null;
         return;
       }
 
@@ -1783,7 +1844,8 @@ export function initializeAboutMotion({
         !isControllerAvailable() ||
         scrollTween ||
         pointerHeld ||
-        touchGesture
+        touchGesture ||
+        wheelTimer !== undefined
       ) {
         return;
       }
@@ -1813,6 +1875,7 @@ export function initializeAboutMotion({
           scrollTween ||
           pointerHeld ||
           touchGesture ||
+          wheelTimer !== undefined ||
           !isControllerAvailable()
         ) {
           return;
@@ -1994,6 +2057,31 @@ export function initializeAboutMotion({
       syncFromScroll(true);
     }
 
+    function handleResize() {
+      const nextWidth = stickyViewport.clientWidth;
+      const nextHeight = stickyViewport.clientHeight;
+      if (nextWidth === viewportWidth && nextHeight === viewportHeight) return;
+      viewportWidth = nextWidth;
+      viewportHeight = nextHeight;
+
+      // Mobile browser chrome and orientation changes must not kill a swipe.
+      if (scrollTween || touchGesture) {
+        ScrollTrigger.refresh();
+        return;
+      }
+      recoverController();
+    }
+
+    function handleFocus() {
+      if (!scrollTween && !touchGesture) recoverController();
+    }
+
+    function handleBlur() {
+      // Mobile Safari may blur the window while changing browser chrome.
+      // visibilitychange/pagehide already handle actual suspension.
+      if (!touchDevice) suspendController();
+    }
+
     /* ===================================
          REGISTER EVENT LISTENERS
       =================================== */
@@ -2008,6 +2096,7 @@ export function initializeAboutMotion({
 
     window.addEventListener("touchstart", handleTouchStart, {
       passive: true,
+      capture: true,
       signal,
     });
 
@@ -2054,14 +2143,14 @@ export function initializeAboutMotion({
       signal,
     });
 
-    window.addEventListener("resize", recoverController, {
+    window.addEventListener("resize", handleResize, {
       passive: true,
       signal,
     });
 
-    window.addEventListener("blur", suspendController, { signal });
+    window.addEventListener("blur", handleBlur, { signal });
 
-    window.addEventListener("focus", recoverController, { signal });
+    window.addEventListener("focus", handleFocus, { signal });
 
     window.addEventListener("pagehide", suspendController, { signal });
 
