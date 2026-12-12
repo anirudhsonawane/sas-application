@@ -2,27 +2,28 @@
    AYUSH — TRUSTED CLIENTS
 
    SEAMLESS EDITORIAL CAROUSEL
+   OCEAN BLUE & TEAL
 ========================================= */
 
 .about-editorial-unit.trusted-clients-stage {
-  /* =====================================
-     MASTER DESIGN CONTROLS
-  ===================================== */
+  /* SECTION HEIGHT */
 
   --trusted-section-height: 45svh;
 
-  /* Match Our Methodology exactly */
+  /* UPDATED BRAND COLOURS */
 
-  --trusted-background: #f5f4ef;
+  --trusted-background: #ffffff;
+  --trusted-navy: #071a3d;
+  --trusted-blue: #174ea6;
+  --trusted-muted: #456773;
+  --trusted-accent: #16a6b6;
 
-  --trusted-navy: #101b45;
-  --trusted-muted: #62697d;
-  --trusted-accent: #ff2d55;
+  /* LOGO TILE COLOURS */
 
-  --trusted-tile-background: #ffffff;
-  --trusted-tile-active: #101b45;
+  --trusted-tile-background: #f3f8fa;
+  --trusted-tile-active: #071a3d;
 
-  /* Fonts */
+  /* ORIGINAL CUSTOM FONTS */
 
   --trusted-font: var(--about-font, "Surgena", Arial, sans-serif);
 
@@ -33,7 +34,7 @@
     sans-serif
   );
 
-  /* Typography */
+  /* ORIGINAL TYPOGRAPHY */
 
   --trusted-heading-size: clamp(26px, min(4.6vw, 6.8svh), 76px);
 
@@ -41,7 +42,7 @@
 
   --trusted-description-size: clamp(12px, min(1.25vw, 2.4svh), 21px);
 
-  /* Vertical spacing */
+  /* ORIGINAL VERTICAL SPACING */
 
   --trusted-content-gap: clamp(5px, 1.25svh, 20px);
 
@@ -50,7 +51,7 @@
   --trusted-padding-top: 1svh;
   --trusted-padding-bottom: 1.8svh;
 
-  /* Logo carousel */
+  /* ORIGINAL CAROUSEL CONTROLS */
 
   --trusted-dock-width: 84%;
 
@@ -62,12 +63,13 @@
 
   --trusted-tile-radius: clamp(6px, 0.95vw, 17px);
 
-  /* Existing scroll reveal variables */
+  /* EXISTING ANIMATION VARIABLES */
 
   --trusted-content-reveal: 1;
   --trusted-card-scale: 1;
 
   position: relative;
+
   isolation: isolate;
 
   width: 100%;
@@ -101,8 +103,8 @@
 /* =========================================
    EXISTING CASCADE INTEGRATION
 
-   Maintain the selected compact 45vh
-   section height and existing animation.
+   Preserve the 45vh section height
+   and existing Layered Parallax.
 ========================================= */
 
 .ayush-cascade-ready .about-page > .about-editorial-unit.trusted-clients-stage {
@@ -111,12 +113,19 @@
   inset: auto 0 0 0;
 
   width: 100%;
+
   height: 45%;
 
   min-height: 0;
 
   margin: 0;
   padding: 0;
+
+  border: 0;
+
+  background: var(--trusted-background);
+
+  box-shadow: none;
 
   visibility: hidden;
 
@@ -126,7 +135,7 @@
 }
 
 /* =========================================
-   REMOVE ALL OUTER DECORATIVE PANELS
+   REMOVE OUTER DECORATIVE ELEMENTS
 ========================================= */
 
 .trusted-clients-stage::before,
@@ -138,18 +147,13 @@
 
 /* =========================================
    BORDERLESS CONTENT CONTAINER
-
-   The original class name is retained
-   for compatibility with the existing
-   Soft Scale Reveal animation.
-
-   It is no longer visually a card.
 ========================================= */
 
 .trusted-clients-stage .trusted-clients-card {
   position: relative;
 
   display: flex;
+
   flex-direction: column;
 
   justify-content: center;
@@ -193,6 +197,7 @@
 
 .trusted-clients-header {
   display: flex;
+
   flex-direction: column;
 
   align-items: center;
@@ -207,7 +212,7 @@
 }
 
 /* =========================================
-   EYEBROW
+   EYEBROW — TRUSTED BY LEADERS
 ========================================= */
 
 .trusted-clients-stage .trusted-clients-eyebrow {
@@ -248,6 +253,8 @@
   color: var(--trusted-navy);
 }
 
+/* TEAL PUNCTUATION */
+
 .trusted-clients-punctuation {
   color: var(--trusted-accent);
 }
@@ -266,6 +273,7 @@
   height: calc(var(--trusted-dock-base) * var(--trusted-max-scale) + 20px);
 
   min-width: 0;
+
   min-height: 44px;
 
   margin: 0;
@@ -276,12 +284,10 @@
 }
 
 /* =========================================
-   HORIZONTAL EDGE FADE
+   ORIGINAL HORIZONTAL EDGE FADE
 
-   Only active when animation is enabled.
-
-   Logos enter and leave softly, rather
-   than appearing or disappearing abruptly.
+   Logos appear and disappear
+   smoothly at both ends.
 ========================================= */
 
 .trusted-clients-dock[data-dock-ready="true"] {
@@ -305,7 +311,7 @@
 /* =========================================
    CAROUSEL TRACK
 
-   Static fallback before GSAP initializes.
+   Original static fallback.
 ========================================= */
 
 .trusted-clients-track {
@@ -324,7 +330,7 @@
   min-width: 0;
 }
 
-/* Hide repeated sequences in static mode */
+/* HIDE REPEATED STATIC COPIES */
 
 .trusted-client-slot:not([data-copy="1"]) {
   display: none;
@@ -362,8 +368,8 @@
    LOGO SLOT
 
    No hover effect.
+   No magnification.
    No pointer cursor.
-   No interactive border.
 ========================================= */
 
 .trusted-client-slot {
@@ -395,8 +401,8 @@
 /* =========================================
    INDIVIDUAL LOGO TILE
 
-   Scale is calculated according to
-   distance from the carousel centre.
+   Updated subtle ice-blue surface
+   against the pure white background.
 ========================================= */
 
 .trusted-client-tile {
@@ -405,6 +411,7 @@
   isolation: isolate;
 
   display: grid;
+
   place-items: center;
 
   width: 100%;
@@ -417,8 +424,8 @@
   background: var(--trusted-tile-background);
 
   box-shadow:
-    0 4px 10px rgba(16, 27, 69, 0.07),
-    0 1px 3px rgba(16, 27, 69, 0.025);
+    0 4px 10px rgba(7, 26, 61, 0.045),
+    0 1px 3px rgba(7, 26, 61, 0.015);
 
   transform: scale(var(--dock-scale));
 
@@ -430,12 +437,11 @@
 }
 
 /* =========================================
-   CENTRE LOGO BACKGROUND
+   EXISTING ACTIVE LAYER
 
-   Navy gradually appears as the logo
-   approaches the exact centre.
-
-   No abrupt active-state switching.
+   Retained for motion compatibility.
+   Current motion controller keeps
+   --dock-focus at 0.
 ========================================= */
 
 .trusted-client-tile::before {
@@ -457,7 +463,7 @@
 }
 
 /* =========================================
-   ORIGINAL AND WHITE LOGO LAYERS
+   CLIENT LOGO STACK
 ========================================= */
 
 .trusted-client-logo-stack {
@@ -479,7 +485,11 @@
   grid-area: 1 / 1;
 }
 
-/* Actual image assets */
+/* =========================================
+   ACTUAL CLIENT LOGO ASSETS
+
+   Original brand colours preserved.
+========================================= */
 
 .trusted-client-logo {
   display: block;
@@ -502,7 +512,7 @@
 }
 
 /* =========================================
-   SMOOTH BRAND COLOUR CROSSFADE
+   ORIGINAL LOGO LAYERS
 ========================================= */
 
 .trusted-client-logo-original {
@@ -546,8 +556,7 @@
 /* =========================================
    STATIC FALLBACK
 
-   Neutral logos if GSAP is unavailable
-   or the user prefers reduced motion.
+   Original logo sizes and colours.
 ========================================= */
 
 .trusted-clients-dock:not([data-dock-ready="true"]) .trusted-client-slot {
@@ -557,6 +566,8 @@
 
 /* =========================================
    SECTION DESCRIPTION
+
+   Match the Methodology body colour.
 ========================================= */
 
 .trusted-clients-stage .trusted-clients-description {
@@ -582,9 +593,9 @@
 }
 
 /* =========================================
-   MINIMAL PLAYBACK CONTROL
+   PLAYBACK CONTROL
 
-   No surrounding border or button card.
+   Existing hidden state preserved.
 ========================================= */
 
 .trusted-clients-playback {
@@ -603,8 +614,6 @@
 
   outline-offset: 3px;
 }
-
-/* Hide the control when rotation is unavailable */
 
 .trusted-clients-dock:not([data-dock-ready="true"])
   ~ .trusted-clients-playback {
@@ -636,7 +645,7 @@
 }
 
 /* =========================================
-   TABLET
+   ORIGINAL TABLET RESPONSIVE
 ========================================= */
 
 @media (min-width: 701px) and (max-width: 1050px) {
@@ -652,12 +661,10 @@
 }
 
 /* =========================================
-   MOBILE
+   ORIGINAL MOBILE RESPONSIVE
 
-   Five visible logos instead of nine.
-
-   The remaining logos continuously
-   rotate through the carousel.
+   Five visible logos with continuous
+   rotation through the carousel.
 ========================================= */
 
 @media (max-width: 700px) {
@@ -677,7 +684,6 @@
     --trusted-content-gap: clamp(6px, 1.2svh, 12px);
 
     --trusted-padding-top: 1svh;
-
     --trusted-padding-bottom: 1svh;
   }
 
@@ -706,12 +712,12 @@
   }
 
   .trusted-client-tile {
-    box-shadow: 0 3px 8px rgba(16, 27, 69, 0.06);
+    box-shadow: 0 3px 8px rgba(7, 26, 61, 0.04);
   }
 }
 
 /* =========================================
-   SHORT VIEWPORTS
+   ORIGINAL SHORT VIEWPORTS
 ========================================= */
 
 @media (max-height: 550px) {
