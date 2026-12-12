@@ -1,5 +1,3 @@
-import { useState } from "react";
-
 import TrustedClients from "../trustedClients/trustedClients";
 
 import "./methodologyStyle.css";
@@ -8,72 +6,43 @@ import "./methodologyStyle.css";
    AYUSH PHARMA & ENGINEERING
 
    OUR METHODOLOGY
-========================================= */
-
-const METHODOLOGY = {
-  eyebrow: "PRECISION IN PRACTICE / 07",
-
-  title: "Our Methodology",
-
-  image: "/assets/images/methodology.webp",
-
-  imageAlt: "Pharmaceutical cleanroom environment",
-
-  imageCaption: "PRECISION / PROCESS",
-
-  signature: ["FROM REQUIREMENT", "TO DELIVERY."],
-};
-
-/* =========================================
-   SIX-STAGE EXECUTION METHODOLOGY
+   EDITORIAL PAPER STACK
 ========================================= */
 
 const STEPS = [
   {
-    number: "1",
-
+    number: "01",
     title: "Understanding",
-
     description:
       "We understand your technical requirements, process and operating environment.",
   },
   {
-    number: "2",
-
+    number: "02",
     title: "Assessment",
-
     description:
       "We review site conditions, critical areas and applicable technical requirements.",
   },
   {
-    number: "3",
-
+    number: "03",
     title: "Planning",
-
     description:
       "We establish the execution methodology, resources and project deliverables.",
   },
   {
-    number: "4",
-
+    number: "04",
     title: "Execution",
-
     description:
       "We perform on-site activities with a structured approach and attention to detail.",
   },
   {
-    number: "5",
-
+    number: "05",
     title: "Review",
-
     description:
       "We evaluate observations, record findings and identify areas requiring attention.",
   },
   {
-    number: "6",
-
+    number: "06",
     title: "Documentation",
-
     description:
       "We prepare technical reports and provide the agreed project deliverables.",
   },
@@ -84,8 +53,6 @@ const STEPS = [
 ========================================= */
 
 export default function Methodology() {
-  const [imageFailed, setImageFailed] = useState(false);
-
   return (
     <>
       <section
@@ -94,108 +61,159 @@ export default function Methodology() {
         aria-labelledby="methodology-heading"
       >
         <div className="methodology-content">
-          {/* ===============================
-              EDITORIAL HEADING
-          =============================== */}
+          {/* =================================
+              LEFT — EDITORIAL SIDEBAR
+          ================================= */}
 
-          <header className="methodology-header">
-            <div className="methodology-eyebrow">{METHODOLOGY.eyebrow}</div>
+          <aside className="methodology-sidebar">
+            {/* SECTION HEADING */}
 
-            <div className="methodology-heading-mask">
-              <h2 id="methodology-heading" className="methodology-heading">
-                {METHODOLOGY.title}
+            <header className="methodology-header">
+              <div className="methodology-eyebrow">
+                PRECISION IN PRACTICE / 07
+              </div>
 
-                <span className="methodology-punctuation">.</span>
-              </h2>
+              <div className="methodology-heading-mask">
+                <h2 id="methodology-heading" className="methodology-heading">
+                  <span>Our</span>
+
+                  <span>
+                    Methodology
+                    <span className="methodology-punctuation">.</span>
+                  </span>
+                </h2>
+              </div>
+            </header>
+
+            {/* EDITORIAL SIGNATURE */}
+
+            <div className="methodology-signature">
+              <p>Six stages.</p>
+
+              <p>One commitment to precision.</p>
             </div>
-          </header>
 
-          {/* ===============================
-              ASYMMETRIC EDITORIAL LAYOUT
-          =============================== */}
+            {/* PROCESS INDEX */}
 
-          <div className="methodology-layout">
-            <div className="methodology-workflow">
-              {/* SIX METHODOLOGY STAGES */}
+            <ol className="methodology-index" aria-label="Methodology stages">
+              {STEPS.map((step, index) => (
+                <li
+                  key={step.number}
+                  className="methodology-index-item"
+                  data-methodology-index={index}
+                  aria-current={index === 0 ? "step" : undefined}
+                >
+                  <span className="methodology-index-dot" aria-hidden="true" />
 
-              <ol className="methodology-steps">
-                {STEPS.map((step) => (
-                  <li key={step.number} className="methodology-step">
-                    {/* OVERSIZED NUMBER */}
+                  <span className="methodology-index-title">{step.title}</span>
+                </li>
+              ))}
+            </ol>
 
-                    <div className="methodology-number-mask" aria-hidden="true">
-                      <span className="methodology-number">
-                        {step.number}
+            {/* SCROLL PROGRESS */}
 
-                        <span className="methodology-number-dot">.</span>
-                      </span>
-                    </div>
+            <div className="methodology-progress">
+              <div className="methodology-progress-track" aria-hidden="true">
+                <span className="methodology-progress-fill" />
+              </div>
 
-                    {/* STEP CONTENT */}
+              <div className="methodology-progress-meta">
+                <span className="methodology-scroll-hint">
+                  SCROLL TO EXPLORE
+                </span>
 
-                    <div className="methodology-step-copy">
-                      <h3 className="methodology-step-title">{step.title}</h3>
+                <span className="methodology-counter">
+                  <span data-methodology-counter>01</span>
 
-                      <p className="methodology-step-description">
-                        {step.description}
-                      </p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
+                  <span className="methodology-counter-divider">/</span>
 
-              {/* EDITORIAL SIGNATURE */}
-
-              <div className="methodology-signature">
-                {METHODOLOGY.signature.map((line) => (
-                  <span key={line}>{line}</span>
-                ))}
-
-                <span
-                  className="methodology-signature-line"
-                  aria-hidden="true"
-                />
+                  <span>06</span>
+                </span>
               </div>
             </div>
+          </aside>
 
-            {/* ===============================
-                VERTICAL CLEANROOM PHOTOGRAPH
-            =============================== */}
+          {/* =================================
+              RIGHT — EDITORIAL PAPER STACK
+          ================================= */}
 
-            <figure className="methodology-visual">
-              {!imageFailed ? (
-                <img
-                  src={METHODOLOGY.image}
-                  alt={METHODOLOGY.imageAlt}
-                  className="methodology-image"
-                  loading="eager"
-                  decoding="async"
-                  draggable={false}
-                  onError={() => {
-                    setImageFailed(true);
-                  }}
-                />
-              ) : (
-                <div className="methodology-image-fallback" aria-hidden="true">
-                  <span>AP</span>
-                </div>
-              )}
+          <div className="methodology-workflow">
+            <ol className="methodology-steps">
+              {STEPS.map((step, index) => (
+                <li
+                  key={step.number}
+                  className={[
+                    "methodology-step",
+                    index % 2 === 0
+                      ? "methodology-paper-light"
+                      : "methodology-paper-gradient",
+                  ].join(" ")}
+                  data-paper-index={index}
+                >
+                  {/* OVERSIZED WATERMARK */}
 
-              <figcaption className="methodology-image-caption">
-                {METHODOLOGY.imageCaption}
-              </figcaption>
-            </figure>
+                  <span
+                    className="methodology-paper-watermark"
+                    aria-hidden="true"
+                  >
+                    {step.number}
+                  </span>
+
+                  {/* PAPER HEADER */}
+
+                  <div className="methodology-paper-header">
+                    <span>TECHNICAL PROCESS / {step.number}</span>
+
+                    <span className="methodology-paper-mark" aria-hidden="true">
+                      ✳
+                    </span>
+                  </div>
+
+                  {/* MAIN NUMBER */}
+
+                  <div className="methodology-number-mask" aria-hidden="true">
+                    <span className="methodology-number">
+                      {step.number}
+
+                      <span className="methodology-number-dot">.</span>
+                    </span>
+                  </div>
+
+                  {/* EDITORIAL DIVIDER */}
+
+                  <div
+                    className="methodology-paper-divider"
+                    aria-hidden="true"
+                  />
+
+                  {/* STEP CONTENT */}
+
+                  <div className="methodology-step-copy">
+                    <h3 className="methodology-step-title">{step.title}</h3>
+
+                    <p className="methodology-step-description">
+                      {step.description}
+                    </p>
+                  </div>
+
+                  {/* PAPER FOOTER */}
+
+                  <div className="methodology-paper-footer">
+                    <span>PRECISION / PROCESS</span>
+
+                    <span>AYUSH</span>
+                  </div>
+                </li>
+              ))}
+            </ol>
           </div>
         </div>
       </section>
 
       {/* ===================================
-          NEW — TRUSTED CLIENTS
+          TRUSTED CLIENTS
 
-          Compact 45vh section.
-
-          Integrated as a sibling rather
-          than nested inside Methodology.
+          Existing component and animation.
       =================================== */}
 
       <TrustedClients />
