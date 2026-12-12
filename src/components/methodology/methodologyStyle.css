@@ -2,7 +2,7 @@
    AYUSH PHARMA & ENGINEERING
 
    OUR METHODOLOGY
-   EDITORIAL PAPER STACK
+   SWISS EDITORIAL COMPOSITION
 
    OCEAN BLUE & TEAL
 ========================================= */
@@ -12,7 +12,9 @@
 ========================================= */
 
 .about-editorial-unit.methodology-stage {
-  /* BRAND COLOURS */
+  /* =======================================
+     UPDATED COLOUR PALETTE
+  ======================================= */
 
   --methodology-background: #ffffff;
 
@@ -20,7 +22,7 @@
 
   --methodology-blue: #174ea6;
 
-  --methodology-teal: #16a6b6;
+  --methodology-accent: #16a6b6;
 
   --methodology-mint: #73d9c2;
 
@@ -28,16 +30,16 @@
 
   --methodology-paper: #edf5f6;
 
-  --methodology-border: #dbe9ec;
-
   --methodology-gradient: linear-gradient(
-    135deg,
+    110deg,
     #071a3d 0%,
-    #174ea6 58%,
+    #174ea6 55%,
     #16a6b6 100%
   );
 
-  /* EXISTING CUSTOM FONTS */
+  /* =======================================
+     ORIGINAL CUSTOM FONTS
+  ======================================= */
 
   --methodology-font: var(--about-font, "Surgena", Arial, sans-serif);
 
@@ -48,54 +50,89 @@
     sans-serif
   );
 
-  /* PAGE LAYOUT */
+  /* =======================================
+     ORIGINAL TYPOGRAPHY
+  ======================================= */
 
-  --methodology-page-padding: 5%;
+  --methodology-heading-size: clamp(38px, min(7.2vw, 12svh), 135px);
 
-  --methodology-content-top: 16%;
+  --methodology-number-size: clamp(62px, min(10.5vw, 16svh), 190px);
 
-  --methodology-content-bottom: 9%;
+  --methodology-step-title-size: clamp(13px, min(1.6vw, 2.8svh), 28px);
 
-  --methodology-sidebar-width: 34%;
+  --methodology-description-size: clamp(11px, min(1.15vw, 2.1svh), 20px);
 
-  --methodology-column-gap: 5%;
+  --methodology-micro-size: clamp(9px, 0.9vw, 15px);
 
-  /* TYPOGRAPHY */
+  --methodology-heading-spacing: -0.065em;
 
-  --methodology-heading-size: clamp(44px, min(6.3vw, 10svh), 120px);
+  --methodology-number-spacing: -0.085em;
 
-  --methodology-number-size: clamp(68px, min(10vw, 17svh), 190px);
+  --methodology-description-leading: 1.45;
 
-  --methodology-card-title-size: clamp(23px, min(3vw, 5svh), 52px);
+  /* =======================================
+     ORIGINAL MAIN LAYOUT
+  ======================================= */
 
-  --methodology-description-size: clamp(14px, 1.25vw, 22px);
+  --methodology-page-padding: 3.5%;
 
-  --methodology-index-size: clamp(12px, 1.1vw, 20px);
+  --methodology-content-top: 12%;
 
-  --methodology-micro-size: clamp(9px, 0.8vw, 14px);
+  --methodology-content-bottom: 5%;
 
-  /* PAPER STACK CONTROLS */
+  --methodology-header-gap: 3svh;
 
-  --paper-card-padding: clamp(22px, 3vw, 56px);
+  --methodology-image-width: 17%;
 
-  --paper-radius: 5px;
+  --methodology-image-gap: 2%;
 
-  --paper-layer-offset: 10px;
+  --methodology-column-gap: 1.4vw;
 
-  --paper-stack-inset: 42px;
+  --methodology-row-gap: 2svh;
 
-  --paper-shadow:
-    0 12px 35px rgba(7, 26, 61, 0.08), 0 2px 7px rgba(7, 26, 61, 0.035);
+  /* NUMBER AND DESCRIPTION SPACING */
 
-  /* ANIMATION CONTROLS */
+  --methodology-number-gap: 1.4svh;
+
+  --methodology-copy-gap: 0.9svh;
+
+  /* =======================================
+     ORIGINAL IMAGE CONTROLS
+  ======================================= */
+
+  --methodology-image-grayscale: 1;
+
+  --methodology-image-brightness: 1.03;
+
+  --methodology-image-contrast: 0.95;
+
+  --methodology-image-position: center;
+
+  /* =======================================
+     ORIGINAL ANIMATION DISTANCES
+  ======================================= */
+
+  --methodology-heading-distance: 35px;
+
+  --methodology-copy-distance: 16px;
+
+  --methodology-image-start-scale: 1.08;
+
+  /* ANIMATION PROGRESS */
 
   --methodology-heading-reveal: 1;
 
   --methodology-signature-reveal: 1;
 
-  --methodology-paper-reveal: 1;
+  --methodology-image-reveal: 1;
 
-  --methodology-stack-progress: 0;
+  --methodology-number-reveal: 1;
+
+  --methodology-copy-reveal: 1;
+
+  /* =======================================
+     PAGE STRUCTURE
+  ======================================= */
 
   position: relative;
 
@@ -125,18 +162,21 @@
 .methodology-stage .methodology-content {
   position: absolute;
 
-  inset: var(--methodology-content-top) var(--methodology-page-padding)
-    var(--methodology-content-bottom) var(--methodology-page-padding);
+  top: var(--methodology-content-top);
+
+  bottom: var(--methodology-content-bottom);
+
+  left: var(--methodology-page-padding);
+
+  right: var(--methodology-page-padding);
 
   display: grid;
 
-  grid-template-columns:
-    var(--methodology-sidebar-width)
+  grid-template-rows:
+    auto
     minmax(0, 1fr);
 
-  align-items: center;
-
-  gap: var(--methodology-column-gap);
+  gap: var(--methodology-header-gap);
 
   min-width: 0;
 
@@ -146,43 +186,17 @@
 }
 
 /* =========================================
-   LEFT — STATIONARY SIDEBAR
-========================================= */
-
-.methodology-sidebar {
-  display: flex;
-
-  flex-direction: column;
-
-  justify-content: center;
-
-  align-items: flex-start;
-
-  min-width: 0;
-
-  min-height: 0;
-}
-
-/* =========================================
-   EDITORIAL HEADER
+   SECTION HEADER
 ========================================= */
 
 .methodology-header {
-  width: 100%;
-
   min-width: 0;
 
   opacity: var(--methodology-heading-reveal);
-
-  transform: translate3d(
-    0,
-    calc((1 - var(--methodology-heading-reveal)) * 28px),
-    0
-  );
 }
 
 .methodology-eyebrow {
-  margin-bottom: 2.5svh;
+  margin-bottom: 1.7svh;
 
   font-family: var(--methodology-font);
 
@@ -190,26 +204,30 @@
 
   font-weight: 400;
 
-  line-height: 1.5;
+  line-height: 1.4;
 
   letter-spacing: 0.14em;
 
   color: var(--methodology-muted);
+
+  transform: translate3d(
+    0,
+    calc((1 - var(--methodology-heading-reveal)) * 12px),
+    0
+  );
 }
 
-.methodology-heading-mask {
-  padding-bottom: 0.1em;
+/* =========================================
+   MASKED HEADING REVEAL
+========================================= */
 
-  overflow: visible;
+.methodology-heading-mask {
+  overflow: hidden;
+
+  padding-bottom: 0.08em;
 }
 
 .methodology-stage .methodology-heading {
-  display: flex;
-
-  flex-direction: column;
-
-  gap: 0.04em;
-
   margin: 0;
 
   font-family: var(--methodology-font);
@@ -218,285 +236,83 @@
 
   font-weight: 400;
 
-  letter-spacing: -0.065em;
+  line-height: 1.02;
 
-  line-height: 0.98;
+  letter-spacing: var(--methodology-heading-spacing);
 
   color: var(--methodology-navy);
-}
-
-/* OUR */
-
-.methodology-heading > span:first-child {
-  display: block;
-}
-
-/* METHODOLOGY */
-
-.methodology-heading > span:last-child {
-  display: block;
-
-  font-size: 0.68em;
-
-  letter-spacing: -0.065em;
-
-  white-space: nowrap;
-}
-
-.methodology-punctuation {
-  color: var(--methodology-teal);
-}
-
-/* =========================================
-   EDITORIAL SIGNATURE
-========================================= */
-
-.methodology-signature {
-  display: flex;
-
-  flex-direction: column;
-
-  gap: 0.3em;
-
-  margin-top: 3.3svh;
-
-  opacity: var(--methodology-signature-reveal);
 
   transform: translate3d(
     0,
-    calc((1 - var(--methodology-signature-reveal)) * 16px),
+    calc(
+      (1 - var(--methodology-heading-reveal)) *
+        var(--methodology-heading-distance)
+    ),
     0
   );
+
+  backface-visibility: hidden;
 }
 
-.methodology-stage .methodology-signature p {
-  margin: 0;
+/* TEAL SIGNATURE PUNCTUATION */
 
-  font-family: var(--methodology-description-font);
-
-  font-size: var(--methodology-description-size);
-
-  font-weight: 400;
-
-  line-height: 1.45;
-
-  color: var(--methodology-muted);
+.methodology-punctuation {
+  color: var(--methodology-accent);
 }
 
 /* =========================================
-   SIX-STAGE PROCESS INDEX
+   ORIGINAL ASYMMETRIC EDITORIAL LAYOUT
 ========================================= */
 
-.methodology-index {
-  display: flex;
+.methodology-layout {
+  display: grid;
 
-  flex-direction: column;
+  grid-template-columns:
+    minmax(0, 1fr)
+    var(--methodology-image-width);
 
-  gap: 1.1svh;
+  gap: var(--methodology-image-gap);
 
-  width: 100%;
+  min-width: 0;
 
-  margin: 3.8svh 0 0;
-
-  padding: 0;
-
-  list-style: none;
-
-  opacity: var(--methodology-signature-reveal);
-}
-
-.methodology-index-item {
-  display: flex;
-
-  align-items: center;
-
-  gap: 12px;
-
-  font-family: var(--methodology-font);
-
-  font-size: var(--methodology-index-size);
-
-  font-weight: 400;
-
-  line-height: 1.4;
-
-  color: var(--methodology-muted);
-
-  opacity: 0.6;
-
-  transition:
-    color 0.25s ease,
-    opacity 0.25s ease;
-}
-
-/* INDEX INDICATOR */
-
-.methodology-index-dot {
-  display: block;
-
-  flex-shrink: 0;
-
-  width: 5px;
-
-  height: 5px;
-
-  border-radius: 50%;
-
-  background: #b9cbd2;
-
-  transition:
-    background-color 0.25s ease,
-    transform 0.25s ease;
-}
-
-.methodology-index-item[data-completed="true"] .methodology-index-dot {
-  background: var(--methodology-blue);
-}
-
-/* CURRENT STAGE */
-
-.methodology-index-item[aria-current="step"] {
-  color: var(--methodology-navy);
-
-  opacity: 1;
-}
-
-.methodology-index-item[aria-current="step"] .methodology-index-dot {
-  background: var(--methodology-teal);
-
-  transform: scale(1.65);
+  min-height: 0;
 }
 
 /* =========================================
-   SCROLL PROGRESS BAR
-========================================= */
-
-.methodology-progress {
-  width: min(85%, 320px);
-
-  margin-top: 4svh;
-
-  opacity: var(--methodology-signature-reveal);
-}
-
-.methodology-progress-track {
-  position: relative;
-
-  width: 100%;
-
-  height: 2px;
-
-  background: var(--methodology-border);
-
-  overflow: hidden;
-}
-
-.methodology-progress-fill {
-  position: absolute;
-
-  inset: 0;
-
-  background: linear-gradient(
-    90deg,
-    var(--methodology-blue),
-    var(--methodology-teal)
-  );
-
-  transform: scaleX(var(--methodology-stack-progress));
-
-  transform-origin: left center;
-}
-
-.methodology-progress-meta {
-  display: flex;
-
-  align-items: center;
-
-  justify-content: space-between;
-
-  gap: 8px;
-
-  margin-top: 12px;
-}
-
-.methodology-scroll-hint {
-  font-size: var(--methodology-micro-size);
-
-  letter-spacing: 0.09em;
-
-  color: var(--methodology-muted);
-}
-
-.methodology-counter {
-  display: inline-flex;
-
-  align-items: baseline;
-
-  gap: 5px;
-
-  font-family: var(--methodology-font);
-
-  font-size: var(--methodology-index-size);
-
-  color: var(--methodology-navy);
-
-  white-space: nowrap;
-}
-
-.methodology-counter-divider {
-  color: var(--methodology-teal);
-}
-
-/* =========================================
-   RIGHT — PAPER STACK CONTAINER
+   WORKFLOW CONTAINER
 ========================================= */
 
 .methodology-workflow {
   position: relative;
 
-  display: flex;
+  min-width: 0;
 
-  flex-direction: column;
+  min-height: 0;
+}
 
-  justify-content: center;
+/* =========================================
+   SIX-STAGE ASYMMETRIC GRID
+
+   Upper row:      1   2   3
+   Lower row:  4   5   6
+
+   Original layout preserved.
+========================================= */
+
+.methodology-steps {
+  display: grid;
+
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+
+  column-gap: var(--methodology-column-gap);
+
+  row-gap: var(--methodology-row-gap);
 
   width: 100%;
 
   height: 100%;
-
-  min-width: 0;
-
-  min-height: 0;
-
-  padding: var(--paper-stack-inset) 8px 8px var(--paper-stack-inset);
-
-  box-sizing: border-box;
-
-  opacity: var(--methodology-paper-reveal);
-
-  transform: translate3d(
-    0,
-    calc((1 - var(--methodology-paper-reveal)) * 45px),
-    0
-  );
-
-  overflow: hidden;
-}
-
-/* =========================================
-   STACK DECK
-
-   Normal flow is the safe fallback.
-========================================= */
-
-.methodology-steps {
-  position: relative;
-
-  display: grid;
-
-  gap: 24px;
-
-  width: 100%;
 
   min-width: 0;
 
@@ -509,216 +325,88 @@
   list-style: none;
 }
 
+/* UPPER ROW */
+
+.methodology-step:nth-child(1) {
+  grid-column: 2;
+
+  grid-row: 1;
+}
+
+.methodology-step:nth-child(2) {
+  grid-column: 3;
+
+  grid-row: 1;
+}
+
+.methodology-step:nth-child(3) {
+  grid-column: 4;
+
+  grid-row: 1;
+}
+
+/* LOWER ROW */
+
+.methodology-step:nth-child(4) {
+  grid-column: 1;
+
+  grid-row: 2;
+}
+
+.methodology-step:nth-child(5) {
+  grid-column: 2;
+
+  grid-row: 2;
+}
+
+.methodology-step:nth-child(6) {
+  grid-column: 3;
+
+  grid-row: 2;
+}
+
 /* =========================================
-   INDIVIDUAL PAPER CARD
+   INDIVIDUAL METHODOLOGY STEP
 ========================================= */
 
 .methodology-step {
-  --paper-foreground: #071a3d;
-
-  --paper-secondary: #456773;
-
-  --paper-number: #174ea6;
-
-  --paper-accent: #16a6b6;
-
-  --paper-line: rgba(23, 78, 166, 0.2);
-
-  --paper-watermark: rgba(23, 78, 166, 0.07);
-
   position: relative;
-
-  isolation: isolate;
 
   display: flex;
 
   flex-direction: column;
 
-  justify-content: center;
-
   align-items: flex-start;
-
-  width: 100%;
 
   min-width: 0;
 
   min-height: 0;
-
-  padding: var(--paper-card-padding);
-
-  box-sizing: border-box;
-
-  border-radius: var(--paper-radius);
-
-  background: var(--methodology-paper);
-
-  color: var(--paper-foreground);
-
-  border: 1px solid var(--methodology-border);
-
-  box-shadow: var(--paper-shadow);
-
-  overflow: hidden;
 }
 
 /* =========================================
-   LIGHT PAPER
-========================================= */
-
-.methodology-paper-light {
-  background: var(--methodology-paper);
-}
-
-/* =========================================
-   GRADIENT PAPER
-========================================= */
-
-.methodology-paper-gradient {
-  --paper-foreground: #ffffff;
-
-  --paper-secondary: #e5fff5;
-
-  --paper-number: #ffffff;
-
-  --paper-accent: #73d9c2;
-
-  --paper-line: rgba(255, 255, 255, 0.28);
-
-  --paper-watermark: rgba(255, 255, 255, 0.09);
-
-  background: var(--methodology-gradient);
-
-  border-color: transparent;
-}
-
-/* =========================================
-   CASCADE STACK MODE
-
-   Animation progress is supplied by
-   the existing master controller.
-========================================= */
-
-.ayush-cascade-ready .methodology-stage .methodology-steps {
-  display: block;
-
-  height: 100%;
-}
-
-.ayush-cascade-ready .methodology-stage .methodology-step {
-  position: absolute;
-
-  inset: 0;
-
-  width: 100%;
-
-  height: 100%;
-
-  z-index: var(--paper-z, 1);
-
-  visibility: var(--paper-visibility, hidden);
-
-  transform: translate3d(
-      calc(var(--paper-depth, 0) * var(--paper-layer-offset) * -1),
-      calc(
-        var(--paper-incoming, 0) * 112% - var(--paper-depth, 0) *
-          var(--paper-layer-offset)
-      ),
-      0
-    )
-    scale(var(--paper-scale, 1));
-
-  transform-origin: top left;
-
-  backface-visibility: hidden;
-
-  will-change: transform;
-}
-
-/* =========================================
-   PAPER WATERMARK
-========================================= */
-
-.methodology-paper-watermark {
-  position: absolute;
-
-  top: -0.15em;
-
-  right: -0.04em;
-
-  z-index: -1;
-
-  font-family: var(--methodology-font);
-
-  font-size: clamp(180px, 25vw, 480px);
-
-  font-weight: 400;
-
-  line-height: 1;
-
-  letter-spacing: -0.09em;
-
-  color: var(--paper-watermark);
-
-  pointer-events: none;
-
-  user-select: none;
-}
-
-/* =========================================
-   PAPER HEADER
-========================================= */
-
-.methodology-paper-header {
-  position: absolute;
-
-  top: var(--paper-card-padding);
-
-  left: var(--paper-card-padding);
-
-  right: var(--paper-card-padding);
-
-  display: flex;
-
-  align-items: center;
-
-  justify-content: space-between;
-
-  gap: 12px;
-
-  font-family: var(--methodology-font);
-
-  font-size: var(--methodology-micro-size);
-
-  letter-spacing: 0.12em;
-
-  line-height: 1.4;
-
-  color: var(--paper-secondary);
-}
-
-.methodology-paper-mark {
-  font-family: Arial, sans-serif;
-
-  font-size: 1.5em;
-
-  color: var(--paper-accent);
-}
-
-/* =========================================
-   MAIN PAPER NUMBER
+   OVERSIZED NUMBER MASK
 ========================================= */
 
 .methodology-number-mask {
+  display: block;
+
   width: 100%;
 
-  padding-bottom: 0.04em;
+  margin-bottom: var(--methodology-number-gap);
 
-  margin-top: 2svh;
+  padding-bottom: 0.035em;
 
   overflow: hidden;
 
   flex-shrink: 0;
 }
+
+/* =========================================
+   SEQUENTIAL NUMBER REVEAL
+
+   Original animation retained.
+   Updated gradient typography only.
+========================================= */
 
 .methodology-number {
   display: inline-block;
@@ -729,39 +417,70 @@
 
   font-weight: 400;
 
-  line-height: 0.94;
+  line-height: 0.98;
 
-  letter-spacing: -0.08em;
+  letter-spacing: var(--methodology-number-spacing);
 
-  color: var(--paper-number);
+  color: var(--methodology-navy);
 
   white-space: nowrap;
-}
 
-.methodology-number-dot {
-  color: var(--paper-accent);
+  transform: translate3d(
+    0,
+    calc((1 - var(--methodology-number-reveal)) * 112%),
+    0
+  );
 
-  font-size: 0.8em;
+  backface-visibility: hidden;
+
+  user-select: none;
 }
 
 /* =========================================
-   EDITORIAL DIVIDER
+   NAVY -> COBALT -> TEAL GRADIENT
+
+   Matches the ISO and GMP typography
+   in the Why Us section.
 ========================================= */
 
-.methodology-paper-divider {
-  flex-shrink: 0;
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+  .methodology-number {
+    background-image: var(--methodology-gradient);
 
-  width: 100%;
+    background-size: 100% 100%;
 
-  height: 1px;
+    background-repeat: no-repeat;
 
-  margin: 2.7svh 0;
+    background-clip: text;
 
-  background: var(--paper-line);
+    -webkit-background-clip: text;
+
+    color: transparent;
+
+    -webkit-text-fill-color: transparent;
+  }
 }
 
 /* =========================================
-   PAPER TITLE AND DESCRIPTION
+   SMALL SIGNATURE PUNCTUATION
+========================================= */
+
+.methodology-number-dot {
+  display: inline-block;
+
+  margin-left: 0.12em;
+
+  font-size: 0.25em;
+
+  letter-spacing: 0;
+
+  color: var(--methodology-accent);
+
+  -webkit-text-fill-color: var(--methodology-accent);
+}
+
+/* =========================================
+   STEP CONTENT REVEAL
 ========================================= */
 
 .methodology-step-copy {
@@ -769,36 +488,54 @@
 
   flex-direction: column;
 
-  align-items: flex-start;
-
-  gap: 1.5svh;
+  gap: var(--methodology-copy-gap);
 
   width: 100%;
 
   min-width: 0;
+
+  opacity: var(--methodology-copy-reveal);
+
+  transform: translate3d(
+    0,
+    calc(
+      (1 - var(--methodology-copy-reveal)) * var(--methodology-copy-distance)
+    ),
+    0
+  );
+
+  backface-visibility: hidden;
 }
+
+/* =========================================
+   STEP TITLE
+========================================= */
 
 .methodology-stage .methodology-step-title {
   margin: 0;
 
   font-family: var(--methodology-font);
 
-  font-size: var(--methodology-card-title-size);
+  font-size: var(--methodology-step-title-size);
 
   font-weight: 400;
 
-  line-height: 1.12;
+  line-height: 1.2;
 
-  letter-spacing: -0.045em;
+  letter-spacing: -0.035em;
 
-  color: var(--paper-foreground);
+  color: var(--methodology-navy);
 
   overflow-wrap: anywhere;
 }
 
-.methodology-stage .methodology-step-description {
-  max-width: 520px;
+/* =========================================
+   STEP DESCRIPTION
 
+   Original Soiren font.
+========================================= */
+
+.methodology-stage .methodology-step-description {
   margin: 0;
 
   font-family: var(--methodology-description-font);
@@ -807,49 +544,211 @@
 
   font-weight: 400;
 
-  line-height: 1.55;
+  line-height: var(--methodology-description-leading);
 
   letter-spacing: -0.01em;
 
-  color: var(--paper-secondary);
+  color: var(--methodology-muted);
 
   overflow-wrap: anywhere;
 }
 
 /* =========================================
-   PAPER FOOTER
+   EDITORIAL SIGNATURE
+
+   FROM REQUIREMENT
+   TO DELIVERY.
 ========================================= */
 
-.methodology-paper-footer {
+.methodology-signature {
   position: absolute;
 
-  left: var(--paper-card-padding);
+  left: 0;
 
-  right: var(--paper-card-padding);
+  top: 29%;
 
-  bottom: var(--paper-card-padding);
+  width: 21%;
 
   display: flex;
 
-  align-items: center;
+  flex-direction: column;
 
-  justify-content: space-between;
-
-  gap: 12px;
+  gap: 0.45em;
 
   font-family: var(--methodology-font);
 
   font-size: var(--methodology-micro-size);
 
+  font-weight: 400;
+
+  line-height: 1.5;
+
   letter-spacing: 0.11em;
 
-  color: var(--paper-secondary);
+  color: var(--methodology-muted);
+
+  opacity: var(--methodology-signature-reveal);
+
+  pointer-events: none;
+}
+
+/* SIGNATURE LINE */
+
+.methodology-signature-line {
+  display: block;
+
+  width: 45%;
+
+  height: 2px;
+
+  margin-top: 0.6em;
+
+  background: var(--methodology-accent);
+
+  transform: scaleX(var(--methodology-signature-reveal));
+
+  transform-origin: left center;
 }
 
 /* =========================================
-   EXISTING FOUNDER PROFILE EXIT
+   ORIGINAL VERTICAL PHOTOGRAPH
+========================================= */
 
-   Preserved from the original CSS.
+.methodology-visual {
+  position: relative;
+
+  isolation: isolate;
+
+  width: 100%;
+
+  height: 100%;
+
+  min-width: 0;
+
+  min-height: 0;
+
+  margin: 0;
+
+  overflow: hidden;
+
+  background: var(--methodology-paper);
+
+  clip-path: inset(calc((1 - var(--methodology-image-reveal)) * 100%) 0 0 0);
+
+  -webkit-clip-path: inset(
+    calc((1 - var(--methodology-image-reveal)) * 100%) 0 0 0
+  );
+
+  backface-visibility: hidden;
+}
+
+/* =========================================
+   IMAGE PRESENTATION
+
+   Original image treatment preserved.
+========================================= */
+
+.methodology-image {
+  display: block;
+
+  width: 100%;
+
+  height: 100%;
+
+  object-fit: cover;
+
+  object-position: var(--methodology-image-position);
+
+  filter: grayscale(var(--methodology-image-grayscale))
+    brightness(var(--methodology-image-brightness))
+    contrast(var(--methodology-image-contrast));
+
+  transform: scale(
+    calc(
+      1 + (var(--methodology-image-start-scale) - 1) *
+        (1 - var(--methodology-image-reveal))
+    )
+  );
+
+  transform-origin: center center;
+
+  pointer-events: none;
+
+  user-select: none;
+
+  -webkit-user-drag: none;
+}
+
+/* =========================================
+   IMAGE FALLBACK
+
+   Updated Ocean Blue & Teal background.
+========================================= */
+
+.methodology-image-fallback {
+  position: absolute;
+
+  inset: 0;
+
+  display: grid;
+
+  place-items: center;
+
+  background: linear-gradient(145deg, #071a3d 0%, #174ea6 55%, #16a6b6 100%);
+
+  color: rgba(255, 255, 255, 0.22);
+
+  overflow: hidden;
+}
+
+/* AP WATERMARK */
+
+.methodology-image-fallback > span {
+  font-family: var(--methodology-font);
+
+  font-size: clamp(38px, 7vw, 120px);
+
+  letter-spacing: -0.08em;
+}
+
+/* =========================================
+   IMAGE CAPTION
+========================================= */
+
+.methodology-image-caption {
+  position: absolute;
+
+  left: 0;
+
+  right: 0;
+
+  bottom: 0;
+
+  z-index: 2;
+
+  padding: 1.2vw 0.9vw;
+
+  background: rgba(7, 26, 61, 0.8);
+
+  color: #ffffff;
+
+  font-family: var(--methodology-font);
+
+  font-size: clamp(8px, 0.72vw, 13px);
+
+  font-weight: 400;
+
+  letter-spacing: 0.11em;
+
+  line-height: 1.4;
+}
+
+/* =========================================
+   ORIGINAL FOUNDER PROFILE EXIT
+
+   Founder Profile -> Our Methodology
+
+   Do not change these properties.
 ========================================= */
 
 .ayush-cascade-ready
@@ -877,238 +776,160 @@
 }
 
 /* =========================================
-   TABLET RESPONSIVE
+   ORIGINAL TABLET RESPONSIVE
 ========================================= */
 
 @media (min-width: 701px) and (max-width: 1050px) {
   .about-editorial-unit.methodology-stage {
-    --methodology-sidebar-width: 35%;
-
-    --methodology-column-gap: 3%;
-
     --methodology-page-padding: 4%;
 
-    --methodology-heading-size: clamp(38px, 6.5vw, 75px);
+    --methodology-heading-size: clamp(36px, min(7.7vw, 12svh), 82px);
 
-    --methodology-number-size: clamp(65px, 10vw, 125px);
+    --methodology-number-size: clamp(54px, min(11vw, 14svh), 125px);
 
-    --methodology-card-title-size: clamp(24px, 3.2vw, 36px);
+    --methodology-step-title-size: clamp(12px, 1.8vw, 19px);
 
-    --methodology-description-size: clamp(13px, 1.6vw, 18px);
+    --methodology-description-size: clamp(11px, min(1.45vw, 2svh), 16px);
 
-    --paper-card-padding: 24px;
+    --methodology-image-width: 16%;
 
-    --paper-stack-inset: 32px;
-
-    --paper-layer-offset: 8px;
+    --methodology-column-gap: 1.3vw;
   }
 }
 
 /* =========================================
-   SHORT DESKTOP SCREENS
+   ORIGINAL SHORT DESKTOP VIEWPORTS
 ========================================= */
 
 @media (min-width: 701px) and (max-height: 650px) {
   .about-editorial-unit.methodology-stage {
-    --methodology-content-top: 13%;
+    --methodology-content-top: 12%;
 
-    --methodology-content-bottom: 6%;
+    --methodology-content-bottom: 4%;
 
-    --methodology-heading-size: min(6vw, 11svh);
+    --methodology-header-gap: 2svh;
 
-    --methodology-number-size: min(10vw, 16svh);
+    --methodology-heading-size: min(7vw, 11svh);
 
-    --methodology-card-title-size: min(3vw, 5svh);
+    --methodology-number-size: min(10vw, 14svh);
 
-    --methodology-description-size: clamp(12px, 2.5svh, 17px);
+    --methodology-number-gap: 1svh;
 
-    --paper-card-padding: 20px;
+    --methodology-copy-gap: 0.65svh;
 
-    --paper-stack-inset: 28px;
+    --methodology-row-gap: 1.5svh;
   }
 
-  .methodology-index {
-    margin-top: 2.4svh;
-
-    gap: 0.65svh;
+  .methodology-stage .methodology-content {
+    overflow-y: auto;
   }
 
-  .methodology-signature {
-    margin-top: 2svh;
-  }
-
-  .methodology-progress {
-    margin-top: 2svh;
-  }
-
-  .methodology-paper-divider {
-    margin: 1.6svh 0;
+  .methodology-layout {
+    min-height: 280px;
   }
 }
 
 /* =========================================
-   MOBILE RESPONSIVE
+   ORIGINAL MOBILE RESPONSIVE
 
-   Heading remains above the paper deck.
-   The master scroll engine drives the
-   exact same stacking animation.
+   Six methodology stages arranged
+   into two columns and three rows.
 ========================================= */
 
 @media (max-width: 700px) {
   .about-editorial-unit.methodology-stage {
-    --methodology-content-top: max(68px, 11svh);
+    --methodology-content-top: 13%;
 
     --methodology-content-bottom: 5%;
 
     --methodology-page-padding: 5%;
 
-    --methodology-heading-size: clamp(30px, 8.2vw, 55px);
+    --methodology-heading-size: clamp(30px, 9vw, 58px);
 
-    --methodology-number-size: clamp(60px, min(19vw, 13svh), 115px);
+    --methodology-number-size: clamp(42px, min(13vw, 9.5svh), 75px);
 
-    --methodology-card-title-size: clamp(23px, 6.2vw, 37px);
+    --methodology-step-title-size: clamp(13px, 3.7vw, 20px);
 
-    --methodology-description-size: clamp(13px, 3.4vw, 18px);
+    --methodology-description-size: clamp(11px, 3.1vw, 15px);
 
-    --methodology-index-size: 13px;
+    --methodology-description-leading: 1.35;
 
     --methodology-micro-size: 9px;
 
-    --paper-card-padding: 22px;
+    --methodology-header-gap: 2.2svh;
 
-    --paper-stack-inset: 24px;
+    --methodology-column-gap: 4vw;
 
-    --paper-layer-offset: 5px;
+    --methodology-row-gap: 2svh;
 
-    --paper-radius: 4px;
+    --methodology-number-gap: 0.7svh;
+
+    --methodology-copy-gap: 0.65svh;
+
+    --methodology-heading-distance: 20px;
+
+    --methodology-copy-distance: 8px;
   }
 
-  .methodology-stage .methodology-content {
-    grid-template-columns: minmax(0, 1fr);
-
-    grid-template-rows: auto minmax(0, 1fr);
-
-    align-items: stretch;
-
-    gap: 2.5svh;
-  }
-
-  .methodology-sidebar {
-    justify-content: flex-start;
-  }
-
-  .methodology-eyebrow {
-    margin-bottom: 1.4svh;
-  }
-
-  .methodology-stage .methodology-heading {
+  .methodology-layout {
     display: block;
 
-    line-height: 1.05;
-  }
+    overflow-y: auto;
 
-  .methodology-heading > span:first-child,
-  .methodology-heading > span:last-child {
-    display: inline;
-
-    font-size: inherit;
-
-    white-space: normal;
-  }
-
-  .methodology-heading > span:first-child {
-    margin-right: 0.2em;
-  }
-
-  .methodology-signature {
-    margin-top: 1.2svh;
-
-    gap: 0;
-  }
-
-  .methodology-signature p {
-    font-size: 12px;
-  }
-
-  /* Keep the six-stage index out of
-     the limited mobile viewport. */
-
-  .methodology-index {
-    display: none;
-  }
-
-  .methodology-progress {
-    width: 100%;
-
-    margin-top: 1.8svh;
-  }
-
-  .methodology-progress-meta {
-    margin-top: 7px;
+    overscroll-behavior-y: auto;
   }
 
   .methodology-workflow {
-    padding: var(--paper-stack-inset) 3px 3px var(--paper-stack-inset);
+    min-height: 100%;
   }
 
-  .methodology-paper-watermark {
-    font-size: 60vw;
+  .methodology-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    grid-template-rows: repeat(3, minmax(0, auto));
+
+    height: auto;
+
+    min-height: 100%;
   }
 
-  .methodology-paper-divider {
-    margin: 1.8svh 0;
+  .methodology-steps .methodology-step {
+    grid-column: auto;
+
+    grid-row: auto;
   }
 
-  .methodology-step-copy {
-    gap: 1.2svh;
+  .methodology-signature,
+  .methodology-visual {
+    display: none;
   }
 }
 
 /* =========================================
-   SHORT MOBILE SCREENS
+   ORIGINAL SHORT MOBILE VIEWPORTS
 ========================================= */
 
 @media (max-width: 700px) and (max-height: 650px) {
   .about-editorial-unit.methodology-stage {
-    --methodology-content-top: 64px;
+    --methodology-content-top: 12%;
 
-    --methodology-content-bottom: 3%;
+    --methodology-content-bottom: 4%;
 
-    --methodology-heading-size: clamp(27px, 7.5vw, 42px);
+    --methodology-heading-size: clamp(27px, 8vw, 48px);
 
-    --methodology-number-size: clamp(43px, 11svh, 70px);
+    --methodology-number-size: clamp(36px, min(11vw, 8svh), 58px);
 
-    --methodology-card-title-size: clamp(20px, 5.5vw, 28px);
+    --methodology-row-gap: 1.2svh;
 
-    --methodology-description-size: 12px;
-
-    --paper-card-padding: 16px;
-
-    --paper-stack-inset: 20px;
-  }
-
-  .methodology-signature {
-    display: none;
-  }
-
-  .methodology-paper-divider {
-    margin: 1.1svh 0;
-  }
-
-  .methodology-number-mask {
-    margin-top: 0;
-  }
-
-  .methodology-step-copy {
-    gap: 0.8svh;
+    --methodology-header-gap: 1.5svh;
   }
 }
 
 /* =========================================
-   NORMAL FLOW FALLBACK
+   ORIGINAL NORMAL FLOW FALLBACK
 
-   No overlapping papers when the
-   master controller is unavailable.
+   Preserve readable content when the
+   shared scroll controller is disabled.
 ========================================= */
 
 .ayush-cascade-track:not(.ayush-cascade-ready)
@@ -1118,34 +939,23 @@
 
   inset: auto;
 
-  grid-template-columns: minmax(0, 1fr);
-
-  grid-template-rows: auto auto;
-
-  gap: 36px;
-
-  padding: 12svh var(--methodology-page-padding) 6svh;
-
   min-height: 100svh;
+
+  padding: 12svh var(--methodology-page-padding) 5svh;
+
+  grid-template-rows:
+    auto
+    minmax(55svh, auto);
 }
 
-.ayush-cascade-track:not(.ayush-cascade-ready) .methodology-workflow {
-  height: auto;
-
-  padding: 0;
-
-  overflow: visible;
-}
-
-.ayush-cascade-track:not(.ayush-cascade-ready) .methodology-step {
-  min-height: 340px;
-
-  padding-block: 65px;
-}
-
-.ayush-cascade-track:not(.ayush-cascade-ready) .methodology-progress,
-.ayush-cascade-track:not(.ayush-cascade-ready) .methodology-index {
-  display: none;
+@media (max-width: 700px) {
+  .ayush-cascade-track:not(.ayush-cascade-ready)
+    .methodology-stage
+    .methodology-content {
+    grid-template-rows:
+      auto
+      auto;
+  }
 }
 
 /* =========================================
@@ -1158,19 +968,29 @@
 
     --methodology-signature-reveal: 1 !important;
 
-    --methodology-paper-reveal: 1 !important;
+    --methodology-image-reveal: 1 !important;
+
+    --methodology-number-reveal: 1 !important;
+
+    --methodology-copy-reveal: 1 !important;
   }
 
   .methodology-header,
+  .methodology-eyebrow,
+  .methodology-heading,
+  .methodology-number,
+  .methodology-step-copy,
   .methodology-signature,
-  .methodology-workflow {
+  .methodology-signature-line,
+  .methodology-image {
     opacity: 1 !important;
 
     transform: none !important;
   }
 
-  .methodology-index-item,
-  .methodology-index-dot {
-    transition: none !important;
+  .methodology-visual {
+    clip-path: none !important;
+
+    -webkit-clip-path: none !important;
   }
 }
